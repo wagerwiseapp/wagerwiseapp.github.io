@@ -27,6 +27,7 @@ header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;positi
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.5px}
 .wwpick{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2A220E,#141008);border:1.5px solid #D4AF37;box-shadow:0 0 24px rgba(212,175,55,.18)}.wwpick-tag{background:#D4AF37;color:#0A0A0A;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:4px 8px;border-radius:6px}.wwpick-mini{align-self:flex-start;background:#D4AF37;color:#0A0A0A;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:2px 6px;border-radius:4px;margin-bottom:2px}
 .hero-card.picked{border:1.5px solid #D4AF37;box-shadow:0 0 18px rgba(212,175,55,.25)}.ribbon{position:absolute;top:13px;right:-30px;width:110px;text-align:center;transform:rotate(45deg);background:#F2C230;color:#0A0A0A;font:800 10px Inter,sans-serif;letter-spacing:.6px;padding:4px 0;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.hero-card.watched{border:1.5px dashed #D4AF37}.ribbon.watch{background:#0A0A0A;color:#F2C230;border-top:1px solid #F2C230;border-bottom:1px solid #F2C230;font-size:9px}.wwwatch-mini{align-self:flex-start;border:1px solid #D4AF37;color:#D4AF37;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:1px 5px;border-radius:4px;margin-bottom:2px}.wwwatch{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141008;border:1.5px dashed #D4AF37}.wwwatch-tag{border:1.5px solid #D4AF37;color:#F2C230;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:3px 7px;border-radius:6px}
 .refresh{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3A3220;background:#141414;color:#D4AF37;font:600 13px Inter,sans-serif}.refresh.new{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
@@ -105,44 +106,44 @@ const N = null;
 const GAMES = [
   // ---------- NFL ----------
   { id: 'mia-den', lg: 'NFL', chip: 'MIA @ DEN', away: 'Miami', home: 'Denver', aRec: '1-10', hRec: '8-3', when: 'Sun 2:05 PM', venue: 'Empower Field', tv: 'FOX', featured: true,
-    spread: m('MIA +16.5', 'DEN -16.5', 65, 38), total: m('Over 36.5', 'Under 36.5', 75, 37), ml: m('MIA +860', 'DEN -1480', 8, 59),
+    spread: m('MIA +16.5', 'DEN -16.5', 65, 35), total: m('Over 36.5', 'Under 36.5', 76, 38), ml: m('MIA +870', 'DEN -1520', 8, 59),
     moves: { spread: 'Opened DEN -9.5 in May. Now -16.5.', total: 'Opened 42.5 in May. Now 36.5.' }, ref: 'Shawn Smith',
     wx: { head: 'Snow game', roof: 'Outdoor', temp: '36°F', wind: 'N 6 mph', precip: '51%', cond: 'Chance of light snow', impact: 'High' } },
   { id: 'cin-cle', div:['AFC North','2-1','2-1'],lg: 'NFL', chip: 'CIN @ CLE', away: 'Cincinnati', home: 'Cleveland', when: 'Sun 11:00 AM', venue: 'Huntington Bank Field',
-    spread: m('CIN -7', 'CLE +7', 77, 67), total: m('Over 42.5', 'Under 42.5', 56, 7), ml: m('CIN -353', 'CLE +283', 89, 92), ref: 'Alex Moore',
+    spread: m('CIN -7', 'CLE +7', 77, 72), total: m('Over 41.5', 'Under 41.5', 57, 7), ml: m('CIN -361', 'CLE +289', 89, 91), ref: 'Alex Moore',
     wx: { head: 'Rain', roof: 'Outdoor', temp: '58°F', wind: 'SE 12 mph', precip: '96%', cond: 'Light rain', impact: 'High' } },
   { id: 'det-atl', lg: 'NFL', chip: 'DET @ ATL', away: 'Detroit', home: 'Atlanta', when: 'Sun 11:00 AM', venue: 'Mercedes-Benz Stadium',
-    spread: m('DET -4.5', 'ATL +4.5', 90, 89), total: m('Over 54.5', 'Under 54.5', 59, 87), ml: m('DET -246', 'ATL +203', 97, 90), ref: 'Bill Vinovich',
+    spread: m('DET -6.5', 'ATL +6.5', 90, 89), total: m('Over 53.5', 'Under 53.5', 59, 92), ml: m('DET -317', 'ATL +254', 97, 90), ref: 'Bill Vinovich',
     wx: { head: 'Storms outside', roof: 'Retractable roof', temp: '70°F', wind: 'S 10 mph', precip: '89%', cond: 'Showers and thunderstorms', impact: 'Roof likely closed' } },
   { id: 'gb-no', lg: 'NFL', chip: 'GB @ NO', away: 'Green Bay', home: 'New Orleans', when: 'Sun 11:00 AM', venue: 'Caesars Superdome',
-    spread: m('GB -5.5', 'NO +5.5', 88, 87), total: m('Over 43.5', 'Under 43.5', 71, 64), ml: m('GB -270', 'NO +222', 96, 97), ref: 'Craig Wrolstad',
+    spread: m('GB -5.5', 'NO +5.5', 87, 86), total: m('Over 43.5', 'Under 43.5', 71, 64), ml: m('GB -270', 'NO +222', 96, 97), ref: 'Craig Wrolstad',
     wx: { head: 'Dome', roof: 'Dome', cond: 'Indoors, weather not a factor', impact: 'None' } },
   { id: 'jax-chi', lg: 'NFL', chip: 'JAX @ CHI', away: 'Jacksonville', home: 'Chicago', when: 'Sun 11:00 AM', venue: 'Soldier Field',
-    spread: m('JAX +3', 'CHI -3', 41, 30), total: m('Over 44.5', 'Under 44.5', 70, 52), ml: m('JAX +138', 'CHI -163', 33, 53), ref: 'Alex Kemp',
+    spread: m('JAX +3', 'CHI -3', 38, 27), total: m('Over 44.5', 'Under 44.5', 68, 51), ml: m('JAX +140', 'CHI -166', 33, 52), ref: 'Alex Kemp',
     wx: { head: 'Rain game', roof: 'Outdoor', temp: '54°F', wind: 'ENE 15 mph', precip: '100%', cond: 'Rain', impact: 'High' } },
   { id: 'lac-tb', lg: 'NFL', chip: 'LAC @ TB', away: 'LA Chargers', home: 'Tampa Bay', when: 'Sun 11:00 AM', venue: 'Raymond James Stadium',
-    spread: m('LAC +6', 'TB -6', 16, 8), total: m('Over 41.5', 'Under 41.5', 55, 35), ml: m('LAC +242', 'TB -297', 12, 12), ref: 'Clay Martin',
+    spread: m('LAC +6', 'TB -6', 18, 9), total: m('Over 41.5', 'Under 41.5', 56, 36), ml: m('LAC +248', 'TB -305', 12, 12), ref: 'Clay Martin',
     wx: { head: 'Sunny and hot', roof: 'Outdoor', temp: '82°F', wind: 'SSE 8 mph', precip: '0%', cond: 'Sunny', impact: 'Low' } },
   { id: 'sf-nyg', lg: 'NFL', chip: 'SF @ NYG', away: 'San Francisco', home: 'NY Giants', when: 'Sun 11:00 AM', venue: 'MetLife Stadium',
-    spread: m('SF -7', 'NYG +7', 73, 79), total: m('Over 46.5', 'Under 46.5', 81, 72), ml: m('SF -333', 'NYG +268', 88, 38), ref: 'Land Clark',
+    spread: m('SF -7', 'NYG +7', 70, 77), total: m('Over 46.5', 'Under 46.5', 82, 73), ml: m('SF -324', 'NYG +262', 87, 38), ref: 'Land Clark',
     wx: { head: 'Cloudy', roof: 'Outdoor', temp: '54°F', wind: 'E 9 mph', precip: '9%', cond: 'Mostly cloudy', impact: 'Low' } },
   { id: 'was-ten', lg: 'NFL', chip: 'WAS @ TEN', away: 'Washington', home: 'Tennessee', when: 'Sun 11:00 AM', venue: 'Nissan Stadium',
-    spread: m('WAS -3.5', 'TEN +3.5', 80, 72), total: m('Over 43.5', 'Under 43.5', 57, 17), ml: m('WAS -198', 'TEN +166', 84, 80), ref: 'Shawn Hochuli',
+    spread: m('WAS -3.5', 'TEN +3.5', 80, 72), total: m('Over 43.5', 'Under 43.5', 61, 18), ml: m('WAS -202', 'TEN +169', 84, 79), ref: 'Shawn Hochuli',
     wx: { head: 'Storms and wind', roof: 'Outdoor', temp: '71°F', wind: 'S 20 mph', precip: '100%', cond: 'Showers and thunderstorms', impact: 'High' } },
   { id: 'phi-ari', lg: 'NFL', chip: 'PHI @ ARI', away: 'Philadelphia', home: 'Arizona', when: 'Sun 2:05 PM', venue: 'State Farm Stadium',
-    spread: m('PHI -4.5', 'ARI +4.5', 76, 89), total: m('Over 38.5', 'Under 38.5', 93, 53), ml: m('PHI -207', 'ARI +173', 89, 78), ref: 'John Hussey',
+    spread: m('PHI -4.5', 'ARI +4.5', 74, 92), total: m('Over 37.5', 'Under 37.5', 94, 53), ml: m('PHI -212', 'ARI +177', 89, 79), ref: 'John Hussey',
     wx: { head: 'Sunny', roof: 'Retractable roof', temp: '61°F', wind: 'Calm', precip: '0%', cond: 'Sunny', impact: 'Low' } },
   { id: 'buf-ne', div:['AFC East','2-1','3-0'],lg: 'NFL', chip: 'BUF @ NE', away: 'Buffalo', home: 'New England', when: 'Sun 2:25 PM', venue: 'Gillette Stadium',
-    spread: m('BUF -8.5', 'NE +8.5', 35, 38), total: m('Over 44.5', 'Under 44.5', 83, 71), ml: m('BUF -529', 'NE +402', 61, 37), ref: 'Alan Eck',
+    spread: m('BUF -8.5', 'NE +8.5', 35, 40), total: m('Over 44.5', 'Under 44.5', 81, 68), ml: m('BUF -530', 'NE +403', 61, 36), ref: 'Alan Eck',
     wx: { head: 'Partly sunny', roof: 'Outdoor', temp: '43°F', wind: 'E 5 mph', precip: '0%', cond: 'Partly sunny', impact: 'Low' } },
   { id: 'car-min', lg: 'NFL', chip: 'CAR @ MIN', away: 'Carolina', home: 'Minnesota', when: 'Sun 2:25 PM', venue: 'U.S. Bank Stadium',
-    spread: m('CAR +7', 'MIN -7', 37, 12), total: m('Over 44.5', 'Under 44.5', 69, 27), ml: m('CAR +256', 'MIN -315', 18, 27), ref: 'Ron Torbert',
+    spread: m('CAR +7', 'MIN -7', 36, 12), total: m('Over 44.5', 'Under 44.5', 74, 27), ml: m('CAR +254', 'MIN -314', 18, 26), ref: 'Ron Torbert',
     wx: { head: 'Dome', roof: 'Dome', cond: 'Indoors, weather not a factor', impact: 'None' } },
   { id: 'hou-pit', lg: 'NFL', chip: 'HOU @ PIT', away: 'Houston', home: 'Pittsburgh', when: 'Sun 6:20 PM', venue: 'Acrisure Stadium', tv: 'NBC',
-    spread: m('HOU -2.5', 'PIT +2.5', 74, 79), total: m('Over 37.5', 'Under 37.5', 65, 9), ml: m('HOU -135', 'PIT +115', 58, 38), ref: 'Scott Novak',
+    spread: m('HOU -2.5', 'PIT +2.5', 72, 79), total: m('Over 37.5', 'Under 37.5', 65, 7), ml: m('HOU -134', 'PIT +114', 58, 37), ref: 'Scott Novak',
     wx: { head: 'Rain and wind', roof: 'Outdoor', temp: '57°F', wind: 'S 15 mph', precip: '100%', cond: 'Light rain', impact: 'High' } },
   { id: 'dal-sea', lg: 'NFL', chip: 'DAL @ SEA', away: 'Dallas', home: 'Seattle', when: 'Mon 6:15 PM', venue: 'Lumen Field',
-    spread: m('DAL +6.5', 'SEA -6.5', 49, 39), total: m('Over 51.5', 'Under 51.5', 80, 55), ml: m('DAL +239', 'SEA -293', 30, 90), ref: 'Brad Rogers',
+    spread: m('DAL +6.5', 'SEA -6.5', 50, 37), total: m('Over 51.5', 'Under 51.5', 79, 55), ml: m('DAL +237', 'SEA -291', 30, 90), ref: 'Brad Rogers',
     wx: { head: 'No concern yet', roof: 'Outdoor', cond: 'Early forecasts flag no weather concern. Monday night forecast still firming up.', impact: 'Low' } },
   // ---------- COLLEGE ----------
   { id: 'jsu-lib', lg: 'CFB', conf: 'Conference USA', chip: 'CUSA', away: 'Jacksonville St.', home: 'Liberty', aRec: '9-3', hRec: '11-1', when: 'Fri 4:00 PM', venue: 'Williams Stadium, Lynchburg', tv: 'CBSSN',
@@ -332,7 +333,7 @@ function money() {
   const chips = [25, 100, 500, 1000].map(v => `<button class="pill${S.amt === v ? ' on' : ''}" data-amt="${v}">$${v}</button>`).join('');
   const feed = S.feed[g.id].map(f => `<div class="feed"><span style="font-weight:600;color:${f.side === 'a' ? '#C8C8C8' : '#D4AF37'}">${f.pick}</span><span style="font-weight:600">${f.amt}</span><span class="muted">${f.who}</span></div>`).join('');
   const move = g.moves && g.moves[S.market] ? `<div class="muted">Line move: ${g.moves[S.market]}</div>` : '';
-  const src = g.lg === 'NFL' ? 'DraftKings splits as of Fri 10:25 AM MT.' : 'DraftKings splits as of Wed 12:39 PM MT. Lines: DraftKings, Wed.';
+  const src = g.lg === 'NFL' ? 'DraftKings lines and splits as of Fri 11:59 AM MT (Cowboys-Seahawks, Panthers-Vikings, Texans-Steelers: Fri 7:44 AM MT).' : 'DraftKings splits as of Wed 12:39 PM MT. Lines: DraftKings, Wed.';
   return `<div class="pills">${pills}</div>
   <div class="card" style="gap:14px">
     <div class="row"><div style="font-size:13px;font-weight:600;color:#D4AF37">DraftKings splits</div><div class="muted">Real data</div></div>
@@ -534,8 +535,9 @@ function home() {
   const plays = [];
   games.forEach(g => ['spread', 'total', 'ml'].forEach(k => { const sh = sharpShort(g[k]); if (sh) plays.push({ g, k, ...sh }); }));
   const pk = p => (typeof PICKS !== 'undefined' && PICKS[p.g.id] && PICKS[p.g.id].mk === p.k) ? 1 : 0;
-  plays.sort((x, y) => (pk(y) - pk(x)) || (y.gap - x.gap));
-  const hero = plays.slice(0, 5).map(p => `<button class="hero-card${pk(p) ? ' picked' : ''}" data-open="${p.g.id}" data-mk="${p.k}" style="flex:0 0 46%">${pk(p) ? '<span class="ribbon">WW PICK</span>' : ''}
+  const wk = p => (typeof WATCH !== 'undefined' && WATCH[p.g.id] && WATCH[p.g.id].mk === p.k) ? 1 : 0;
+  plays.sort((x, y) => (pk(y) * 2 + wk(y) - pk(x) * 2 - wk(x)) || (y.gap - x.gap));
+  const hero = plays.slice(0, 5).map(p => `<button class="hero-card${pk(p) ? ' picked' : wk(p) ? ' watched' : ''}" data-open="${p.g.id}" data-mk="${p.k}" style="flex:0 0 46%">${pk(p) ? '<span class="ribbon">WW PICK</span>' : wk(p) ? '<span class="ribbon watch">WW WATCH</span>' : ''}
     <span class="muted" style="color:#E9D9A6;font-size:11.5px">${p.g.chip}</span>
     <div class="big" style="font-size:20px">${p.side}</div>
     <div style="font-size:12.5px;color:#F1E6C4">${p.mo}% of the money</div>
@@ -938,6 +940,27 @@ gameView = function () {
   <div class="big" style="font-size:30px;color:#F5F1E6">${p.side} <span style="font-size:16px;color:#A39E91">${p.odds}</span></div><div style="display:flex;gap:4px">${dots}</div>
   <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">${p.sig.map(([k, ok, t]) => `<div style="display:flex;gap:8px;font-size:13px;line-height:1.35"><span style="color:${ok ? '#D4AF37' : '#6B6457'};font-weight:700">${ok ? '✓' : '–'}</span><span><b style="color:${ok ? '#F5F1E6' : '#A39E91'}">${k}:</b> <span style="color:#C9C2B2">${t}</span></span></div>`).join('')}</div>
   <div style="font-size:11.5px;color:#A39E91;border-top:1px solid #3A3016;padding-top:8px">WagerWise Pick record: tracking starts with this pick. Not a guarantee. Bet responsibly.</div></div>`;
+  const i = h.indexOf('<div class="jump">'); return h.slice(0, i) + banner + h.slice(i);
+};
+
+
+// ---------- WAGERWISE WATCH: football leans about 48 hours out; confirmed (or dropped) Saturday night / Sunday morning ----------
+const WATCH = { 'mia-den': { side: 'Under 36.5', odds: '-113', mk: 'total', n: 3, of: 5, when: 'Sunday morning', sig: [
+  ['Smart money', true, '62% of the money on only 24% of the bets'],
+  ['Weather', true, 'Chance of light snow, 36°F at kickoff'],
+  ['Trends vs. the public', true, 'Miami and Denver have each gone Under in 6 of 11, while 76% of bets are on the Over'],
+  ['Refs', false, 'Shawn Smith’s games average 45.6 points, close to league average'],
+  ['Line movement', false, 'Checked again before it becomes a pick'] ] } };
+const _gameCardW = gameCard;
+gameCard = function (g) { let h = _gameCardW(g); if (WATCH[g.id] && !PICKS[g.id]) h = h.replace('<div class="team" style="color:#E6E6E6">', `<span class="wwwatch-mini">WW WATCH</span><div class="team" style="color:#E6E6E6">`); return h; };
+const _gameViewW = gameView;
+gameView = function () {
+  const g = G(), p = WATCH[g.id]; let h = _gameViewW(); if (!p || PICKS[g.id]) return h;
+  const dots = Array.from({ length: p.of }, (_, i) => `<span style="width:22px;height:6px;border-radius:3px;background:${i < p.n ? '#D4AF37' : '#3A3220'}"></span>`).join('');
+  const banner = `<div class="wwwatch"><div class="row" style="align-items:center"><span class="wwwatch-tag">WW WATCH</span><span style="font-size:12px;color:#E9D9A6">${p.n} of ${p.of} signals so far</span></div>
+  <div class="big" style="font-size:26px;color:#F5F1E6">Leaning ${p.side} <span style="font-size:15px;color:#A39E91">${p.odds}</span></div><div style="display:flex;gap:4px">${dots}</div>
+  <div style="display:flex;flex-direction:column;gap:7px;margin-top:2px">${p.sig.map(([k, ok, t]) => `<div style="display:flex;gap:8px;font-size:13px;line-height:1.35"><span style="color:${ok ? '#D4AF37' : '#6B6457'};font-weight:700">${ok ? '✓' : '–'}</span><span><b style="color:${ok ? '#F5F1E6' : '#A39E91'}">${k}:</b> <span style="color:#C9C2B2">${t}</span></span></div>`).join('')}</div>
+  <div style="font-size:11.5px;color:#A39E91;border-top:1px solid #3A3016;padding-top:8px">Not a pick yet. Becomes a WW Pick ${p.when} if the signals still hold, or comes off if they fade.</div></div>`;
   const i = h.indexOf('<div class="jump">'); return h.slice(0, i) + banner + h.slice(i);
 };
 
