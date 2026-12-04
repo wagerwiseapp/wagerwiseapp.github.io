@@ -535,7 +535,7 @@ function home() {
   games.forEach(g => ['spread', 'total', 'ml'].forEach(k => { const sh = sharpShort(g[k]); if (sh) plays.push({ g, k, ...sh }); }));
   const pk = p => (typeof PICKS !== 'undefined' && PICKS[p.g.id] && PICKS[p.g.id].mk === p.k) ? 1 : 0;
   plays.sort((x, y) => (pk(y) - pk(x)) || (y.gap - x.gap));
-  const hero = plays.slice(0, 5).map(p => `<button class="hero-card${pk(p) ? ' picked' : ''}" data-open="${p.g.id}" data-mk="${p.k}" style="flex:0 0 46%">${pk(p) ? '<span class="ribbon">W PICK</span>' : ''}
+  const hero = plays.slice(0, 5).map(p => `<button class="hero-card${pk(p) ? ' picked' : ''}" data-open="${p.g.id}" data-mk="${p.k}" style="flex:0 0 46%">${pk(p) ? '<span class="ribbon">WW PICK</span>' : ''}
     <span class="muted" style="color:#E9D9A6;font-size:11.5px">${p.g.chip}</span>
     <div class="big" style="font-size:20px">${p.side}</div>
     <div style="font-size:12.5px;color:#F1E6C4">${p.mo}% of the money</div>
@@ -927,7 +927,7 @@ const PICKS = { 'buf-van': { side: 'Over 6.5', odds: '-122', mk: 'total', n: 4, 
   ['Defense', true, 'Vancouver allows 4.4 goals a game, most on tonight’s board'],
   ['Scoring trend', true, 'Buffalo: 7+ goals in 15 of 28 games'],
   ['Rest', false, 'Buffalo on a back-to-back. Doesn’t point either way.'] ] } };
-const pickBadge = g => PICKS[g.id] ? `<span class="wwpick-mini">W PICK</span>` : '';
+const pickBadge = g => PICKS[g.id] ? `<span class="wwpick-mini">WW PICK</span>` : '';
 const _gameCard = gameCard;
 gameCard = function (g) { let h = _gameCard(g); if (PICKS[g.id]) h = h.replace('<div class="team" style="color:#E6E6E6">', `${pickBadge(g)}<div class="team" style="color:#E6E6E6">`); return h; };
 const _gameView = gameView;
