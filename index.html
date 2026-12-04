@@ -75,7 +75,7 @@ section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
 <div class="app">
 <header>
 <div class="row">
-<div class="brand"><img src="icon-192.png" width="36" height="36" alt="WagerWise logo" style="border-radius:9px"><span><span>Wager</span><span style="color:#D4AF37">Wise</span></span></div>
+<div class="brand"><img src="logo.png" width="36" height="36" alt="WagerWise logo"><span><span>Wager</span><span style="color:#D4AF37">Wise</span></span></div>
 <div class="live"><span class="dot"></span>LIVE</div>
 </div>
 <div id="picker"></div>
@@ -484,7 +484,7 @@ function installDismissed() { try { return localStorage.getItem('ww_install_hide
 function installBanner() {
   if (isStandalone() || installDismissed()) return '';
   return `<div class="card" style="flex-direction:row;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(180deg,#1C1709,#120F07);border-color:#4A3D1A">
-    <img src="icon-192.png" width="40" height="40" alt="" style="border-radius:10px;flex-shrink:0">
+    <img src="logo.png" width="40" height="40" alt="" style="flex-shrink:0">
     <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px">Get the app</div><div class="muted">Add WagerWise to your home screen</div></div>
     <button data-install="1" style="border:0;border-radius:10px;background:#D4AF37;color:#0A0A0A;font-weight:700;font-size:13px;padding:10px 14px">Add</button>
     <button data-installx="1" aria-label="Dismiss" style="border:0;background:transparent;color:#A39E91;font-size:20px;padding:4px">×</button>
@@ -501,7 +501,7 @@ function showInstallSheet() {
   el.id = 'installSheet';
   el.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center';
   el.innerHTML = `<div style="width:100%;max-width:460px;background:#141414;border-top:1px solid #4A3D1A;border-radius:22px 22px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
-    <div class="row"><div style="display:flex;align-items:center;gap:10px"><img src="icon-192.png" width="36" height="36" alt="" style="border-radius:9px"><span class="big" style="font-size:19px">Add to Home Screen</span></div><button data-closesheet="1" aria-label="Close" style="border:0;background:transparent;color:#A39E91;font-size:26px">×</button></div>
+    <div class="row"><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" width="36" height="36" alt=""><span class="big" style="font-size:19px">Add to Home Screen</span></div><button data-closesheet="1" aria-label="Close" style="border:0;background:transparent;color:#A39E91;font-size:26px">×</button></div>
     <div class="seg-ctl"><button class="${ios ? 'on' : ''}" data-plat="ios">iPhone</button><button class="${ios ? '' : 'on'}" data-plat="android">Android</button></div>
     <div id="platSteps" style="display:flex;flex-direction:column;gap:14px">${ios ? iosSteps : andSteps}</div>
     ${deferredPrompt && !ios ? '<button data-nativeinstall="1" style="border:0;border-radius:12px;background:#D4AF37;color:#0A0A0A;font-weight:700;font-size:15px;min-height:48px">Install now</button>' : ''}<div class="muted" style="text-align:center">It opens full screen like a regular app. Free, no download from the App Store.</div>
