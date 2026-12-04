@@ -25,6 +25,7 @@ button{font-family:inherit;cursor:pointer}
 header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:rgba(10,10,10,.96);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #1F1A10}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.5px}
+.refresh{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3A3220;background:#141414;color:#D4AF37;font:600 13px Inter,sans-serif}.refresh.new{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
@@ -77,7 +78,7 @@ section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
 <header>
 <div class="row">
 <div class="brand"><img src="logo.png" width="36" height="36" alt="WagerWise logo"><span><span>Wager</span><span style="color:#D4AF37">Wise</span></span></div>
-<div class="live"><span class="dot"></span>LIVE</div>
+<button class="refresh" data-refresh="1" aria-label="Refresh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button>
 </div>
 <div id="picker"></div>
 </header>
@@ -739,6 +740,22 @@ weatherTab = function () {
   if (INDOOR.includes(g.lg)) return `<div class="card" style="gap:6px"><div class="muted">${g.venue}</div><div class="big" style="font-size:30px">Indoor</div><div class="muted">Weather doesn’t affect this one.</div></div>`;
   return _weatherTab();
 };
+
+
+// ---------- UPDATE CHECK: refresh button + tells you when new games/lines are published ----------
+let wwVer = null;
+async function wwGetVer() {
+  try { const r = await fetch(location.pathname + '?ww=' + Date.now(), { cache: 'no-store' }); const t = await r.text(); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; } catch (e) { return null; }
+}
+async function wwCheck() {
+  const v = await wwGetVer(); if (!v) return;
+  if (wwVer === null) { wwVer = v; return; }
+  if (v !== wwVer) { const b = document.querySelector('.refresh'); if (b && !b.classList.contains('new')) { b.classList.add('new'); b.lastChild.textContent = 'New updates'; } }
+}
+wwCheck();
+setInterval(() => { if (document.visibilityState === 'visible') wwCheck(); }, 120000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wwCheck(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (b) location.replace(location.pathname + '?v=' + Date.now()); });
 
 render();
 setInterval(() => { if (S.view === 'game') tick(); }, 1800);
