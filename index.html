@@ -107,7 +107,7 @@ const GAMES = [
     spread: m('MIA +16.5', 'DEN -16.5', 65, 38), total: m('Over 36.5', 'Under 36.5', 75, 37), ml: m('MIA +860', 'DEN -1480', 8, 59),
     moves: { spread: 'Opened DEN -9.5 in May. Now -16.5.', total: 'Opened 42.5 in May. Now 36.5.' }, ref: 'Shawn Smith',
     wx: { head: 'Snow game', roof: 'Outdoor', temp: '36°F', wind: 'N 6 mph', precip: '51%', cond: 'Chance of light snow', impact: 'High' } },
-  { id: 'cin-cle', lg: 'NFL', chip: 'CIN @ CLE', away: 'Cincinnati', home: 'Cleveland', when: 'Sun 11:00 AM', venue: 'Huntington Bank Field',
+  { id: 'cin-cle', div:['AFC North','2-1','2-1'],lg: 'NFL', chip: 'CIN @ CLE', away: 'Cincinnati', home: 'Cleveland', when: 'Sun 11:00 AM', venue: 'Huntington Bank Field',
     spread: m('CIN -7', 'CLE +7', 77, 67), total: m('Over 42.5', 'Under 42.5', 56, 7), ml: m('CIN -353', 'CLE +283', 89, 92), ref: 'Alex Moore',
     wx: { head: 'Rain', roof: 'Outdoor', temp: '58°F', wind: 'SE 12 mph', precip: '96%', cond: 'Light rain', impact: 'High' } },
   { id: 'det-atl', lg: 'NFL', chip: 'DET @ ATL', away: 'Detroit', home: 'Atlanta', when: 'Sun 11:00 AM', venue: 'Mercedes-Benz Stadium',
@@ -131,7 +131,7 @@ const GAMES = [
   { id: 'phi-ari', lg: 'NFL', chip: 'PHI @ ARI', away: 'Philadelphia', home: 'Arizona', when: 'Sun 2:05 PM', venue: 'State Farm Stadium',
     spread: m('PHI -4.5', 'ARI +4.5', 76, 89), total: m('Over 38.5', 'Under 38.5', 93, 53), ml: m('PHI -207', 'ARI +173', 89, 78), ref: 'John Hussey',
     wx: { head: 'Sunny', roof: 'Retractable roof', temp: '61°F', wind: 'Calm', precip: '0%', cond: 'Sunny', impact: 'Low' } },
-  { id: 'buf-ne', lg: 'NFL', chip: 'BUF @ NE', away: 'Buffalo', home: 'New England', when: 'Sun 2:25 PM', venue: 'Gillette Stadium',
+  { id: 'buf-ne', div:['AFC East','2-1','3-0'],lg: 'NFL', chip: 'BUF @ NE', away: 'Buffalo', home: 'New England', when: 'Sun 2:25 PM', venue: 'Gillette Stadium',
     spread: m('BUF -8.5', 'NE +8.5', 35, 38), total: m('Over 44.5', 'Under 44.5', 83, 71), ml: m('BUF -529', 'NE +402', 61, 37), ref: 'Alan Eck',
     wx: { head: 'Partly sunny', roof: 'Outdoor', temp: '43°F', wind: 'E 5 mph', precip: '0%', cond: 'Partly sunny', impact: 'Low' } },
   { id: 'car-min', lg: 'NFL', chip: 'CAR @ MIN', away: 'Carolina', home: 'Minnesota', when: 'Sun 2:25 PM', venue: 'U.S. Bank Stadium',
@@ -585,7 +585,7 @@ GAMES.push(
     xa: { home: '10-3', road: '8-2', l10: '8-2', strk: 'W2', ppg: '113.6', opp: '111.5', ats: '13-10' }, xh: { home: '5-4', road: '8-4', l10: '6-4', strk: 'L2', ppg: '115.3', opp: '112.2', ats: '9-12' },
     tips: ['Philadelphia is 16-3 against the East.', 'Atlanta is 3-8 against the spread in its last 11 home games.'],
     inj: { a: [['Jaylen Brown', 'G', 'Hamstring', 'Out'], ['Dean Wade', 'F', 'Hamstring', 'Out'], ['Ariel Hukporti', 'C', 'Achilles', 'Out']], h: [['CJ McCollum', 'G', 'Calf', 'Out'], ['Mouhamed Gueye', 'F', 'Foot', 'Out'], ['Asa Newell', 'F', 'Toe', 'Out'], ['Henri Veesaar', 'C', 'Knee', 'Out']] } },
-  { id: 'sas-dal', rest:['1 day','1 day'],h2h:'Spurs 2-0: won 122-106 (Oct 24) and 112-111 (Nov 4).',ou:['10-13','8-13'],ats2:['9-14','11-10'],cc:['Scott Foster',15,'5-10',33.3,'6-9'],lg: 'NBA', conf: 'NBA Cup quarterfinal', chip: 'SAS @ DAL', away: 'San Antonio', home: 'Dallas', aRec: '18-5', hRec: '12-9', when: 'Fri 7:30 PM', venue: 'American Airlines Center, Dallas', tv: 'Prime Video',
+  { id: 'sas-dal', div:['Southwest','3-1','1-3'],rest:['1 day','1 day'],h2h:'Spurs 2-0: won 122-106 (Oct 24) and 112-111 (Nov 4).',ou:['10-13','8-13'],ats2:['9-14','11-10'],cc:['Scott Foster',15,'5-10',33.3,'6-9'],lg: 'NBA', conf: 'NBA Cup quarterfinal', chip: 'SAS @ DAL', away: 'San Antonio', home: 'Dallas', aRec: '18-5', hRec: '12-9', when: 'Fri 7:30 PM', venue: 'American Airlines Center, Dallas', tv: 'Prime Video',
     spread: m('SAS -8.5', 'DAL +8.5', 78, 69), total: m('Over 224.5', 'Under 224.5', 86, 11), ml: m('SAS -327', 'DAL +263', 86, 83),
     note: 'Single elimination. Spurs have won both meetings this season.',
     crew: ['Scott Foster', 'Sean Corbin', 'Brandon Adair'],
@@ -613,7 +613,7 @@ GAMES.push(
     xa: { home: '7-7-1', road: '5-10-1', l10: '4-6-0', strk: 'L3', gf: 83, ga: 123 }, xh: { home: '6-6-2', road: '8-3-3', l10: '6-3-1', strk: 'W1', gf: 85, ga: 81 },
     tips: ['Last meeting went to an eight-round shootout. San Jose won it.', 'Celebrini (13 G, 23 A) vs Schaefer (9 G, 17 A).'],
     inj: { a: [['Igor Chernyshov', 'LW', '', 'IR'], ['Quentin Musty', 'LW', '', 'IR'], ['Kyle Keyser', 'G', '', 'IR']], h: [['Ryan Pulock', 'D', '', 'Out'], ['Anthony Duclair', 'LW', '', 'IR'], ['Kyle Palmieri', 'RW', '', 'IR']] } },
-  { id: 'chi-stl', rest:['Back-to-back','1 day'],h2h:'Blackhawks 1-0: won 4-2 (Oct 6).',o7:['13 of 29','13 of 28'],lg: 'NHL', conf: 'NHL', chip: 'CHI @ STL', away: 'Chicago', home: 'St. Louis', aRec: '12-15-2', hRec: '14-11-3', when: 'Fri 6:00 PM', venue: 'Enterprise Center, St. Louis', tv: 'NHL Network',
+  { id: 'chi-stl', div:['Central','4-4-1','4-5-0'],rest:['Back-to-back','1 day'],h2h:'Blackhawks 1-0: won 4-2 (Oct 6).',o7:['13 of 29','13 of 28'],lg: 'NHL', conf: 'NHL', chip: 'CHI @ STL', away: 'Chicago', home: 'St. Louis', aRec: '12-15-2', hRec: '14-11-3', when: 'Fri 6:00 PM', venue: 'Enterprise Center, St. Louis', tv: 'NHL Network',
     spread: m('CHI +1.5', 'STL -1.5', 10, 0), total: m('Over 6.5', 'Under 6.5', 0, 0), ml: m('CHI +235', 'STL -290', 4, 34),
     goalies: ['Commesso', 'Hofer'], refsN: [['Tom Chmielewski', '6.4', '8.5', '42%'], ['Jean Hebert', '5.7', '9.2', '68%']],
     xa: { home: '8-6-1', road: '4-9-1', l10: '7-2-1', strk: 'L1', gf: 75, ga: 108 }, xh: { home: '9-5-1', road: '5-6-2', l10: '6-3-1', strk: 'L2', gf: 92, ga: 90 },
@@ -625,7 +625,7 @@ GAMES.push(
     xa: { home: '5-7-0', road: '7-4-5', l10: '4-4-2', strk: 'W1', gf: 87, ga: 93 }, xh: { home: '2-10-0', road: '4-12-2', l10: '3-6-1', strk: 'L5', gf: 80, ga: 131 },
     tips: ['Vancouver has two home wins all season and has lost five straight.', 'Buffalo shut out Calgary 4-0 on Thursday, so this is a back-to-back.'],
     inj: { a: [['Noah Ostlund', 'C', '', 'IR'], ['Tyson Kozak', 'C', '', 'IR']], h: [['Elias Pettersson', 'C', '', 'IR'], ['Filip Chytil', 'C', '', 'IR'], ['Zeev Buium', 'D', '', 'Out'], ['Guillaume Brisebois', 'D', '', 'IR'], ['Mackenzie MacEachern', 'LW', '', 'IR'], ['Elias N. Pettersson', 'D', '', 'Day-to-day']] } },
-  { id: 'sea-ana', rest:['Back-to-back','2 days'],h2h:'Kraken 1-0: won 3-2 (Nov 23).',o7:['14 of 26','18 of 29'],lg: 'NHL', conf: 'NHL', chip: 'SEA @ ANA', away: 'Seattle', home: 'Anaheim', aRec: '13-11-2', hRec: '12-15-2', when: 'Fri 8:00 PM', venue: 'Honda Center, Anaheim', tv: 'ESPN+',
+  { id: 'sea-ana', div:['Pacific','6-4-1','7-5-1'],rest:['Back-to-back','2 days'],h2h:'Kraken 1-0: won 3-2 (Nov 23).',o7:['14 of 26','18 of 29'],lg: 'NHL', conf: 'NHL', chip: 'SEA @ ANA', away: 'Seattle', home: 'Anaheim', aRec: '13-11-2', hRec: '12-15-2', when: 'Fri 8:00 PM', venue: 'Honda Center, Anaheim', tv: 'ESPN+',
     spread: m('SEA +1.5', 'ANA -1.5', 22, 4), total: m('Over 6.5', 'Under 6.5', 50, 84), ml: m('SEA +164', 'ANA -198', 29, 4),
     goalies: ['Daccord (likely)', 'Dostal (likely)'], refsN: [['Frederick L’Ecuyer', '6.8', '6.7', '58%'], ['Carter Sandlak', '7.1', '7.3', '65%']],
     xa: { home: '8-6-1', road: '5-5-1', l10: '4-5-1', strk: 'W1', gf: 83, ga: 88 }, xh: { home: '5-7-2', road: '7-8-0', l10: '2-7-1', strk: 'L3', gf: 107, ga: 110 },
@@ -868,9 +868,11 @@ injuries = function () {
   return list(g.away, g.inj.a) + list(g.home, g.inj.h) + `<div class="muted" style="font-size:11px">Source: ESPN injury report, Fri Dec 4.${g.lg === 'NHL' ? ' IR = injured reserve.' : ' Day-to-day players get a final call near tip-off.'}</div>`;
 };
 
+const divCard = g => g.div ? recCard('Division rivalry', `${g.div[0]} game`, [[`${g.away} vs ${g.div[0]}`, g.div[1], colr(g.div[1])], [`${g.home} vs ${g.div[0]}`, g.div[2], colr(g.div[2])]], 'Record against division opponents this season. Source: ESPN standings, Dec 4.') : '';
 const _trends = trends;
 trends = function () {
   const g = G();
+  if (g.div && !g.xa && g.lg !== 'CBB') return divCard(g) + _trends();
   if (g.lg === 'CBB') return `<div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Trends</div><div class="muted">Team trends for college basketball are coming next. For now this game shows lines and DraftKings money.</div></div>`;
   if (!g.xa) return _trends();
   const a = g.xa, h = g.xh, nhl = g.lg === 'NHL';
@@ -880,6 +882,7 @@ trends = function () {
   if (nhl) out += rec('Goals for / against', [[g.away, `${a.gf} / ${a.ga}`, a.gf >= a.ga ? '#D4AF37' : '#FF6B6B'], [g.home, `${h.gf} / ${h.ga}`, h.gf >= h.ga ? '#D4AF37' : '#FF6B6B']])
     + rec('Projected goalies', [[g.away, g.goalies[0]], [g.home, g.goalies[1]]], 'Starters are confirmed close to puck drop.');
   else out += rec('Points per game / allowed', [[g.away, `${a.ppg} / ${a.opp}`], [g.home, `${h.ppg} / ${h.opp}`]], a.ats ? `Against the spread: ${g.away} ${a.ats}, ${g.home} ${h.ats}.` : '');
+  out += divCard(g);
   if (g.rest) {
     const rc = r => /Back/.test(r) ? '#FF6B6B' : '#D4AF37';
     const edge = g.rest[0] === g.rest[1] ? 'Same rest for both teams.' : /Back/.test(g.rest[0]) && !/Back/.test(g.rest[1]) ? `${g.away} played last night. ${g.home} is rested.` : /Back/.test(g.rest[1]) && !/Back/.test(g.rest[0]) ? `${g.home} played last night. ${g.away} is rested.` : `${parseInt(g.rest[0]) > parseInt(g.rest[1]) ? g.away : g.home} has the extra day off.`;
