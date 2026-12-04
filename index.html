@@ -32,7 +32,7 @@ header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;positi
 .seg-ctl button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#A39E91;font-weight:600;font-size:14px}
 .seg-ctl button.on{background:#F5F1E6;color:#0A0A0A}
 main{flex:1;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
-.h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;margin:10px 0 0;letter-spacing:-.3px}
+.h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;margin:10px 0 0;letter-spacing:-.3px;color:#D4AF37}
 .sub{color:#A39E91;font-size:13px;margin-top:-8px}
 .card{background:#141414;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid #262014}
 .muted{color:#A39E91;font-size:12.5px}
@@ -67,7 +67,7 @@ main{flex:1;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
 .jump{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px}
 .jump button{flex:0 0 auto;border:1px solid #3A3220;background:#141414;color:#E6E0D0;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
 section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
-.sh{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-top:8px}
+.sh{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-top:8px;color:#D4AF37}
 .sh::before{content:"";width:4px;height:18px;border-radius:2px;background:#D4AF37}
 </style>
 </head>
@@ -193,9 +193,9 @@ function refsDen() {
     .map(([pos, n, num]) => `<div class="row" style="font-size:13px;padding:6px 0;border-top:1px solid #262014"><span class="muted" style="font-size:13px">${pos}</span><span>${n} <span class="muted">#${num}</span></span></div>`).join('');
   return `<div class="card" style="gap:4px"><div class="muted">Officiating crew · Dolphins at Broncos</div><div class="big" style="font-size:22px">Shawn Smith's crew</div><div class="muted">7 officials · stats from their 9 games in 2026</div></div>
   <div class="grid">${stat('Flags / game', '13.0', '0.9 under league avg', '#D4AF37')}${stat('Penalty yards', '106.8', 'League avg 109.7', '#A39E91')}${stat('Flags on home team', '5.4', 'per game', '#A39E91')}${stat('Flags on road team', '7.6', 'per game', '#D4AF37')}</div>
-  <div class="card"><div style="font-size:13px;font-weight:600">Smith's crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
+  <div class="card"><div style="font-size:13px;font-weight:600;color:#D4AF37">Smith's crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
   <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>This crew flags the road team about 40% more than the home team. Miami is the road team.</div>
-  <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Home team record with this crew</div><div class="big" style="font-size:22px">5-4</div><div class="muted">Their games average 45.6 points. This total is 36.5.</div></div>
+  <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Home team record with this crew</div><div class="big" style="font-size:22px">5-4</div><div class="muted">Their games average 45.6 points. This total is 36.5.</div></div>
   <div class="card" style="gap:0"><div style="font-size:13px;font-weight:600;padding-bottom:8px">The crew</div>${crew}<div class="muted" style="font-size:11px;padding-top:8px">Regular 2026 crew. The league can swap in substitutes in any week.</div></div>
   <div class="muted" style="font-size:11px">Assignment and crew: Football Zebras. Crew stats: hizzle.com.</div>`;
 }
@@ -216,7 +216,7 @@ function coaches() {
     ${row('With Shawn Smith’s crew', 'n/a', 'Couldn’t find a public record of Miami’s games with this crew this season.')}
   </div>
   <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>Payton has a long memory: Miami beat his Broncos 70-20 in their last meeting.</div>
-  <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Shawn Smith’s crew, betting history</div><div class="muted">Home teams are 61-62-5 against the spread in his career. Totals are 65-65-1.</div></div>
+  <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Shawn Smith’s crew, betting history</div><div class="muted">Home teams are 61-62-5 against the spread in his career. Totals are 65-65-1.</div></div>
   <div class="muted" style="font-size:11px">Sources: SI (Payton by month), Saints game notes, CBS Sports, X trend summary (Broncos with Smith), Sharp Football Analysis, AP.</div>`;
 }
 
@@ -271,7 +271,7 @@ function player() {
   return `<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px">${picks}</div>
   <div class="card" style="gap:10px"><div><div class="muted">${p.pos} · ${home ? 'Denver' : 'Miami'}</div><div class="big" style="font-size:22px">${p.name}</div></div>
   <div class="muted">Game-day forecast</div><div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div></div>
-  <div class="card"><div class="row" style="font-size:13px"><span style="font-weight:600">${p.stat}</span><span class="muted">Prop line ${p.line} (${p.src})</span></div>${rows}<div class="muted" style="font-size:11px">White tick = prop line</div></div>
+  <div class="card"><div class="row" style="font-size:13px"><span style="font-weight:600;color:#D4AF37">${p.stat}</span><span class="muted">Prop line ${p.line} (${p.src})</span></div>${rows}<div class="muted" style="font-size:11px">White tick = prop line</div></div>
   <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">TODAY</span>${p.today}</div>
   <div class="muted" style="font-size:11px">Forecast: National Weather Service, issued Dec 3. Projections: Stats Insider. Stats: SI, Squawka, Sports Interaction.</div>`;
 }
@@ -331,7 +331,7 @@ function money() {
   const src = g.lg === 'NFL' ? 'DraftKings splits as of Fri 10:25 AM MT.' : 'DraftKings splits as of Wed 12:39 PM MT. Lines: DraftKings, Wed.';
   return `<div class="pills">${pills}</div>
   <div class="card" style="gap:14px">
-    <div class="row"><div style="font-size:13px;font-weight:600">DraftKings splits</div><div class="muted">Real data</div></div>
+    <div class="row"><div style="font-size:13px;font-weight:600;color:#D4AF37">DraftKings splits</div><div class="muted">Real data</div></div>
     <div class="row" style="font-size:14px;font-weight:700"><span style="color:#C8C8C8">${mk.a}</span><span style="color:#D4AF37">${mk.b}</span></div>
     ${splitRow('Money (handle)', mk.aMoney, 14, '#C8C8C8', '#D4AF37')}
     ${splitRow('Bets (tickets)', mk.aBets, 8, '#8C8C8C', '#9C7F24')}
@@ -339,7 +339,7 @@ function money() {
     ${move}${g.note ? `<div class="muted">${g.note}</div>` : ''}
   </div>
   <div class="card" style="gap:10px">
-    <div class="row"><div style="font-size:13px;font-weight:600">WagerWise community</div><div class="muted">Demo data</div></div>
+    <div class="row"><div style="font-size:13px;font-weight:600;color:#D4AF37">WagerWise community</div><div class="muted">Demo data</div></div>
     <div class="row" style="align-items:baseline"><div style="font-size:13px;color:#A39E91">Money tracked</div><div class="big" style="font-size:26px">${fmt(c.am + c.bm)}</div></div>
     <div class="muted">${(c.at + c.bt).toLocaleString()} bets logged on this market</div>
     <div class="row muted"><span>${cA}%</span><span>Community money</span><span>${100 - cA}%</span></div>${bar(cA, 10, '#C8C8C8', '#D4AF37')}
@@ -348,7 +348,7 @@ function money() {
     <div class="pills"><button class="bet" style="background:#C8C8C8" data-bet="a">${mk.a}</button><button class="bet" style="background:#D4AF37" data-bet="b">${mk.b}</button></div>
     <div class="muted" style="font-size:11px">Community bets are simulated in this prototype. Real version: verified by syncing your sportsbook slip.</div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;font-weight:600">Live feed (demo)</div>${feed}</div>
+  <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Live feed (demo)</div>${feed}</div>
   <div class="muted" style="font-size:11px">${src}</div>`;
 }
 function refs() {
@@ -369,9 +369,9 @@ function refs() {
   const totEdge = fl >= 15 ? 'One of the flag-heaviest crews in the league. More flags means more stopped drives.' : fl <= 12 ? 'One of the lightest-whistle crews in the league. Games tend to flow.' : '';
   return `<div class="card" style="gap:4px"><div class="muted">Officiating crew · ${g.chip}</div><div class="big" style="font-size:22px">${g.ref}'s crew</div><div class="muted">7 officials · stats from their ${gm} games in 2026</div></div>
   <div class="grid">${stat('Flags / game', fl.toFixed(1), (dfl > 0 ? '+' : '') + dfl + ' vs league avg', fl > LG.flags ? '#D4AF37' : '#D4AF37')}${stat('Penalty yards', yd, 'League avg ' + LG.yards, '#A39E91')}${stat('Flags on home team', hm, 'per game', '#A39E91')}${stat('Flags on road team', aw, 'per game', '#A39E91')}</div>
-  <div class="card"><div style="font-size:13px;font-weight:600">${g.ref}'s crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
+  <div class="card"><div style="font-size:13px;font-weight:600;color:#D4AF37">${g.ref}'s crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
   <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>${edge} ${totEdge}</div>
-  <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Home team record with this crew</div><div class="big" style="font-size:22px">${wl}</div><div class="muted">Their games average ${pts} points. This total is ${g.total.a.replace('Over ', '')}.</div></div>
+  <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Home team record with this crew</div><div class="big" style="font-size:22px">${wl}</div><div class="muted">Their games average ${pts} points. This total is ${g.total.a.replace('Over ', '')}.</div></div>
   <div class="muted" style="font-size:11px">Assignment: Football Zebras. Crew stats: hizzle.com.</div>`;
 }
 function weatherTab() {
@@ -386,7 +386,7 @@ function weatherTab() {
     <div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div>
     <div style="font-size:14px">${w.cond}</div>
   </div>
-  <div class="card" style="gap:6px"><div class="row"><span style="font-size:13px;font-weight:600">Weather impact</span><span class="big" style="font-size:18px;color:${col}">${w.impact}</span></div>
+  <div class="card" style="gap:6px"><div class="row"><span style="font-size:13px;font-weight:600;color:#D4AF37">Weather impact</span><span class="big" style="font-size:18px;color:${col}">${w.impact}</span></div>
   <div class="muted">${w.impact === 'High' ? 'Rain, wind or snow can slow passing and kicking. Check how the total has moved.' : w.impact === 'None' ? 'Indoor game. Weather won’t touch this one.' : 'Nothing major in the forecast so far.'}</div></div>
   <div class="muted" style="font-size:11px">${g.lg === 'NFL' ? 'Kickoff forecast: DraftKings Network, Fri Dec 4. Monday game: FF Beacon.' : 'Sources: Action Network, Covers. Forecasts change before kickoff.'}</div>`;
 }
@@ -396,7 +396,7 @@ const SLOTNAME = { early: 'Sunday early (11 AM MT)', late: 'Sunday late afternoo
 function wl(r) { const p = r.split('-').map(Number); return p[0] + p[1] + (p[2] || 0); }
 function recCard(title, sub, rows, banner) {
   const rr = rows.map(([team, r, hl]) => `<div class="row" style="padding:8px 0;border-top:1px solid #262014"><span style="font-size:13px">${team}</span><span class="big" style="font-size:18px;color:${hl || '#F5F1E6'}">${r}</span></div>`).join('');
-  return `<div class="card" style="gap:0"><div style="font-size:13px;font-weight:600">${title}</div><div class="muted" style="padding:2px 0 8px">${sub}</div>${rr}${banner ? `<div class="muted" style="padding-top:8px">${banner}</div>` : ''}</div>`;
+  return `<div class="card" style="gap:0"><div style="font-size:13px;font-weight:600;color:#D4AF37">${title}</div><div class="muted" style="padding:2px 0 8px">${sub}</div>${rr}${banner ? `<div class="muted" style="padding-top:8px">${banner}</div>` : ''}</div>`;
 }
 const colr = r => { if (!r || r === '0-0') return '#A39E91'; const [w, l] = r.split('-').map(Number); return w > l ? '#D4AF37' : w < l ? '#FF6B6B' : '#F5F1E6'; };
 function trends() {
@@ -404,7 +404,7 @@ function trends() {
   if (g.lg === 'CFB') {
     const rows = CFBMI[g.id].map(([t, mi]) => [t, mi.toLocaleString() + ' mi', mi >= 1000 ? '#D4AF37' : '#F5F1E6']);
     return recCard('Travel to the game', 'Straight-line miles from campus to the stadium', rows, CFBMI[g.id].some(x => x[1] >= 1000) ? 'Over 1,000 miles: a long trip for a title game.' : 'No team in this game travels over 1,000 miles.')
-      + `<div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Cold-weather and time-slot records</div><div class="muted">Season splits by temperature and kickoff time are NFL only for now.</div></div>`;
+      + `<div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Cold-weather and time-slot records</div><div class="muted">Season splits by temperature and kickoff time are NFL only for now.</div></div>`;
   }
   const t = TR[g.id], a = t.a, h = t.h;
   const long = t.mi >= 1000;
@@ -424,7 +424,7 @@ function injuries() {
   if (g.lg === 'CFB') return `<div class="card" style="gap:6px"><div class="muted">${g.conf}</div><div class="big" style="font-size:22px">No injury report</div><div class="muted">College teams don’t file the league-wide injury reports the NFL does, so there’s no reliable list to show for this game.</div></div>`;
   const t = TR[g.id];
   const col = s => s === 'Out' ? '#FF6B6B' : s === 'Doubtful' ? '#D4AF37' : '#E8C547';
-  const list = (team, arr) => `<div class="card" style="gap:0"><div class="row" style="padding-bottom:8px"><span style="font-size:13px;font-weight:600">${team}</span><span class="muted">${arr.length} listed</span></div>${arr.length ? arr.map(([n, pos, inj, st]) => `<div class="row" style="padding:8px 0;border-top:1px solid #262014"><span style="font-size:13px">${n} <span class="muted">${pos}${inj ? ' · ' + inj : ''}</span></span><span style="font-size:12px;font-weight:700;color:${col(st)}">${st.toUpperCase()}</span></div>`).join('') : '<div class="muted" style="padding:8px 0;border-top:1px solid #262014">No skill players or starters listed.</div>'}</div>`;
+  const list = (team, arr) => `<div class="card" style="gap:0"><div class="row" style="padding-bottom:8px"><span style="font-size:13px;font-weight:600;color:#D4AF37">${team}</span><span class="muted">${arr.length} listed</span></div>${arr.length ? arr.map(([n, pos, inj, st]) => `<div class="row" style="padding:8px 0;border-top:1px solid #262014"><span style="font-size:13px">${n} <span class="muted">${pos}${inj ? ' · ' + inj : ''}</span></span><span style="font-size:12px;font-weight:700;color:${col(st)}">${st.toUpperCase()}</span></div>`).join('') : '<div class="muted" style="padding:8px 0;border-top:1px solid #262014">No skill players or starters listed.</div>'}</div>`;
   return list(g.away, t.ia) + list(g.home, t.ih)
     + `<div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">HEADS UP</span>These are midweek statuses. Official game designations come out Friday afternoon and can change.</div>
     <div class="muted" style="font-size:11px">Out and Doubtful for all positions, Questionable for QB, RB, WR and TE. Source: Balladex (ESPN data), Dec 4. Denver and Miami adds: Action Network, SI.</div>`;
@@ -504,7 +504,7 @@ function showInstallSheet() {
     <div class="row"><div style="display:flex;align-items:center;gap:10px"><img src="icon-192.png" width="36" height="36" alt="" style="border-radius:9px"><span class="big" style="font-size:19px">Add to Home Screen</span></div><button data-closesheet="1" aria-label="Close" style="border:0;background:transparent;color:#A39E91;font-size:26px">×</button></div>
     <div class="seg-ctl"><button class="${ios ? 'on' : ''}" data-plat="ios">iPhone</button><button class="${ios ? '' : 'on'}" data-plat="android">Android</button></div>
     <div id="platSteps" style="display:flex;flex-direction:column;gap:14px">${ios ? iosSteps : andSteps}</div>
-    <div class="muted" style="text-align:center">It opens full screen like a regular app. Free, no download from the App Store.</div>
+    ${deferredPrompt && !ios ? '<button data-nativeinstall="1" style="border:0;border-radius:12px;background:#D4AF37;color:#0A0A0A;font-weight:700;font-size:15px;min-height:48px">Install now</button>' : ''}<div class="muted" style="text-align:center">It opens full screen like a regular app. Free, no download from the App Store.</div>
   </div>`;
   el.dataset.ios = iosSteps; el.dataset.and = andSteps;
   document.body.appendChild(el);
@@ -514,10 +514,10 @@ document.addEventListener('click', async e => {
   if (sheet && e.target === sheet) { sheet.remove(); return; }
   if (!b) return;
   if (b.dataset.install) {
-    if (deferredPrompt && !isIOS()) { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (x) {} deferredPrompt = null; }
-    else showInstallSheet();
+    showInstallSheet();
   } else if (b.dataset.installx) { try { localStorage.setItem('ww_install_hide', '1'); } catch (x) {} render(); }
   else if (b.dataset.closesheet && sheet) sheet.remove();
+  else if (b.dataset.nativeinstall && deferredPrompt) { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (x) {} deferredPrompt = null; if (sheet) sheet.remove(); }
   else if (b.dataset.plat && sheet) {
     sheet.querySelectorAll('[data-plat]').forEach(x => x.classList.toggle('on', x === b));
     sheet.querySelector('#platSteps').innerHTML = b.dataset.plat === 'ios' ? sheet.dataset.ios : sheet.dataset.and;
