@@ -25,6 +25,7 @@ button{font-family:inherit;cursor:pointer}
 header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:rgba(10,10,10,.96);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #1F1A10}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.5px}
+.wwpick{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2A220E,#141008);border:1.5px solid #D4AF37;box-shadow:0 0 24px rgba(212,175,55,.18)}.wwpick-tag{background:#D4AF37;color:#0A0A0A;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:4px 8px;border-radius:6px}.wwpick-mini{align-self:flex-start;background:#D4AF37;color:#0A0A0A;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:2px 6px;border-radius:4px;margin-bottom:2px}
 .refresh{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3A3220;background:#141414;color:#D4AF37;font:600 13px Inter,sans-serif}.refresh.new{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
@@ -619,7 +620,7 @@ GAMES.push(
     tips: ['Chicago won six straight before a 6-0 loss in Nashville on Thursday.', 'Bedard, Kane and Byram are all on IR.'],
     inj: { a: [['Connor Bedard', 'C', '', 'IR'], ['Patrick Kane', 'RW', '', 'IR'], ['Bowen Byram', 'D', '', 'IR']], h: [] } },
   { id: 'buf-van', rest:['Back-to-back','2 days'],h2h:'First meeting this season.',o7:['15 of 28','14 of 30'],lg: 'NHL', conf: 'NHL', chip: 'BUF @ VAN', away: 'Buffalo', home: 'Vancouver', aRec: '12-11-5', hRec: '6-22-2', when: 'Fri 7:00 PM', venue: 'Rogers Arena, Vancouver', tv: 'ESPN+',
-    spread: m('BUF -1.5', 'VAN +1.5', 91, 85), total: m('Over 6.5', 'Under 6.5', 33, 93), ml: m('BUF -198', 'VAN +164', 97, 92),
+    spread: m('BUF -1.5', 'VAN +1.5', 91, 85), total: m('Over 6.5', 'Under 6.5', 32, 89), ml: m('BUF -198', 'VAN +164', 97, 92),
     goalies: ['Lyon (likely)', 'Merilainen (likely)'], refsN: [['Stephen Hiff', '7.0', '7.3', '50%'], ['Gord Dwyer', '6.7', '7.5', '42%']],
     xa: { home: '5-7-0', road: '7-4-5', l10: '4-4-2', strk: 'W1', gf: 87, ga: 93 }, xh: { home: '2-10-0', road: '4-12-2', l10: '3-6-1', strk: 'L5', gf: 80, ga: 131 },
     tips: ['Vancouver has two home wins all season and has lost five straight.', 'Buffalo shut out Calgary 4-0 on Thursday, so this is a back-to-back.'],
@@ -913,6 +914,27 @@ wwCheck();
 setInterval(() => { if (document.visibilityState === 'visible') wwCheck(); }, 120000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wwCheck(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (b) location.replace(location.pathname + '?v=' + Date.now()); });
+
+// ---------- WAGERWISE PICK (logged in the private Pick Log sheet) ----------
+const PICKS = { 'buf-van': { side: 'Over 6.5', odds: '-122', mk: 'total', n: 4, of: 5, sig: [
+  ['Smart money', true, '89% of the money on only 32% of the bets'],
+  ['Refs', true, 'Hiff and Dwyer average 6.9 goals a game this season'],
+  ['Defense', true, 'Vancouver allows 4.4 goals a game, most on tonight’s board'],
+  ['Scoring trend', true, 'Buffalo: 7+ goals in 15 of 28 games'],
+  ['Rest', false, 'Buffalo on a back-to-back. Doesn’t point either way.'] ] } };
+const pickBadge = g => PICKS[g.id] ? `<span class="wwpick-mini">W PICK</span>` : '';
+const _gameCard = gameCard;
+gameCard = function (g) { let h = _gameCard(g); if (PICKS[g.id]) h = h.replace('<div class="team" style="color:#E6E6E6">', `${pickBadge(g)}<div class="team" style="color:#E6E6E6">`); return h; };
+const _gameView = gameView;
+gameView = function () {
+  const g = G(), p = PICKS[g.id]; let h = _gameView(); if (!p) return h;
+  const dots = Array.from({ length: p.of }, (_, i) => `<span style="width:22px;height:6px;border-radius:3px;background:${i < p.n ? '#D4AF37' : '#3A3220'}"></span>`).join('');
+  const banner = `<div class="wwpick"><div class="row" style="align-items:center"><span class="wwpick-tag">WAGERWISE PICK</span><span style="font-size:12px;color:#E9D9A6">${p.n} of ${p.of} signals agree</span></div>
+  <div class="big" style="font-size:30px;color:#F5F1E6">${p.side} <span style="font-size:16px;color:#A39E91">${p.odds}</span></div><div style="display:flex;gap:4px">${dots}</div>
+  <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">${p.sig.map(([k, ok, t]) => `<div style="display:flex;gap:8px;font-size:13px;line-height:1.35"><span style="color:${ok ? '#D4AF37' : '#6B6457'};font-weight:700">${ok ? '✓' : '–'}</span><span><b style="color:${ok ? '#F5F1E6' : '#A39E91'}">${k}:</b> <span style="color:#C9C2B2">${t}</span></span></div>`).join('')}</div>
+  <div style="font-size:11.5px;color:#A39E91;border-top:1px solid #3A3016;padding-top:8px">WagerWise Pick record: tracking starts with this pick. Not a guarantee. Bet responsibly.</div></div>`;
+  const i = h.indexOf('<div class="jump">'); return h.slice(0, i) + banner + h.slice(i);
+};
 
 render();
 setInterval(() => { if (S.view === 'game') tick(); }, 1800);
