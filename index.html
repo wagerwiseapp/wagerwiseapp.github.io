@@ -475,6 +475,55 @@ function gameCard(g) {
     <span aria-hidden="true" style="width:8px;height:8px;border-radius:4px;flex-shrink:0;background:${sharp ? '#D4AF37' : 'transparent'};box-shadow:${sharp ? '0 0 8px #D4AF37' : 'none'}"></span>
   </button>`;
 }
+// ---------- ADD TO HOME SCREEN ----------
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function installDismissed() { try { return localStorage.getItem('ww_install_hide') === '1'; } catch (e) { return false; } }
+function installBanner() {
+  if (isStandalone() || installDismissed()) return '';
+  return `<div class="card" style="flex-direction:row;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(180deg,#1C1709,#120F07);border-color:#4A3D1A">
+    <img src="icon-192.png" width="40" height="40" alt="" style="border-radius:10px;flex-shrink:0">
+    <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px">Get the app</div><div class="muted">Add WagerWise to your home screen</div></div>
+    <button data-install="1" style="border:0;border-radius:10px;background:#D4AF37;color:#0A0A0A;font-weight:700;font-size:13px;padding:10px 14px">Add</button>
+    <button data-installx="1" aria-label="Dismiss" style="border:0;background:transparent;color:#A39E91;font-size:20px;padding:4px">×</button>
+  </div>`;
+}
+function showInstallSheet() {
+  const ios = isIOS();
+  const share = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  const dots = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+  const step = (n, t) => `<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:13px;background:#D4AF37;color:#0A0A0A;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">${n}</span><div style="font-size:15px;line-height:1.4;padding-top:2px">${t}</div></div>`;
+  const iosSteps = [step(1, `Open <b>wagerwiseapp.com</b> in <b>Safari</b>.`), step(2, `Tap the Share button ${share} at the bottom of the screen.`), step(3, `Scroll down and tap <b>Add to Home Screen</b>.`), step(4, `Tap <b>Add</b>. The gold W appears on your home screen.`)].join('');
+  const andSteps = [step(1, `Open <b>wagerwiseapp.com</b> in <b>Chrome</b>.`), step(2, `Tap the menu ${dots} in the top-right corner.`), step(3, `Tap <b>Add to Home screen</b> (or <b>Install app</b>).`), step(4, `Tap <b>Add</b>. The gold W appears on your home screen.`)].join('');
+  const el = document.createElement('div');
+  el.id = 'installSheet';
+  el.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center';
+  el.innerHTML = `<div style="width:100%;max-width:460px;background:#141414;border-top:1px solid #4A3D1A;border-radius:22px 22px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:16px">
+    <div class="row"><div style="display:flex;align-items:center;gap:10px"><img src="icon-192.png" width="36" height="36" alt="" style="border-radius:9px"><span class="big" style="font-size:19px">Add to Home Screen</span></div><button data-closesheet="1" aria-label="Close" style="border:0;background:transparent;color:#A39E91;font-size:26px">×</button></div>
+    <div class="seg-ctl"><button class="${ios ? 'on' : ''}" data-plat="ios">iPhone</button><button class="${ios ? '' : 'on'}" data-plat="android">Android</button></div>
+    <div id="platSteps" style="display:flex;flex-direction:column;gap:14px">${ios ? iosSteps : andSteps}</div>
+    <div class="muted" style="text-align:center">It opens full screen like a regular app. Free, no download from the App Store.</div>
+  </div>`;
+  el.dataset.ios = iosSteps; el.dataset.and = andSteps;
+  document.body.appendChild(el);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); const sheet = document.getElementById('installSheet');
+  if (sheet && e.target === sheet) { sheet.remove(); return; }
+  if (!b) return;
+  if (b.dataset.install) {
+    if (deferredPrompt && !isIOS()) { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (x) {} deferredPrompt = null; }
+    else showInstallSheet();
+  } else if (b.dataset.installx) { try { localStorage.setItem('ww_install_hide', '1'); } catch (x) {} render(); }
+  else if (b.dataset.closesheet && sheet) sheet.remove();
+  else if (b.dataset.plat && sheet) {
+    sheet.querySelectorAll('[data-plat]').forEach(x => x.classList.toggle('on', x === b));
+    sheet.querySelector('#platSteps').innerHTML = b.dataset.plat === 'ios' ? sheet.dataset.ios : sheet.dataset.and;
+  }
+});
+
 function home() {
   const games = GAMES.filter(g => g.lg === S.lg);
   const plays = [];
@@ -485,7 +534,7 @@ function home() {
     <div class="big" style="font-size:20px">${p.side}</div>
     <div style="font-size:12.5px;color:#F1E6C4">${p.mo}% of the money</div>
   </button>`).join('');
-  return `${hero ? `<div class="h2" style="font-size:16px">Smart money</div><div class="hero">${hero}</div>` : ''}
+  return `${installBanner()}${hero ? `<div class="h2" style="font-size:16px">Smart money</div><div class="hero">${hero}</div>` : ''}
   <div class="h2" style="font-size:16px">${S.lg === 'NFL' ? 'Games' : 'Title games'}</div>
   ${games.map(gameCard).join('')}
   <div class="muted" style="font-size:11px;text-align:center;padding-top:4px">Gold dot = sharp money on this game. Times MT.</div>`;
