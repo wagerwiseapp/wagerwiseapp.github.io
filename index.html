@@ -916,7 +916,7 @@ async function wwCheck() {
 wwCheck();
 setInterval(() => { if (document.visibilityState === 'visible') wwCheck(); }, 120000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wwCheck(); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (b) location.replace(location.pathname + '?v=' + Date.now()); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (b) location.replace(location.pathname + '?v=' + Date.now() + '&lg=' + S.lg + (S.view === 'game' ? '&g=' + S.gid : '')); });
 
 // ---------- WAGERWISE PICK (logged in the private Pick Log sheet) ----------
 const PICKS = { 'buf-van': { side: 'Over 6.5', odds: '-122', mk: 'total', n: 4, of: 5, sig: [
@@ -938,6 +938,11 @@ gameView = function () {
   <div style="font-size:11.5px;color:#A39E91;border-top:1px solid #3A3016;padding-top:8px">WagerWise Pick record: tracking starts with this pick. Not a guarantee. Bet responsibly.</div></div>`;
   const i = h.indexOf('<div class="jump">'); return h.slice(0, i) + banner + h.slice(i);
 };
+
+// Keep the sport (and open game) after a refresh
+try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
+  if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
+  if (gid && GAMES.some(x => x.id === gid)) { S.gid = gid; S.lg = G().lg; S.view = 'game'; } } catch (e) {}
 
 render();
 setInterval(() => { if (S.view === 'game') tick(); }, 1800);
