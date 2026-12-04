@@ -18,37 +18,57 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#05080B;color:#E8EDF2;font-family:Inter,system-ui,sans-serif}
+html,body{margin:0;background:#0A101A;color:#EEF2F7;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{display:flex;justify-content:center;min-height:100vh}
-.app{width:100%;max-width:430px;min-height:100vh;background:#0B0F14;display:flex;flex-direction:column}
-header{padding:20px 20px 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #1E2630;position:sticky;top:0;background:#0B0F14;z-index:2}
-.row{display:flex;justify-content:space-between;align-items:center}
+button{font-family:inherit;cursor:pointer}
+.app{width:100%;max-width:460px;min-height:100vh;background:#0E1521;display:flex;flex-direction:column}
+header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:rgba(14,21,33,.96);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #1C2738}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.5px}
-.live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF6B6B}
-.dot{width:8px;height:8px;border-radius:4px;background:#FF6B6B;animation:pulse 1.4s infinite}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
+.dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.card{background:#151B23;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.muted{color:#8A96A3;font-size:12px}
-main{flex:1;padding:16px 20px 90px;display:flex;flex-direction:column;gap:14px}
+.seg-ctl{display:flex;background:#172131;border-radius:12px;padding:4px;gap:4px}
+.seg-ctl button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#9AA8BA;font-weight:600;font-size:14px}
+.seg-ctl button.on{background:#EEF2F7;color:#0E1521}
+main{flex:1;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;margin:10px 0 0;letter-spacing:-.3px}
+.sub{color:#9AA8BA;font-size:13px;margin-top:-8px}
+.card{background:#172131;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid #1F2C40}
+.muted{color:#9AA8BA;font-size:12.5px}
 .big{font-family:'Space Grotesk',sans-serif;font-weight:700}
 .pills{display:flex;gap:8px}
-.pill{flex:1;min-height:44px;border-radius:10px;font:600 13px Inter,sans-serif;border:1px solid #2A3440;background:#151B23;color:#E8EDF2;cursor:pointer}
-.pill.on{background:#E8EDF2;color:#0B0F14;border-color:#E8EDF2}
-.track{display:flex;border-radius:7px;overflow:hidden;background:#0B0F14}
+.pill{flex:1;min-height:44px;border-radius:12px;font:600 13px Inter,sans-serif;border:1px solid #2A3A52;background:#172131;color:#EEF2F7}
+.pill.on{background:#EEF2F7;color:#0E1521;border-color:#EEF2F7}
+.track{display:flex;border-radius:7px;overflow:hidden;background:#0E1521}
 .seg{transition:width .6s}
-.bet{flex:1;min-height:44px;border:0;border-radius:10px;color:#0B0F14;font:700 14px Inter,sans-serif;cursor:pointer}
-.banner{display:flex;align-items:center;gap:10px;border-radius:10px;padding:10px 12px;font-size:13px}
-.tag{font-size:11px;font-weight:700;color:#0B0F14;border-radius:6px;padding:3px 7px;flex-shrink:0}
-.feed{display:flex;justify-content:space-between;align-items:center;background:#151B23;border-radius:10px;padding:10px 12px;font-size:13px}
+.bet{flex:1;min-height:46px;border:0;border-radius:12px;color:#0E1521;font:700 14px Inter,sans-serif}
+.banner{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.35}
+.tag{font-size:11px;font-weight:700;color:#0E1521;border-radius:6px;padding:3px 7px;flex-shrink:0;letter-spacing:.3px}
+.feed{display:flex;justify-content:space-between;align-items:center;background:#172131;border:1px solid #1F2C40;border-radius:12px;padding:10px 12px;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:#151B23;border-radius:12px;padding:14px}
-.bar{position:relative;height:8px;border-radius:4px;background:#0B0F14}
+.stat{background:#172131;border:1px solid #1F2C40;border-radius:16px;padding:14px}
+.bar{position:relative;height:8px;border-radius:4px;background:#0E1521}
 .bar .fill{height:8px;border-radius:4px}
-.bar .tick{position:absolute;top:-3px;width:2px;height:14px;background:#E8EDF2}
-.chip{font-size:12px;background:#1E2630;border-radius:999px;padding:5px 10px}
-nav{position:fixed;bottom:0;width:100%;max-width:430px;display:flex;overflow-x:auto;border-top:1px solid #1E2630;background:#0E1319}
-nav button{flex:1 0 auto;min-width:70px;padding:0 10px;min-height:58px;border:0;background:transparent;font:600 13px Inter,sans-serif;color:#8A96A3;border-top:2px solid transparent;cursor:pointer}
-nav button.on{color:#3DDC84;border-top-color:#3DDC84}
+.bar .tick{position:absolute;top:-3px;width:2px;height:14px;background:#EEF2F7}
+.chip{font-size:12.5px;background:#22304A;border-radius:999px;padding:6px 11px;color:#DCE4EE}
+.hero{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scroll-snap-type:x mandatory}
+.hero-card{flex:0 0 78%;scroll-snap-align:start;text-align:left;background:linear-gradient(180deg,#13291C,#122018);border:1px solid #23503A;border-radius:18px;padding:16px;color:#EEF2F7;display:flex;flex-direction:column;gap:8px}
+.gcard{width:100%;text-align:left;background:#172131;border:1px solid #1F2C40;border-radius:18px;padding:14px 16px;color:#EEF2F7;display:flex;flex-direction:column;gap:10px}
+.gcard:active,.hero-card:active{transform:scale(.99)}
+.team{font-weight:700;font-size:16px}
+.rec{color:#9AA8BA;font-size:12px;font-weight:500;margin-left:6px}
+.linepill{font-size:12.5px;font-weight:600;background:#0E1521;border:1px solid #2A3A52;border-radius:8px;padding:4px 8px;color:#DCE4EE}
+.icons{display:flex;flex-wrap:wrap;gap:6px}
+.ico{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#C9D4E2;background:#1E2A3E;border-radius:999px;padding:4px 9px}
+.ico.warn{color:#FFD7A8;background:#3A2714}
+.ico.bad{color:#FFC2C2;background:#3B1C22}
+.back{border:0;background:transparent;color:#3DDC84;font-weight:600;font-size:15px;padding:4px 0;display:flex;align-items:center;gap:4px}
+.jump{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px}
+.jump button{flex:0 0 auto;border:1px solid #2A3A52;background:#172131;color:#DCE4EE;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
+.sh{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-top:8px}
+.sh::before{content:"";width:4px;height:18px;border-radius:2px;background:#3DDC84}
 </style>
 </head>
 <body>
@@ -59,10 +79,8 @@ nav button.on{color:#3DDC84;border-top-color:#3DDC84}
 <div class="live"><span class="dot"></span>LIVE</div>
 </div>
 <div id="picker"></div>
-<div id="matchup"></div>
 </header>
 <main id="main"></main>
-<nav id="nav"></nav>
 </div>
 <script>
 // ---------- DATA (pulled Fri Dec 4, 2026) ----------
@@ -372,19 +390,6 @@ function weatherTab() {
   <div class="muted">${w.impact === 'High' ? 'Rain, wind or snow can slow passing and kicking. Check how the total has moved.' : w.impact === 'None' ? 'Indoor game. Weather won’t touch this one.' : 'Nothing major in the forecast so far.'}</div></div>
   <div class="muted" style="font-size:11px">${g.lg === 'NFL' ? 'Kickoff forecast: DraftKings Network, Fri Dec 4. Monday game: FF Beacon.' : 'Sources: Action Network, Covers. Forecasts change before kickoff.'}</div>`;
 }
-function picker() {
-  const lgs = `<div class="pills" style="margin-bottom:8px">${[['NFL', 'NFL · Week 13'], ['CFB', 'College · Title games']].map(([id, l]) => `<button class="pill${S.lg === id ? ' on' : ''}" data-lg="${id}" style="min-height:36px">${l}</button>`).join('')}</div>`;
-  const chips = GAMES.filter(x => x.lg === S.lg).map(x => `<button class="pill${x.id === S.gid ? ' on' : ''}" data-gid="${x.id}" style="flex:0 0 auto;padding:0 12px;min-height:36px;font-size:12px">${x.chip}${x.featured ? ' ★' : ''}</button>`).join('');
-  return lgs + `<div style="display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px">${chips}</div>`;
-}
-function matchup() {
-  const g = G();
-  return `<div class="row" style="background:#151B23;border-radius:12px;padding:12px 14px">
-  <div><div class="muted">${g.neutral ? 'Team 1' : 'Away'}${g.aRec ? ' · ' + g.aRec : ''}</div><div style="font-weight:700;font-size:16px;color:#4DA3FF">${g.away}</div></div>
-  <div style="text-align:center"><div class="muted">${g.conf || 'NFL'}${g.tv ? ' · ' + g.tv : ''}</div><div class="muted">${g.when} MT</div></div>
-  <div style="text-align:right"><div class="muted">${g.neutral ? 'Team 2' : 'Home'}${g.hRec ? ' · ' + g.hRec : ''}</div><div style="font-weight:700;font-size:16px;color:#FF9F43">${g.home}</div></div></div>`;
-}
-function tabsFor(g) { const base = [['money', 'Money'], ['injuries', 'Injuries'], ['trends', 'Trends'], ['refs', 'Refs'], ['weather', 'Weather']]; return g.featured ? base.concat([['coaches', 'Coaches'], ['player', 'Player']]) : base; }
 const TR = {"mia-den": {"a": "MIA", "h": "DEN", "mi": 1716, "slot": "late", "ra": {"all": "1-10", "trip1000": "1-5", "slot_late": "0-4", "slot_early": "1-6"}, "rh": {"all": "8-3", "slot_night": "2-1", "slot_late": "5-1", "cold": "2-1", "trip1000": "1-1", "slot_early": "1-0", "slot_other": "0-1"}, "ia": [["Malik Washington", "WR", "", "Out"], ["Greg Dulcich", "TE", "Knee", "Questionable"], ["Jared Wayne", "WR", "Quadriceps", "Questionable"]], "ih": [["RJ Harvey", "RB", "Knee", "Out"], ["Tyler Badie", "RB", "Thumb", "Out"]]}, "cin-cle": {"a": "CIN", "h": "CLE", "mi": 223, "slot": "early", "ra": {"all": "8-3", "slot_early": "6-2", "trip1000": "1-0", "slot_intl": "1-0", "cold": "1-0", "slot_night": "1-1"}, "rh": {"all": "6-5", "slot_early": "5-4", "slot_night": "1-1", "cold": "1-1"}, "ia": [["Tee Higgins", "WR", "Hamstring", "Questionable"]], "ih": [["Denzel Boston", "WR", "Quadriceps", "Questionable"], ["Harold Fannin Jr.", "TE", "Concussion", "Questionable"], ["Jerry Jeudy", "WR", "Hip", "Questionable"], ["KC Concepcion", "WR", "Hamstring", "Questionable"], ["Malachi Corley", "WR", "Quadriceps", "Questionable"]]}, "det-atl": {"a": "DET", "h": "ATL", "mi": 598, "slot": "early", "ra": {"all": "8-3", "slot_early": "5-1", "slot_night": "0-2", "trip1000": "3-0", "slot_late": "2-0", "slot_intl": "1-0"}, "rh": {"all": "3-8", "slot_early": "1-6", "slot_night": "2-1", "trip1000": "0-1", "slot_intl": "0-1"}, "ia": [], "ih": [["Jahan Dotson", "WR", "Hamstring", "Questionable"], ["Zachariah Branch", "WR", "Hamstring", "Questionable"]]}, "gb-no": {"a": "GB", "h": "NO", "mi": 1011, "slot": "early", "ra": {"all": "6-5", "slot_late": "1-2", "slot_early": "3-1", "slot_night": "2-2", "trip1000": "1-1", "cold": "1-1"}, "rh": {"all": "3-8", "slot_early": "3-5", "slot_night": "0-2", "trip1000": "1-1", "slot_intl": "0-1"}, "ia": [["Christian Watson", "WR", "Concussion", "Questionable"], ["Jonnu Smith", "TE", "", "Questionable"], ["Josh Jacobs", "RB", "Finger", "Questionable"], ["Matthew Golden", "WR", "Ankle", "Questionable"]], "ih": [["Tyler Shough", "QB", "Shoulder", "Out"], ["Juwan Johnson", "TE", "Hamstring", "Questionable"], ["Noah Fant", "TE", "Calf", "Questionable"]]}, "jax-chi": {"a": "JAX", "h": "CHI", "mi": 864, "slot": "early", "ra": {"all": "8-3", "slot_early": "5-0", "trip1000": "1-2", "slot_late": "1-2", "slot_intl": "1-1", "slot_night": "1-0"}, "rh": {"all": "9-2", "slot_early": "5-2", "slot_night": "4-0", "trip1000": "1-0", "cold": "1-0"}, "ia": [["Jarrian Jones", "CB", "Knee", "Out"], ["Walker Little", "OT", "Knee", "Out"], ["Bhayshul Tuten", "RB", "Ankle", "Questionable"], ["Brenton Strange", "TE", "Concussion", "Questionable"], ["Jakobi Meyers", "WR", "Ankle", "Questionable"], ["Parker Washington", "WR", "Shoulder", "Questionable"], ["Quintin Morris", "TE", "Ankle", "Questionable"]], "ih": [["Colston Loveland", "TE", "Knee", "Out"]]}, "lac-tb": {"a": "LAC", "h": "TB", "mi": 2152, "slot": "early", "ra": {"all": "1-10", "slot_late": "0-9", "trip1000": "1-2", "slot_early": "0-1", "cold": "1-0", "slot_night": "1-0"}, "rh": {"all": "3-8", "slot_early": "2-4", "slot_late": "0-2", "slot_night": "1-2", "trip1000": "0-1"}, "ia": [["Kimani Vidal", "RB", "Knee", "Doubtful"], ["Justin Herbert", "QB", "Concussion", "Questionable"], ["David Njoku", "TE", "Shoulder", "Questionable"], ["Keaton Mitchell", "RB", "Knee", "Questionable"], ["Tre\u2019 Harris", "WR", "Back", "Questionable"], ["Brenen Thompson", "WR", "Hamstring", "Questionable"], ["Derius Davis", "WR", "Concussion", "Questionable"]], "ih": []}, "sf-nyg": {"a": "SF", "h": "NYG", "mi": 2547, "slot": "early", "ra": {"all": "10-1", "slot_night": "4-0", "slot_late": "6-0", "trip1000": "1-1", "slot_early": "0-1"}, "rh": {"all": "7-3-1", "slot_night": "1-2", "trip1000": "1-1", "slot_early": "5-1-1", "cold": "0-1", "slot_late": "1-0"}, "ia": [["Dominick Puni", "G", "Knee", "Doubtful"], ["Brock Purdy", "QB", "Ankle", "Questionable"], ["Mac Jones", "QB", "Ankle", "Questionable"], ["Deebo Samuel Sr.", "WR", "Shoulder", "Questionable"], ["Mike Evans", "WR", "Achilles", "Questionable"], ["Jordan Watkins", "WR", "Groin", "Questionable"]], "ih": [["Jameis Winston", "QB", "Hamstring", "Questionable"], ["Cam Skattebo", "RB", "Calf", "Questionable"], ["Malik Nabers", "WR", "Heel", "Questionable"]]}, "was-ten": {"a": "WAS", "h": "TEN", "mi": 575, "slot": "early", "ra": {"all": "5-5-1", "slot_late": "1-2", "trip1000": "1-3", "slot_early": "1-1-1", "slot_intl": "0-1", "slot_night": "3-1", "cold": "2-0"}, "rh": {"all": "1-10", "slot_early": "1-9", "slot_late": "0-1"}, "ia": [["Antonio Williams", "WR", "Knee", "Out"], ["Austin Ekeler", "RB", "Knee", "Questionable"], ["Luke McCaffrey", "WR", "Neck", "Questionable"], ["Treylon Burks", "WR", "Hip", "Questionable"]], "ih": [["Carnell Tate", "WR", "Shoulder", "Questionable"], ["Chimere Dike", "WR", "Shoulder", "Questionable"]]}, "phi-ari": {"a": "PHI", "h": "ARI", "mi": 2086, "slot": "late", "ra": {"all": "4-7", "slot_late": "2-0", "slot_early": "1-3", "slot_night": "0-3", "trip1000": "1-1", "slot_intl": "0-1", "cold": "0-1", "slot_other": "1-0"}, "rh": {"all": "3-9", "slot_late": "2-7", "trip1000": "0-3", "slot_early": "1-2", "cold": "0-1"}, "ia": [["Dallas Goedert", "TE", "Shoulder", "Doubtful"], ["Saquon Barkley", "RB", "Neck", "Questionable"], ["DeVonta Smith", "WR", "", "Questionable"], ["Will Shipley", "RB", "Foot", "Questionable"]], "ih": [["Carson Beck", "QB", "Back", "Doubtful"], ["Bam Knight", "RB", "Back", "Doubtful"], ["Harrison Wallace III", "WR", "Quadriceps", "Questionable"]]}, "buf-ne": {"a": "BUF", "h": "NE", "mi": 386, "slot": "late", "ra": {"all": "10-1", "trip1000": "3-0", "slot_early": "5-1", "slot_night": "5-0", "cold": "2-0"}, "rh": {"all": "6-5", "trip1000": "2-2", "slot_night": "0-2", "slot_early": "4-1", "slot_late": "2-1", "slot_intl": "0-1"}, "ia": [["James Cook III", "RB", "Illness", "Questionable"]], "ih": [["Drake Maye", "QB", "Lower leg", "Out"], ["Mack Hollins", "WR", "Ankle", "Questionable"]]}, "car-min": {"a": "CAR", "h": "MIN", "mi": 938, "slot": "late", "ra": {"all": "6-5", "slot_early": "4-4", "slot_night": "2-1", "cold": "0-1"}, "rh": {"all": "8-3", "slot_late": "3-0", "slot_early": "5-1", "trip1000": "2-1", "slot_night": "0-2", "cold": "1-0"}, "ia": [["Darren Waller", "TE", "Knee", "Questionable"], ["Tommy Tremble", "TE", "Knee", "Questionable"]], "ih": [["Jordan Addison", "WR", "Thumb", "Questionable"], ["Myles Price", "WR", "Groin", "Questionable"]]}, "hou-pit": {"a": "HOU", "h": "PIT", "mi": 1142, "slot": "night", "ra": {"all": "5-6", "slot_early": "2-6", "trip1000": "2-1", "slot_intl": "1-0", "slot_late": "1-0", "cold": "0-1", "slot_night": "1-0"}, "rh": {"all": "7-4", "slot_early": "4-1", "slot_night": "0-2", "slot_late": "1-1", "trip1000": "1-0", "slot_intl": "1-0", "cold": "1-1", "slot_other": "1-0"}, "ia": [["Danielle Hunter", "DE", "Hamstring", "Doubtful"], ["David Montgomery", "RB", "Foot", "Questionable"], ["Marvin Harrison Jr.", "WR", "Hamstring", "Questionable"], ["Kayshon Boutte", "WR", "Hip", "Questionable"], ["Brevin Jordan", "TE", "Finger", "Questionable"], ["Nikko Remigio", "WR", "Concussion", "Questionable"]], "ih": [["DK Metcalf", "WR", "Groin", "Questionable"], ["Michael Pittman Jr.", "WR", "Foot", "Questionable"], ["Pat Freiermuth", "TE", "Illness", "Questionable"]]}, "dal-sea": {"a": "DAL", "h": "SEA", "mi": 1669, "slot": "night", "ra": {"all": "5-7", "trip1000": "1-1", "slot_night": "1-3", "slot_late": "1-2", "slot_early": "3-1", "slot_other": "0-1"}, "rh": {"all": "6-5", "slot_night": "2-3", "trip1000": "1-2", "slot_late": "4-1", "slot_early": "0-1", "cold": "0-2"}, "ia": [["Jake Ferguson", "TE", "Knee", "Questionable"], ["Jonathan Mingo", "WR", "Ankle", "Questionable"], ["KaVontae Turpin", "WR", "Toe", "Questionable"]], "ih": [["Cooper Kupp", "WR", "Hip", "Questionable"], ["Jadarian Price", "RB", "Knee", "Questionable"]]}};
 const CFBMI = {"jsu-lib": [["Jacksonville St.", 443]], "lt-gaso": [["Louisiana Tech", 633]], "ttu-utah": [["Texas Tech", 282], ["Utah", 985]], "sdsu-bsu": [["San Diego State", 750]], "ndsu-unm": [["North Dakota St.", 963]], "wake-mia": [["Wake Forest", 71], ["Miami", 641]], "buf-tol": [["Buffalo", 222], ["Toledo", 55]], "tex-uga": [["Texas", 816], ["Georgia", 61]], "ucla-ind": [["UCLA", 1799], ["Indiana", 44]], "unt-utsa": [["North Texas", 273]]};
 const SLOTNAME = { early: 'Sunday early (11 AM MT)', late: 'Sunday late afternoon (2 PM MT)', night: 'prime-time night' };
@@ -424,27 +429,108 @@ function injuries() {
     + `<div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#FF9F43">HEADS UP</span>These are midweek statuses. Official game designations come out Friday afternoon and can change.</div>
     <div class="muted" style="font-size:11px">Out and Doubtful for all positions, Questionable for QB, RB, WR and TE. Source: Balladex (ESPN data), Dec 4. Denver and Miami adds: Action Network, SI.</div>`;
 }
+
+// ---------- LAYOUT (glanceable home + one-scroll game page) ----------
+S.view = 'home';
+const ICON = {
+  snow: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/></svg>',
+  rain: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 15a5 5 0 1 1 9.6-2H17a3.5 3.5 0 0 1 0 7H8M9 19l-1 3M13 19l-1 3"/></svg>',
+  sun: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dome: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0"/></svg>',
+  cloud: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 9.6-2H17a3.5 3.5 0 0 1 0 7H7z" transform="translate(0,-3)"/></svg>',
+  med: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  flag: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+  plane: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6-4 6zM6 10h8"/></svg>'
+};
+function wxIcon(w) {
+  const t = (w.head + ' ' + (w.cond || '')).toLowerCase();
+  if (w.roof === 'Dome' || /indoor|roof likely closed|under the roof/.test(t)) return ['dome', 'ico'];
+  if (/snow/.test(t)) return ['snow', 'ico bad'];
+  if (/rain|storm|shower/.test(t)) return ['rain', 'ico warn'];
+  if (/sun|clear|great/.test(t)) return ['sun', 'ico'];
+  return ['cloud', 'ico'];
+}
+function gapOf(mk) { return mk.aMoney == null || mk.aBets == null ? 0 : mk.aMoney - mk.aBets; }
+function sharpShort(mk) {
+  const gap = gapOf(mk); if (Math.abs(gap) < 6) return null;
+  const side = gap > 0 ? mk.a : mk.b, mo = gap > 0 ? mk.aMoney : 100 - mk.aMoney, be = gap > 0 ? mk.aBets : 100 - mk.aBets;
+  return { side, mo, be, gap: Math.abs(gap) };
+}
+function picker() {
+  if (S.view === 'game') return `<button class="back" data-home="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All games</button>`;
+  return `<div class="seg-ctl">${[['NFL', 'NFL · Week 13'], ['CFB', 'College · Title games']].map(([id, l]) => `<button class="${S.lg === id ? 'on' : ''}" data-lg="${id}">${l}</button>`).join('')}</div>`;
+}
+function gameCard(g) {
+  const sp = g.spread, fav = sp.b.includes('-') ? sp.b : sp.a;
+  const sh = sharpShort(sp) || sharpShort(g.total) || sharpShort(g.ml);
+  const [wi, wc] = wxIcon(g.wx);
+  const icons = [`<span class="${wc}">${ICON[wi]}${g.wx.temp || g.wx.head}</span>`];
+  if (g.lg === 'NFL') {
+    const t = TR[g.id], outs = t.ia.concat(t.ih).filter(p => p[1] === 'QB' && p[3] !== 'Questionable').length, q = t.ia.concat(t.ih).filter(p => p[1] === 'QB' && p[3] === 'Questionable').length;
+    if (outs) icons.push(`<span class="ico bad">${ICON.med}QB out</span>`); else if (q) icons.push(`<span class="ico warn">${ICON.med}QB questionable</span>`);
+    if (t.mi >= 1000) icons.push(`<span class="ico">${ICON.plane}${t.mi.toLocaleString()} mi trip</span>`);
+    const r = REFS[g.ref]; if (r && (r[1] >= 15 || r[1] <= 12)) icons.push(`<span class="ico">${ICON.flag}${r[1] >= 15 ? 'Flag-heavy refs' : 'Light-whistle refs'}</span>`);
+  } else if (CFBMI[g.id].some(x => x[1] >= 1000)) icons.push(`<span class="ico">${ICON.plane}Long trip</span>`);
+  return `<button class="gcard" data-open="${g.id}">
+    <div class="row"><span class="muted" style="font-weight:600">${g.conf ? g.conf + ' · ' : ''}${g.when} MT${g.tv ? ' · ' + g.tv : ''}</span>${g.featured ? '<span class="tag" style="background:#3DDC84">FULL BREAKDOWN</span>' : ''}</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div class="row"><span class="team" style="color:#7DB8FF">${g.away}<span class="rec">${g.aRec || ''}</span></span></div>
+      <div class="row"><span class="team" style="color:#FFB36B">${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></span></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="linepill">${fav}</span><span class="linepill">O/U ${g.total.a.replace('Over ', '')}</span><span class="linepill">${g.ml.a} / ${g.ml.b}</span></div>
+    ${sh ? `<div style="font-size:14px;line-height:1.35"><span style="color:#3DDC84;font-weight:700">Sharp:</span> ${sh.side} has ${sh.mo}% of the money on ${sh.be}% of the bets</div>` : `<div class="muted" style="font-size:13px">No big money vs. bets split${g.lg === 'CFB' ? ' reported' : ''}.</div>`}
+    <div class="icons">${icons.join('')}</div>
+  </button>`;
+}
+function home() {
+  const games = GAMES.filter(g => g.lg === S.lg);
+  const plays = [];
+  games.forEach(g => ['spread', 'total', 'ml'].forEach(k => { const sh = sharpShort(g[k]); if (sh) plays.push({ g, k, ...sh }); }));
+  plays.sort((x, y) => y.gap - x.gap);
+  const lbl = { spread: 'Spread', total: 'Total', ml: 'Moneyline' };
+  const hero = plays.slice(0, 5).map(p => `<button class="hero-card" data-open="${p.g.id}" data-mk="${p.k}">
+    <div class="row"><span class="tag" style="background:#3DDC84">SHARP</span><span class="muted" style="color:#A8D9BC">${p.g.chip} · ${lbl[p.k]}</span></div>
+    <div class="big" style="font-size:26px">${p.side}</div>
+    <div style="font-size:14px;color:#CFEFDC">${p.mo}% of the money · only ${p.be}% of bets</div>
+    <div class="track" style="height:8px;background:#0B1A12"><div style="width:${p.mo}%;background:#3DDC84"></div></div>
+  </button>`).join('');
+  return `<div class="h2">Where the smart money is</div><div class="sub">Biggest gaps between money and bets right now. Tap one for the full game.</div>
+  ${hero ? `<div class="hero">${hero}</div>` : '<div class="muted">No big splits reported yet.</div>'}
+  <div class="h2">${S.lg === 'NFL' ? 'This weekend' : 'Championship weekend'}</div><div class="sub">${games.length} games · times in Mountain Time</div>
+  ${games.map(gameCard).join('')}
+  <div class="muted" style="font-size:11px;text-align:center;padding-top:6px">Data pulled Fri, Dec 4. Lines and splits: DraftKings. Bet responsibly.</div>`;
+}
+function gameView() {
+  const g = G();
+  const secs = [['money', 'The money', money], ['injuries', 'Injuries', injuries], ['trends', 'Trends', trends], ['refs', 'Refs', refs], ['weather', 'Weather', weatherTab]];
+  if (g.featured) secs.push(['coaches', 'Coaches', coaches], ['player', 'Player props', player]);
+  const head = `<div class="card" style="gap:6px;background:linear-gradient(180deg,#1A2740,#172131)">
+    <div class="muted" style="font-weight:600">${g.conf || 'NFL Week 13'} · ${g.when} MT${g.tv ? ' · ' + g.tv : ''}</div>
+    <div class="team" style="font-size:22px;color:#7DB8FF">${g.away}<span class="rec">${g.aRec || ''}</span></div>
+    <div class="team" style="font-size:22px;color:#FFB36B">${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></div>
+    <div class="muted">${g.venue}</div></div>`;
+  const jump = `<div class="jump">${secs.map(([id, l]) => `<button data-jump="${id}">${l}</button>`).join('')}</div>`;
+  return head + jump + secs.map(([id, l, fn]) => `<section id="sec-${id}"><div class="sh">${l}</div>${fn()}</section>`).join('');
+}
 function render() {
   const g = G(); com(g);
-  if (!tabsFor(g).some(t => t[0] === S.tab)) S.tab = 'money';
   document.getElementById('picker').innerHTML = picker();
-  document.getElementById('matchup').innerHTML = matchup();
-  document.getElementById('main').innerHTML = S.tab === 'money' ? money() : S.tab === 'injuries' ? injuries() : S.tab === 'trends' ? trends() : S.tab === 'refs' ? refs() : S.tab === 'coaches' ? coaches() : S.tab === 'weather' ? weatherTab() : player();
-  document.getElementById('nav').innerHTML = tabsFor(g).map(([id, l]) => `<button class="${S.tab === id ? 'on' : ''}" data-tab="${id}">${l}</button>`).join('');
+  document.getElementById('main').innerHTML = S.view === 'home' ? home() : gameView();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset, g = G();
-  if (d.tab) { S.tab = d.tab; window.scrollTo(0, 0); render(); }
+  if (d.open) { S.gid = d.open; S.view = 'game'; if (d.mk) S.market = d.mk; else S.market = 'spread'; render(); window.scrollTo(0, 0); }
+  else if (d.home) { S.view = 'home'; render(); window.scrollTo(0, 0); }
+  else if (d.jump) { const el = document.getElementById('sec-' + d.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
   else if (d.lg) { S.lg = d.lg; S.gid = GAMES.find(x => x.lg === d.lg).id; render(); }
-  else if (d.gid) { S.gid = d.gid; render(); }
   else if (d.market) { S.market = d.market; render(); }
   else if (d.player) { S.player = d.player; render(); }
   else if (d.amt) { S.amt = +d.amt; render(); }
   else if (d.bet) add(g, S.market, d.bet, S.amt, 'you');
 });
 render();
-setInterval(tick, 1800);
+setInterval(() => { if (S.view === 'game') tick(); }, 1800);
 
 </script>
 </body>
