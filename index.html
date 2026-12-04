@@ -669,7 +669,7 @@ money = function () {
   const g = G();
   let h = _money();
   if (g.lg === 'NHL') h = h.replace('>Spread</button>', '>Puck line</button>');
-  if (INDOOR.includes(g.lg)) h = h.replace(/DraftKings splits as of [^<]*/, 'DraftKings splits as of Fri 7:14 PM MT. All jurisdictions combined.' + (g.lg === 'CBB' ? ' Smaller schools draw few bets, so splits can swing hard.' : ''));
+  if (INDOOR.includes(g.lg)) h = h.replace(/DraftKings splits as of [^<]*/, 'DraftKings splits as of Fri 1:50 PM MT. All jurisdictions combined.' + (g.lg === 'CBB' ? ' Smaller schools draw few bets, so splits can swing hard.' : ''));
   return h;
 };
 
