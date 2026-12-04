@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WagerWise</title>
 <meta name="description" content="Where the money is going: real betting splits, ref crews, weather, injuries and trends for every game.">
-<meta name="theme-color" content="#0B0F14">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WagerWise">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,64 +18,64 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#0A101A;color:#EEF2F7;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:#050505;color:#F5F1E6;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{display:flex;justify-content:center;min-height:100vh}
 button{font-family:inherit;cursor:pointer}
-.app{width:100%;max-width:460px;min-height:100vh;background:#0E1521;display:flex;flex-direction:column}
-header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:rgba(14,21,33,.96);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #1C2738}
+.app{width:100%;max-width:460px;min-height:100vh;background:#0A0A0A;display:flex;flex-direction:column}
+header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:rgba(10,10,10,.96);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #1F1A10}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.5px}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.seg-ctl{display:flex;background:#172131;border-radius:12px;padding:4px;gap:4px}
-.seg-ctl button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#9AA8BA;font-weight:600;font-size:14px}
-.seg-ctl button.on{background:#EEF2F7;color:#0E1521}
+.seg-ctl{display:flex;background:#141414;border-radius:12px;padding:4px;gap:4px}
+.seg-ctl button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#A39E91;font-weight:600;font-size:14px}
+.seg-ctl button.on{background:#F5F1E6;color:#0A0A0A}
 main{flex:1;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
 .h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;margin:10px 0 0;letter-spacing:-.3px}
-.sub{color:#9AA8BA;font-size:13px;margin-top:-8px}
-.card{background:#172131;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid #1F2C40}
-.muted{color:#9AA8BA;font-size:12.5px}
+.sub{color:#A39E91;font-size:13px;margin-top:-8px}
+.card{background:#141414;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid #262014}
+.muted{color:#A39E91;font-size:12.5px}
 .big{font-family:'Space Grotesk',sans-serif;font-weight:700}
 .pills{display:flex;gap:8px}
-.pill{flex:1;min-height:44px;border-radius:12px;font:600 13px Inter,sans-serif;border:1px solid #2A3A52;background:#172131;color:#EEF2F7}
-.pill.on{background:#EEF2F7;color:#0E1521;border-color:#EEF2F7}
-.track{display:flex;border-radius:7px;overflow:hidden;background:#0E1521}
+.pill{flex:1;min-height:44px;border-radius:12px;font:600 13px Inter,sans-serif;border:1px solid #3A3220;background:#141414;color:#F5F1E6}
+.pill.on{background:#F5F1E6;color:#0A0A0A;border-color:#F5F1E6}
+.track{display:flex;border-radius:7px;overflow:hidden;background:#0A0A0A}
 .seg{transition:width .6s}
-.bet{flex:1;min-height:46px;border:0;border-radius:12px;color:#0E1521;font:700 14px Inter,sans-serif}
+.bet{flex:1;min-height:46px;border:0;border-radius:12px;color:#0A0A0A;font:700 14px Inter,sans-serif}
 .banner{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.35}
-.tag{font-size:11px;font-weight:700;color:#0E1521;border-radius:6px;padding:3px 7px;flex-shrink:0;letter-spacing:.3px}
-.feed{display:flex;justify-content:space-between;align-items:center;background:#172131;border:1px solid #1F2C40;border-radius:12px;padding:10px 12px;font-size:13px}
+.tag{font-size:11px;font-weight:700;color:#0A0A0A;border-radius:6px;padding:3px 7px;flex-shrink:0;letter-spacing:.3px}
+.feed{display:flex;justify-content:space-between;align-items:center;background:#141414;border:1px solid #262014;border-radius:12px;padding:10px 12px;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:#172131;border:1px solid #1F2C40;border-radius:16px;padding:14px}
-.bar{position:relative;height:8px;border-radius:4px;background:#0E1521}
+.stat{background:#141414;border:1px solid #262014;border-radius:16px;padding:14px}
+.bar{position:relative;height:8px;border-radius:4px;background:#0A0A0A}
 .bar .fill{height:8px;border-radius:4px}
-.bar .tick{position:absolute;top:-3px;width:2px;height:14px;background:#EEF2F7}
-.chip{font-size:12.5px;background:#22304A;border-radius:999px;padding:6px 11px;color:#DCE4EE}
+.bar .tick{position:absolute;top:-3px;width:2px;height:14px;background:#F5F1E6}
+.chip{font-size:12.5px;background:#1F1B12;border-radius:999px;padding:6px 11px;color:#E6E0D0}
 .hero{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scroll-snap-type:x mandatory}
-.hero-card{flex:0 0 78%;scroll-snap-align:start;text-align:left;background:linear-gradient(180deg,#13291C,#122018);border:1px solid #23503A;border-radius:18px;padding:16px;color:#EEF2F7;display:flex;flex-direction:column;gap:8px}
-.gcard{width:100%;text-align:left;background:#172131;border:1px solid #1F2C40;border-radius:18px;padding:14px 16px;color:#EEF2F7;display:flex;flex-direction:column;gap:10px}
+.hero-card{flex:0 0 78%;scroll-snap-align:start;text-align:left;background:linear-gradient(180deg,#1C1709,#120F07);border:1px solid #4A3D1A;border-radius:18px;padding:16px;color:#F5F1E6;display:flex;flex-direction:column;gap:8px}
+.gcard{width:100%;text-align:left;background:#141414;border:1px solid #262014;border-radius:18px;padding:14px 16px;color:#F5F1E6;display:flex;flex-direction:column;gap:10px}
 .gcard:active,.hero-card:active{transform:scale(.99)}
 .team{font-weight:700;font-size:16px}
-.rec{color:#9AA8BA;font-size:12px;font-weight:500;margin-left:6px}
-.linepill{font-size:12.5px;font-weight:600;background:#0E1521;border:1px solid #2A3A52;border-radius:8px;padding:4px 8px;color:#DCE4EE}
+.rec{color:#A39E91;font-size:12px;font-weight:500;margin-left:6px}
+.linepill{font-size:12.5px;font-weight:600;background:#0A0A0A;border:1px solid #3A3220;border-radius:8px;padding:4px 8px;color:#E6E0D0}
 .icons{display:flex;flex-wrap:wrap;gap:6px}
-.ico{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#C9D4E2;background:#1E2A3E;border-radius:999px;padding:4px 9px}
+.ico{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#D9D2C0;background:#1C1810;border-radius:999px;padding:4px 9px}
 .ico.warn{color:#FFD7A8;background:#3A2714}
 .ico.bad{color:#FFC2C2;background:#3B1C22}
-.back{border:0;background:transparent;color:#3DDC84;font-weight:600;font-size:15px;padding:4px 0;display:flex;align-items:center;gap:4px}
+.back{border:0;background:transparent;color:#D4AF37;font-weight:600;font-size:15px;padding:4px 0;display:flex;align-items:center;gap:4px}
 .jump{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px}
-.jump button{flex:0 0 auto;border:1px solid #2A3A52;background:#172131;color:#DCE4EE;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.jump button{flex:0 0 auto;border:1px solid #3A3220;background:#141414;color:#E6E0D0;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
 section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
 .sh{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-top:8px}
-.sh::before{content:"";width:4px;height:18px;border-radius:2px;background:#3DDC84}
+.sh::before{content:"";width:4px;height:18px;border-radius:2px;background:#D4AF37}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
 <div class="row">
-<div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" role="img" aria-label="WagerWise logo"><rect width="32" height="32" rx="9" fill="#3DDC84"/><path d="M4.5 10 L10.5 24 L16 15.5 L21.5 24 L25.3 12.6" fill="none" stroke="#0B0F14" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M27.8 5.4 L29.2 14.2 L21.4 11.4 Z" fill="#0B0F14"/></svg><span><span>Wager</span><span style="color:#3DDC84">Wise</span></span></div>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" role="img" aria-label="WagerWise logo"><rect width="32" height="32" rx="9" fill="#D4AF37"/><path d="M4.5 10 L10.5 24 L16 15.5 L21.5 24 L25.3 12.6" fill="none" stroke="#0A0A0A" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M27.8 5.4 L29.2 14.2 L21.4 11.4 Z" fill="#0A0A0A"/></svg><span><span>Wager</span><span style="color:#D4AF37">Wise</span></span></div>
 <div class="live"><span class="dot"></span>LIVE</div>
 </div>
 <div id="picker"></div>
@@ -185,25 +185,25 @@ const GAMES = [
 function refsDen() {
   const cmp = [['Flags per game', 13.0, 13.9, ''], ['Penalty yards per game', 106.8, 109.7, ''], ['Points per game in his games', 45.6, 46.0, '']].map(([n, v, lg]) => {
     const max = lg * 1.25, d = Math.round((v - lg) / lg * 100);
-    return `<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="font-size:13px"><span>${n}</span><span style="color:#8A96A3">${v} · ${d > 0 ? '+' : ''}${d}% vs ${lg}</span></div>
-    <div class="bar"><div class="fill" style="width:${v / max * 100}%;background:#4DA3FF"></div><div class="tick" style="left:${lg / max * 100}%"></div></div></div>`;
+    return `<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="font-size:13px"><span>${n}</span><span style="color:#A39E91">${v} · ${d > 0 ? '+' : ''}${d}% vs ${lg}</span></div>
+    <div class="bar"><div class="fill" style="width:${v / max * 100}%;background:#C8C8C8"></div><div class="tick" style="left:${lg / max * 100}%"></div></div></div>`;
   }).join('');
   const stat = (k, v, s, col) => `<div class="stat"><div class="muted">${k}</div><div class="big" style="font-size:24px">${v}</div><div style="font-size:12px;color:${col}">${s}</div></div>`;
   const crew = [['Referee', 'Shawn Smith', 14], ['Umpire', 'Tra Blake', 3], ['Down judge', 'Jay Bilbo', 84], ['Line judge', 'Jeff Seeman', 45], ['Field judge', 'Dyrol Prioleau', 109], ['Side judge', 'Keith Parham', 41], ['Back judge', 'Dino Paganelli', 105]]
-    .map(([pos, n, num]) => `<div class="row" style="font-size:13px;padding:6px 0;border-top:1px solid #1E2630"><span class="muted" style="font-size:13px">${pos}</span><span>${n} <span class="muted">#${num}</span></span></div>`).join('');
+    .map(([pos, n, num]) => `<div class="row" style="font-size:13px;padding:6px 0;border-top:1px solid #262014"><span class="muted" style="font-size:13px">${pos}</span><span>${n} <span class="muted">#${num}</span></span></div>`).join('');
   return `<div class="card" style="gap:4px"><div class="muted">Officiating crew · Dolphins at Broncos</div><div class="big" style="font-size:22px">Shawn Smith's crew</div><div class="muted">7 officials · stats from their 9 games in 2026</div></div>
-  <div class="grid">${stat('Flags / game', '13.0', '0.9 under league avg', '#3DDC84')}${stat('Penalty yards', '106.8', 'League avg 109.7', '#8A96A3')}${stat('Flags on home team', '5.4', 'per game', '#8A96A3')}${stat('Flags on road team', '7.6', 'per game', '#FF9F43')}</div>
+  <div class="grid">${stat('Flags / game', '13.0', '0.9 under league avg', '#D4AF37')}${stat('Penalty yards', '106.8', 'League avg 109.7', '#A39E91')}${stat('Flags on home team', '5.4', 'per game', '#A39E91')}${stat('Flags on road team', '7.6', 'per game', '#D4AF37')}</div>
   <div class="card"><div style="font-size:13px;font-weight:600">Smith's crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
-  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#FF9F43">EDGE</span>This crew flags the road team about 40% more than the home team. Miami is the road team.</div>
+  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>This crew flags the road team about 40% more than the home team. Miami is the road team.</div>
   <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Home team record with this crew</div><div class="big" style="font-size:22px">5-4</div><div class="muted">Their games average 45.6 points. This total is 36.5.</div></div>
   <div class="card" style="gap:0"><div style="font-size:13px;font-weight:600;padding-bottom:8px">The crew</div>${crew}<div class="muted" style="font-size:11px;padding-top:8px">Regular 2026 crew. The league can swap in substitutes in any week.</div></div>
   <div class="muted" style="font-size:11px">Assignment and crew: Football Zebras. Crew stats: hizzle.com.</div>`;
 }
 function coaches() {
-  const row = (k, v, note, col) => `<div style="display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #1E2630"><div class="row"><span style="font-size:13px">${k}</span><span class="big" style="font-size:18px;color:${col || '#E8EDF2'}">${v}</span></div>${note ? `<div class="muted">${note}</div>` : ''}</div>`;
+  const row = (k, v, note, col) => `<div style="display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #262014"><div class="row"><span style="font-size:13px">${k}</span><span class="big" style="font-size:18px;color:${col || '#F5F1E6'}">${v}</span></div>${note ? `<div class="muted">${note}</div>` : ''}</div>`;
   return `<div class="card" style="gap:0">
     <div style="padding-bottom:8px"><div class="muted">Denver · 8-3</div><div class="big" style="font-size:22px">Sean Payton</div><div class="muted">4th season in Denver · Super Bowl winner with New Orleans</div></div>
-    ${row('December record', '33-23', 'With the Saints, 2006 to 2019 (.589). His 2020-21 Saints and Denver Decembers aren’t in this number yet.', '#3DDC84')}
+    ${row('December record', '33-23', 'With the Saints, 2006 to 2019 (.589). His 2020-21 Saints and Denver Decembers aren’t in this number yet.', '#D4AF37')}
     ${row('vs Jeff Hafley', '0-0', 'First meeting')}
     ${row('vs Miami', '3-2', 'W 2009, W 2013, W 2017 (20-0) with New Orleans. L 2021 (3-20). L 2023 with Denver (20-70).')}
     ${row('With Shawn Smith’s crew', '1-6', 'Broncos’ record in Smith games through last season. Team record, not only Payton’s years.', '#FF6B6B')}
@@ -215,7 +215,7 @@ function coaches() {
     ${row('vs Denver', '0-0', 'First meeting')}
     ${row('With Shawn Smith’s crew', 'n/a', 'Couldn’t find a public record of Miami’s games with this crew this season.')}
   </div>
-  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#FF9F43">EDGE</span>Payton has a long memory: Miami beat his Broncos 70-20 in their last meeting.</div>
+  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>Payton has a long memory: Miami beat his Broncos 70-20 in their last meeting.</div>
   <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Shawn Smith’s crew, betting history</div><div class="muted">Home teams are 61-62-5 against the spread in his career. Totals are 65-65-1.</div></div>
   <div class="muted" style="font-size:11px">Sources: SI (Payton by month), Saints game notes, CBS Sports, X trend summary (Broncos with Smith), Sharp Football Analysis, AP.</div>`;
 }
@@ -227,7 +227,7 @@ function weather() {
     ['Saturday night', 'Snow and patchy blowing snow. 3 to 6 in. possible. N wind 10 to 20 mph, gusts to 35', 'Low mid to upper 20s'],
     ['Sunday · game day', 'Snow and patchy blowing snow', 'High mid to upper 30s'],
     ['Sunday night', 'Mostly cloudy, 20% chance of snow', 'Low around 16']
-  ].map(([d, w, temp], i) => `<div style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid #1E2630${i === 2 ? ';background:#1A2430;margin:0 -16px;padding:10px 16px' : ''}"><div class="row"><span style="font-size:13px;font-weight:600${i === 2 ? ';color:#3DDC84' : ''}">${d}</span><span class="muted">${temp}</span></div><div style="font-size:13px">${w}</div></div>`).join('');
+  ].map(([d, w, temp], i) => `<div style="display:flex;flex-direction:column;gap:3px;padding:10px 0;border-top:1px solid #262014${i === 2 ? ';background:#1A2430;margin:0 -16px;padding:10px 16px' : ''}"><div class="row"><span style="font-size:13px;font-weight:600${i === 2 ? ';color:#D4AF37' : ''}">${d}</span><span class="muted">${temp}</span></div><div style="font-size:13px">${w}</div></div>`).join('');
   return `<div class="card" style="gap:10px">
     <div class="muted">Kickoff · Sunday 2:05 PM MT · Empower Field</div>
     <div class="row" style="align-items:center"><div class="big" style="font-size:30px">Snow game</div>
@@ -241,7 +241,7 @@ function weather() {
     <div class="stat"><div class="muted">Field</div><div class="big" style="font-size:24px">Grass</div><div class="muted">Open air</div></div>
     <div class="stat"><div class="muted">Visitor</div><div class="big" style="font-size:24px">Miami</div><div class="muted">Warm-weather team</div></div>
   </div>
-  <div class="banner" style="background:#0F1A12;border:1px solid #1F3A25;color:#C9F5DA;padding:12px 14px"><span class="tag" style="background:#3DDC84">BET ANGLE</span>The total has dropped from 42.5 in May to 36.5, and 63% of the money is on the Under.</div>
+  <div class="banner" style="background:#17130A;border:1px solid #3A3016;color:#F3E3B5;padding:12px 14px"><span class="tag" style="background:#D4AF37">BET ANGLE</span>The total has dropped from 42.5 in May to 36.5, and 63% of the money is on the Under.</div>
   <div class="muted" style="font-size:11px">Forecast: National Weather Service, Denver/Boulder, issued Thu Dec 3, 11:49 AM MT. Will change before kickoff. Normals: NOAA 1996–2025.</div>`;
 }
 const PLAYERS = [
@@ -259,11 +259,11 @@ function player() {
   const p = PLAYERS.find(x => x.id === S.player), home = p.team === 'DEN';
   const max = Math.max(p.line, ...p.rows.map(r => r[1])) * 1.12;
   const picks = PLAYERS.map(x => {
-    const tc = x.team === 'MIA' ? '#4DA3FF' : '#FF9F43', on = x.id === S.player;
-    return `<button class="pill${on ? ' on' : ''}" style="flex:0 0 auto;padding:0 14px" data-player="${x.id}"><span style="color:${on ? '#0B0F14' : tc}">${x.team}</span> ${x.pos} · ${x.name}</button>`;
+    const tc = x.team === 'MIA' ? '#C8C8C8' : '#D4AF37', on = x.id === S.player;
+    return `<button class="pill${on ? ' on' : ''}" style="flex:0 0 auto;padding:0 14px" data-player="${x.id}"><span style="color:${on ? '#0A0A0A' : tc}">${x.team}</span> ${x.pos} · ${x.name}</button>`;
   }).join('');
   const rows = p.rows.map(([n, v]) => {
-    const c = v < p.line ? '#FF9F43' : '#3DDC84';
+    const c = v < p.line ? '#D4AF37' : '#D4AF37';
     return `<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="font-size:13px"><span>${n}</span><span style="font-weight:600;color:${c}">${v} yds</span></div>
     <div class="bar"><div class="fill" style="width:${v / max * 100}%;background:${c}"></div><div class="tick" style="left:${p.line / max * 100}%"></div></div></div>`;
   }).join('');
@@ -272,7 +272,7 @@ function player() {
   <div class="card" style="gap:10px"><div><div class="muted">${p.pos} · ${home ? 'Denver' : 'Miami'}</div><div class="big" style="font-size:22px">${p.name}</div></div>
   <div class="muted">Game-day forecast</div><div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div></div>
   <div class="card"><div class="row" style="font-size:13px"><span style="font-weight:600">${p.stat}</span><span class="muted">Prop line ${p.line} (${p.src})</span></div>${rows}<div class="muted" style="font-size:11px">White tick = prop line</div></div>
-  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#FF9F43">TODAY</span>${p.today}</div>
+  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">TODAY</span>${p.today}</div>
   <div class="muted" style="font-size:11px">Forecast: National Weather Service, issued Dec 3. Projections: Stats Insider. Stats: SI, Squawka, Sports Interaction.</div>`;
 }
 
@@ -326,26 +326,26 @@ function money() {
   const sh = sharpText(mk), cA = Math.round(c.am / (c.am + c.bm) * 100);
   const pills = [['spread', 'Spread'], ['total', 'Total'], ['ml', 'Moneyline']].map(([id, l]) => `<button class="pill${S.market === id ? ' on' : ''}" data-market="${id}">${l}</button>`).join('');
   const chips = [25, 100, 500, 1000].map(v => `<button class="pill${S.amt === v ? ' on' : ''}" data-amt="${v}">$${v}</button>`).join('');
-  const feed = S.feed[g.id].map(f => `<div class="feed"><span style="font-weight:600;color:${f.side === 'a' ? '#4DA3FF' : '#FF9F43'}">${f.pick}</span><span style="font-weight:600">${f.amt}</span><span class="muted">${f.who}</span></div>`).join('');
+  const feed = S.feed[g.id].map(f => `<div class="feed"><span style="font-weight:600;color:${f.side === 'a' ? '#C8C8C8' : '#D4AF37'}">${f.pick}</span><span style="font-weight:600">${f.amt}</span><span class="muted">${f.who}</span></div>`).join('');
   const move = g.moves && g.moves[S.market] ? `<div class="muted">Line move: ${g.moves[S.market]}</div>` : '';
   const src = g.lg === 'NFL' ? 'DraftKings splits as of Fri 10:25 AM MT.' : 'DraftKings splits as of Wed 12:39 PM MT. Lines: DraftKings, Wed.';
   return `<div class="pills">${pills}</div>
   <div class="card" style="gap:14px">
     <div class="row"><div style="font-size:13px;font-weight:600">DraftKings splits</div><div class="muted">Real data</div></div>
-    <div class="row" style="font-size:14px;font-weight:700"><span style="color:#4DA3FF">${mk.a}</span><span style="color:#FF9F43">${mk.b}</span></div>
-    ${splitRow('Money (handle)', mk.aMoney, 14, '#4DA3FF', '#FF9F43')}
-    ${splitRow('Bets (tickets)', mk.aBets, 8, '#2F6FB3', '#B36B22')}
-    ${sh ? `<div class="banner" style="background:#0F1A12;border:1px solid #1F3A25;color:#C9F5DA"><span class="tag" style="background:#3DDC84">SHARP</span>${sh}</div>` : `<div class="muted">No public splits found for this market.</div>`}
+    <div class="row" style="font-size:14px;font-weight:700"><span style="color:#C8C8C8">${mk.a}</span><span style="color:#D4AF37">${mk.b}</span></div>
+    ${splitRow('Money (handle)', mk.aMoney, 14, '#C8C8C8', '#D4AF37')}
+    ${splitRow('Bets (tickets)', mk.aBets, 8, '#8C8C8C', '#9C7F24')}
+    ${sh ? `<div class="banner" style="background:#17130A;border:1px solid #3A3016;color:#F3E3B5"><span class="tag" style="background:#D4AF37">SHARP</span>${sh}</div>` : `<div class="muted">No public splits found for this market.</div>`}
     ${move}${g.note ? `<div class="muted">${g.note}</div>` : ''}
   </div>
   <div class="card" style="gap:10px">
     <div class="row"><div style="font-size:13px;font-weight:600">WagerWise community</div><div class="muted">Demo data</div></div>
-    <div class="row" style="align-items:baseline"><div style="font-size:13px;color:#8A96A3">Money tracked</div><div class="big" style="font-size:26px">${fmt(c.am + c.bm)}</div></div>
+    <div class="row" style="align-items:baseline"><div style="font-size:13px;color:#A39E91">Money tracked</div><div class="big" style="font-size:26px">${fmt(c.am + c.bm)}</div></div>
     <div class="muted">${(c.at + c.bt).toLocaleString()} bets logged on this market</div>
-    <div class="row muted"><span>${cA}%</span><span>Community money</span><span>${100 - cA}%</span></div>${bar(cA, 10, '#4DA3FF', '#FF9F43')}
+    <div class="row muted"><span>${cA}%</span><span>Community money</span><span>${100 - cA}%</span></div>${bar(cA, 10, '#C8C8C8', '#D4AF37')}
     <div style="font-size:13px;font-weight:600;margin-top:4px">Log your bet</div>
     <div class="pills">${chips}</div>
-    <div class="pills"><button class="bet" style="background:#4DA3FF" data-bet="a">${mk.a}</button><button class="bet" style="background:#FF9F43" data-bet="b">${mk.b}</button></div>
+    <div class="pills"><button class="bet" style="background:#C8C8C8" data-bet="a">${mk.a}</button><button class="bet" style="background:#D4AF37" data-bet="b">${mk.b}</button></div>
     <div class="muted" style="font-size:11px">Community bets are simulated in this prototype. Real version: verified by syncing your sportsbook slip.</div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;font-weight:600">Live feed (demo)</div>${feed}</div>
@@ -358,8 +358,8 @@ function refs() {
   const r = REFS[g.ref], [gm, fl, yd, hm, aw, wl, pts] = r;
   const cmp = [['Flags per game', fl, LG.flags], ['Penalty yards per game', yd, LG.yards], ['Points per game in their games', pts, LG.pts]].map(([n, v, lg]) => {
     const max = Math.max(v, lg) * 1.25, d = Math.round((v - lg) / lg * 100);
-    return `<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="font-size:13px"><span>${n}</span><span style="color:#8A96A3">${v} · ${d > 0 ? '+' : ''}${d}% vs ${lg}</span></div>
-    <div class="bar"><div class="fill" style="width:${v / max * 100}%;background:#4DA3FF"></div><div class="tick" style="left:${lg / max * 100}%"></div></div></div>`;
+    return `<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="font-size:13px"><span>${n}</span><span style="color:#A39E91">${v} · ${d > 0 ? '+' : ''}${d}% vs ${lg}</span></div>
+    <div class="bar"><div class="fill" style="width:${v / max * 100}%;background:#C8C8C8"></div><div class="tick" style="left:${lg / max * 100}%"></div></div></div>`;
   }).join('');
   const stat = (k, v, s, col) => `<div class="stat"><div class="muted">${k}</div><div class="big" style="font-size:24px">${v}</div><div style="font-size:12px;color:${col}">${s}</div></div>`;
   const dfl = Math.round((fl - LG.flags) * 10) / 10;
@@ -368,9 +368,9 @@ function refs() {
     : 'This crew flags home and road teams about evenly.';
   const totEdge = fl >= 15 ? 'One of the flag-heaviest crews in the league. More flags means more stopped drives.' : fl <= 12 ? 'One of the lightest-whistle crews in the league. Games tend to flow.' : '';
   return `<div class="card" style="gap:4px"><div class="muted">Officiating crew · ${g.chip}</div><div class="big" style="font-size:22px">${g.ref}'s crew</div><div class="muted">7 officials · stats from their ${gm} games in 2026</div></div>
-  <div class="grid">${stat('Flags / game', fl.toFixed(1), (dfl > 0 ? '+' : '') + dfl + ' vs league avg', fl > LG.flags ? '#FF9F43' : '#3DDC84')}${stat('Penalty yards', yd, 'League avg ' + LG.yards, '#8A96A3')}${stat('Flags on home team', hm, 'per game', '#8A96A3')}${stat('Flags on road team', aw, 'per game', '#8A96A3')}</div>
+  <div class="grid">${stat('Flags / game', fl.toFixed(1), (dfl > 0 ? '+' : '') + dfl + ' vs league avg', fl > LG.flags ? '#D4AF37' : '#D4AF37')}${stat('Penalty yards', yd, 'League avg ' + LG.yards, '#A39E91')}${stat('Flags on home team', hm, 'per game', '#A39E91')}${stat('Flags on road team', aw, 'per game', '#A39E91')}</div>
   <div class="card"><div style="font-size:13px;font-weight:600">${g.ref}'s crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
-  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#FF9F43">EDGE</span>${edge} ${totEdge}</div>
+  <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>${edge} ${totEdge}</div>
   <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Home team record with this crew</div><div class="big" style="font-size:22px">${wl}</div><div class="muted">Their games average ${pts} points. This total is ${g.total.a.replace('Over ', '')}.</div></div>
   <div class="muted" style="font-size:11px">Assignment: Football Zebras. Crew stats: hizzle.com.</div>`;
 }
@@ -378,7 +378,7 @@ function weatherTab() {
   const g = G();
   if (g.id === 'mia-den') return weather();
   const w = g.wx, chip = c => `<span class="chip">${c}</span>`;
-  const col = w.impact === 'High' ? '#FF6B6B' : w.impact === 'Moderate' ? '#FF9F43' : '#3DDC84';
+  const col = w.impact === 'High' ? '#FF6B6B' : w.impact === 'Moderate' ? '#D4AF37' : '#D4AF37';
   const chips = [w.roof, w.temp, w.wind && 'Wind ' + w.wind, w.precip && w.precip + ' precip'].filter(Boolean).map(chip).join('');
   return `<div class="card" style="gap:10px">
     <div class="muted">Kickoff · ${g.when} MT · ${g.venue}</div>
@@ -395,14 +395,14 @@ const CFBMI = {"jsu-lib": [["Jacksonville St.", 443]], "lt-gaso": [["Louisiana T
 const SLOTNAME = { early: 'Sunday early (11 AM MT)', late: 'Sunday late afternoon (2 PM MT)', night: 'prime-time night' };
 function wl(r) { const p = r.split('-').map(Number); return p[0] + p[1] + (p[2] || 0); }
 function recCard(title, sub, rows, banner) {
-  const rr = rows.map(([team, r, hl]) => `<div class="row" style="padding:8px 0;border-top:1px solid #1E2630"><span style="font-size:13px">${team}</span><span class="big" style="font-size:18px;color:${hl || '#E8EDF2'}">${r}</span></div>`).join('');
+  const rr = rows.map(([team, r, hl]) => `<div class="row" style="padding:8px 0;border-top:1px solid #262014"><span style="font-size:13px">${team}</span><span class="big" style="font-size:18px;color:${hl || '#F5F1E6'}">${r}</span></div>`).join('');
   return `<div class="card" style="gap:0"><div style="font-size:13px;font-weight:600">${title}</div><div class="muted" style="padding:2px 0 8px">${sub}</div>${rr}${banner ? `<div class="muted" style="padding-top:8px">${banner}</div>` : ''}</div>`;
 }
-const colr = r => { if (!r || r === '0-0') return '#8A96A3'; const [w, l] = r.split('-').map(Number); return w > l ? '#3DDC84' : w < l ? '#FF6B6B' : '#E8EDF2'; };
+const colr = r => { if (!r || r === '0-0') return '#A39E91'; const [w, l] = r.split('-').map(Number); return w > l ? '#D4AF37' : w < l ? '#FF6B6B' : '#F5F1E6'; };
 function trends() {
   const g = G();
   if (g.lg === 'CFB') {
-    const rows = CFBMI[g.id].map(([t, mi]) => [t, mi.toLocaleString() + ' mi', mi >= 1000 ? '#FF9F43' : '#E8EDF2']);
+    const rows = CFBMI[g.id].map(([t, mi]) => [t, mi.toLocaleString() + ' mi', mi >= 1000 ? '#D4AF37' : '#F5F1E6']);
     return recCard('Travel to the game', 'Straight-line miles from campus to the stadium', rows, CFBMI[g.id].some(x => x[1] >= 1000) ? 'Over 1,000 miles: a long trip for a title game.' : 'No team in this game travels over 1,000 miles.')
       + `<div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600">Cold-weather and time-slot records</div><div class="muted">Season splits by temperature and kickoff time are NFL only for now.</div></div>`;
   }
@@ -423,10 +423,10 @@ function injuries() {
   const g = G();
   if (g.lg === 'CFB') return `<div class="card" style="gap:6px"><div class="muted">${g.conf}</div><div class="big" style="font-size:22px">No injury report</div><div class="muted">College teams don’t file the league-wide injury reports the NFL does, so there’s no reliable list to show for this game.</div></div>`;
   const t = TR[g.id];
-  const col = s => s === 'Out' ? '#FF6B6B' : s === 'Doubtful' ? '#FF9F43' : '#E8C547';
-  const list = (team, arr) => `<div class="card" style="gap:0"><div class="row" style="padding-bottom:8px"><span style="font-size:13px;font-weight:600">${team}</span><span class="muted">${arr.length} listed</span></div>${arr.length ? arr.map(([n, pos, inj, st]) => `<div class="row" style="padding:8px 0;border-top:1px solid #1E2630"><span style="font-size:13px">${n} <span class="muted">${pos}${inj ? ' · ' + inj : ''}</span></span><span style="font-size:12px;font-weight:700;color:${col(st)}">${st.toUpperCase()}</span></div>`).join('') : '<div class="muted" style="padding:8px 0;border-top:1px solid #1E2630">No skill players or starters listed.</div>'}</div>`;
+  const col = s => s === 'Out' ? '#FF6B6B' : s === 'Doubtful' ? '#D4AF37' : '#E8C547';
+  const list = (team, arr) => `<div class="card" style="gap:0"><div class="row" style="padding-bottom:8px"><span style="font-size:13px;font-weight:600">${team}</span><span class="muted">${arr.length} listed</span></div>${arr.length ? arr.map(([n, pos, inj, st]) => `<div class="row" style="padding:8px 0;border-top:1px solid #262014"><span style="font-size:13px">${n} <span class="muted">${pos}${inj ? ' · ' + inj : ''}</span></span><span style="font-size:12px;font-weight:700;color:${col(st)}">${st.toUpperCase()}</span></div>`).join('') : '<div class="muted" style="padding:8px 0;border-top:1px solid #262014">No skill players or starters listed.</div>'}</div>`;
   return list(g.away, t.ia) + list(g.home, t.ih)
-    + `<div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#FF9F43">HEADS UP</span>These are midweek statuses. Official game designations come out Friday afternoon and can change.</div>
+    + `<div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">HEADS UP</span>These are midweek statuses. Official game designations come out Friday afternoon and can change.</div>
     <div class="muted" style="font-size:11px">Out and Doubtful for all positions, Questionable for QB, RB, WR and TE. Source: Balladex (ESPN data), Dec 4. Denver and Miami adds: Action Network, SI.</div>`;
 }
 
@@ -462,24 +462,17 @@ function picker() {
 }
 function gameCard(g) {
   const sp = g.spread, fav = sp.b.includes('-') ? sp.b : sp.a;
-  const sh = sharpShort(sp) || sharpShort(g.total) || sharpShort(g.ml);
-  const [wi, wc] = wxIcon(g.wx);
-  const icons = [`<span class="${wc}">${ICON[wi]}${g.wx.temp || g.wx.head}</span>`];
-  if (g.lg === 'NFL') {
-    const t = TR[g.id], outs = t.ia.concat(t.ih).filter(p => p[1] === 'QB' && p[3] !== 'Questionable').length, q = t.ia.concat(t.ih).filter(p => p[1] === 'QB' && p[3] === 'Questionable').length;
-    if (outs) icons.push(`<span class="ico bad">${ICON.med}QB out</span>`); else if (q) icons.push(`<span class="ico warn">${ICON.med}QB questionable</span>`);
-    if (t.mi >= 1000) icons.push(`<span class="ico">${ICON.plane}${t.mi.toLocaleString()} mi trip</span>`);
-    const r = REFS[g.ref]; if (r && (r[1] >= 15 || r[1] <= 12)) icons.push(`<span class="ico">${ICON.flag}${r[1] >= 15 ? 'Flag-heavy refs' : 'Light-whistle refs'}</span>`);
-  } else if (CFBMI[g.id].some(x => x[1] >= 1000)) icons.push(`<span class="ico">${ICON.plane}Long trip</span>`);
-  return `<button class="gcard" data-open="${g.id}">
-    <div class="row"><span class="muted" style="font-weight:600">${g.conf ? g.conf + ' · ' : ''}${g.when} MT${g.tv ? ' · ' + g.tv : ''}</span>${g.featured ? '<span class="tag" style="background:#3DDC84">FULL BREAKDOWN</span>' : ''}</div>
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <div class="row"><span class="team" style="color:#7DB8FF">${g.away}<span class="rec">${g.aRec || ''}</span></span></div>
-      <div class="row"><span class="team" style="color:#FFB36B">${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></span></div>
+  const sharp = ['spread', 'total', 'ml'].some(k => sharpShort(g[k]));
+  return `<button class="gcard" data-open="${g.id}" style="flex-direction:row;align-items:center;gap:12px;padding:14px 16px">
+    <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+      <div class="team" style="color:#E6E6E6">${g.away}</div>
+      <div class="team" style="color:#D4AF37">${g.neutral ? 'vs ' : '@ '}${g.home}</div>
     </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="linepill">${fav}</span><span class="linepill">O/U ${g.total.a.replace('Over ', '')}</span><span class="linepill">${g.ml.a} / ${g.ml.b}</span></div>
-    ${sh ? `<div style="font-size:14px;line-height:1.35"><span style="color:#3DDC84;font-weight:700">Sharp:</span> ${sh.side} has ${sh.mo}% of the money on ${sh.be}% of the bets</div>` : `<div class="muted" style="font-size:13px">No big money vs. bets split${g.lg === 'CFB' ? ' reported' : ''}.</div>`}
-    <div class="icons">${icons.join('')}</div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+      <span class="muted" style="font-weight:600">${g.when.replace(' PM', 'p').replace(' AM', 'a')}</span>
+      <span class="linepill">${fav}</span>
+    </div>
+    <span aria-hidden="true" style="width:8px;height:8px;border-radius:4px;flex-shrink:0;background:${sharp ? '#D4AF37' : 'transparent'};box-shadow:${sharp ? '0 0 8px #D4AF37' : 'none'}"></span>
   </button>`;
 }
 function home() {
@@ -487,27 +480,24 @@ function home() {
   const plays = [];
   games.forEach(g => ['spread', 'total', 'ml'].forEach(k => { const sh = sharpShort(g[k]); if (sh) plays.push({ g, k, ...sh }); }));
   plays.sort((x, y) => y.gap - x.gap);
-  const lbl = { spread: 'Spread', total: 'Total', ml: 'Moneyline' };
-  const hero = plays.slice(0, 5).map(p => `<button class="hero-card" data-open="${p.g.id}" data-mk="${p.k}">
-    <div class="row"><span class="tag" style="background:#3DDC84">SHARP</span><span class="muted" style="color:#A8D9BC">${p.g.chip} · ${lbl[p.k]}</span></div>
-    <div class="big" style="font-size:26px">${p.side}</div>
-    <div style="font-size:14px;color:#CFEFDC">${p.mo}% of the money · only ${p.be}% of bets</div>
-    <div class="track" style="height:8px;background:#0B1A12"><div style="width:${p.mo}%;background:#3DDC84"></div></div>
+  const hero = plays.slice(0, 5).map(p => `<button class="hero-card" data-open="${p.g.id}" data-mk="${p.k}" style="flex:0 0 46%">
+    <span class="muted" style="color:#E9D9A6;font-size:11.5px">${p.g.chip}</span>
+    <div class="big" style="font-size:20px">${p.side}</div>
+    <div style="font-size:12.5px;color:#F1E6C4">${p.mo}% of the money</div>
   </button>`).join('');
-  return `<div class="h2">Where the smart money is</div><div class="sub">Biggest gaps between money and bets right now. Tap one for the full game.</div>
-  ${hero ? `<div class="hero">${hero}</div>` : '<div class="muted">No big splits reported yet.</div>'}
-  <div class="h2">${S.lg === 'NFL' ? 'This weekend' : 'Championship weekend'}</div><div class="sub">${games.length} games · times in Mountain Time</div>
+  return `${hero ? `<div class="h2" style="font-size:16px">Smart money</div><div class="hero">${hero}</div>` : ''}
+  <div class="h2" style="font-size:16px">${S.lg === 'NFL' ? 'Games' : 'Title games'}</div>
   ${games.map(gameCard).join('')}
-  <div class="muted" style="font-size:11px;text-align:center;padding-top:6px">Data pulled Fri, Dec 4. Lines and splits: DraftKings. Bet responsibly.</div>`;
+  <div class="muted" style="font-size:11px;text-align:center;padding-top:4px">Gold dot = sharp money on this game. Times MT.</div>`;
 }
 function gameView() {
   const g = G();
   const secs = [['money', 'The money', money], ['injuries', 'Injuries', injuries], ['trends', 'Trends', trends], ['refs', 'Refs', refs], ['weather', 'Weather', weatherTab]];
   if (g.featured) secs.push(['coaches', 'Coaches', coaches], ['player', 'Player props', player]);
-  const head = `<div class="card" style="gap:6px;background:linear-gradient(180deg,#1A2740,#172131)">
+  const head = `<div class="card" style="gap:6px;background:linear-gradient(180deg,#1A1610,#141414)">
     <div class="muted" style="font-weight:600">${g.conf || 'NFL Week 13'} · ${g.when} MT${g.tv ? ' · ' + g.tv : ''}</div>
-    <div class="team" style="font-size:22px;color:#7DB8FF">${g.away}<span class="rec">${g.aRec || ''}</span></div>
-    <div class="team" style="font-size:22px;color:#FFB36B">${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></div>
+    <div class="team" style="font-size:22px;color:#E6E6E6">${g.away}<span class="rec">${g.aRec || ''}</span></div>
+    <div class="team" style="font-size:22px;color:#D4AF37">${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></div>
     <div class="muted">${g.venue}</div></div>`;
   const jump = `<div class="jump">${secs.map(([id, l]) => `<button data-jump="${id}">${l}</button>`).join('')}</div>`;
   return head + jump + secs.map(([id, l, fn]) => `<section id="sec-${id}"><div class="sh">${l}</div>${fn()}</section>`).join('');
