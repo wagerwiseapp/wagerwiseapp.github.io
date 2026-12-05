@@ -1400,7 +1400,7 @@ function predTab() {
   const sm = [P.side, P.tot].filter(L => L && L.sm).map(L => L.sm > 0 ? 'Pro money agrees.' : 'Pro money is on the other side.');
   return `<div class="card" style="gap:4px;background:linear-gradient(180deg,#1E1A0E,#141414);border-color:#5A4A1A">
     ${edges.length ? edges.join('') + (sm.length ? `<div class="muted" style="font-size:12px;padding-top:6px">${sm.join(' ')}</div>` : '') : `<div style="font-size:16px;padding:6px 0 2px;color:#C8C8C8">WW Edge: no edge identified.</div>`}
-    <div class="muted" style="font-size:11px;padding-top:6px">Not a WW Pick. Tracked separately.</div></div>
+    <div class="muted" style="font-size:11px;padding-top:6px">${(() => { const pk = typeof PICKS !== 'undefined' && PICKS[g.id]; if (!pk) return 'The WW Edge is our formula’s lean. WW Picks are rarer and tracked separately.'; const same = [P.side, P.tot].some(L => L && L.pick.replace(' (underdog)', '').toLowerCase().startsWith(String(pk.side).toLowerCase())); return same ? `This edge is also today’s WW Pick (${pk.side}).` : `This game’s WW Pick is ${pk.side}, shown in the banner above. The WW Edge is our formula’s separate lean.`; })()}</div></div>
   <details class="card" style="gap:6px"><summary style="font-size:13px;font-weight:600;color:#D4AF37;cursor:pointer">Show the math</summary>
     <div class="row" style="padding:8px 0 4px"><span>${A_}</span><span class="big" style="font-size:20px">${scA}${scA > scH ? ot : ''}</span></div>
     <div class="row" style="padding:0 0 8px"><span style="color:#D4AF37">${H_}</span><span class="big" style="font-size:20px;color:#D4AF37">${scH}${scH > scA ? ot : ''}</span></div>
