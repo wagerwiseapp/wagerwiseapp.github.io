@@ -1375,6 +1375,14 @@ gameView = function () {
   const k = h2.indexOf('<section id="sec-money">'); return k < 0 ? h2 + sec : h2.slice(0, k) + sec + h2.slice(k);
 };
 
+// Line moves: football measured from the weekly opener (DraftKings, Mon Nov 30, via SI), not lookahead lines from the spring.
+const WKOPEN = { 'sf-nyg': ['SF', -6, 45.5], 'cin-cle': ['CIN', -5.5, 45.5], 'det-atl': ['DET', -4.5, 51.5], 'gb-no': ['GB', -6.5, 45.5], 'jax-chi': ['CHI', -3.5, 49.5], 'lac-tb': ['TB', -6.5, 40.5], 'was-ten': ['WAS', -6, 49.5], 'mia-den': ['DEN', -14.5, 38.5], 'phi-ari': ['PHI', -3.5, 38.5], 'buf-ne': ['BUF', -10.5, 44.5], 'car-min': ['MIN', -5.5, 43.5], 'hou-pit': ['HOU', -3, 41.5], 'dal-sea': ['SEA', -6.5, 51.5] };
+GAMES.forEach(g => { const o = WKOPEN[g.id]; if (!o || !g.spread) return;
+  const cur = [g.spread.a, g.spread.b].find(x => /-\d/.test(String(x))) || g.spread.a, tm = g.total ? wwNum(g.total.a) : null;
+  const opS = `${o[0]} ${o[1]}`, sp = String(cur).trim() === opS ? `No change since Monday's open (${opS}).` : `Opened Monday ${opS}. Now ${cur}.`;
+  const tt = tm == null ? null : tm === o[2] ? `No change since Monday's open (${o[2]}).` : `Opened Monday ${o[2]}. Now ${tm}.`;
+  g.moves = Object.assign({}, g.moves, { spread: sp }, tt ? { total: tt } : {}); });
+
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
   if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
