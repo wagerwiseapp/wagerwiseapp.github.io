@@ -1372,10 +1372,10 @@ function wwPredict(g) {
   const trR = side => g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id] ? ((side === 'a' ? TR[g.id].ra : TR[g.id].rh) || {}).all : null;
   const LA = luckOf(g.aRec || trR('a'), pfa, paa), LH = luckOf(g.hRec || trR('h'), pfh, pah);
   const lk = (L, nm) => { if (!L) return null; const ew = Math.round(L.exp), el = L.gp - ew; const tag = L.luck >= LTHR[g.lg] ? ` (${L.luck.toFixed(1)} wins lucky)` : L.luck <= -LTHR[g.lg] ? ` (${(-L.luck).toFixed(1)} wins unlucky)` : ''; return `${nm} ${L.rec}, plays like ${ew}-${el}${tag}`; };
-  if (LA || LH) why.push('Luck check: ' + [lk(LA, A_), lk(LH, H_)].filter(Boolean).join(' · '));
-  else why.push('Luck check: no win-loss records for this game, no change');
+  if (LA || LH) why.push('Pythagorean luck check: ' + [lk(LA, A_), lk(LH, H_)].filter(Boolean).join(' · '));
+  else why.push('Pythagorean luck check: no win-loss records for this game, no change');
   if (side && side.home != null) { const pickL = side.home ? LH : LA, oppL = side.home ? LA : LH, t = LTHR[g.lg];
-    if ((oppL && oppL.luck >= t) || (pickL && pickL.luck <= -t)) { side.s = Math.min(5, side.s + 1); side.luck = 1; why.push('Luck check agrees with the spread edge: +1 dot'); } }
+    if ((oppL && oppL.luck >= t) || (pickL && pickL.luck <= -t)) { side.s = Math.min(5, side.s + 1); side.luck = 1; why.push('Pythagorean luck check agrees with the spread edge: +1 dot'); } }
   if (g.lg === 'CBB') [side, tot] = [side, tot].map(L => !L || L.sm < 0 ? null : Object.assign(L, { s: Math.min(3, L.s) }));
   // Minimum strength: 2 of 5 (a 1-dot edge barely beats the market)
   if (side && side.s < 2) { why.push(`Spread lean ${side.pick.replace(' (underdog)', '')} only rated 1 of 5, not shown`); side = null; }
@@ -1407,7 +1407,7 @@ function predTab() {
     <div class="row" style="padding:6px 0;border-top:1px solid #262014;font-size:13px"><span class="muted" style="white-space:nowrap;padding-right:10px">${nhl ? 'WW margin' : 'WW line'}</span><span>${wl}${mkt ? ` <span class="muted">· market ${mkt}</span>` : ''}</span></div>
     <div class="row" style="padding:6px 0;border-top:1px solid #262014;font-size:13px"><span class="muted" style="white-space:nowrap;padding-right:10px">WW total</span><span>${nhl ? P.total.toFixed(1) : Math.round(P.total * 2) / 2}${P.Tm != null ? ` <span class="muted">· market ${P.Tm}</span>` : ''}</span></div>
     <div style="padding-top:6px">${P.why.map(w => `<div style="font-size:13px;padding:3px 0">• ${w}</div>`).join('')}</div>
-    <div class="muted" style="font-size:11px;padding-top:6px">Base: average of Bob McCune's true line and the point-differential system, using this season's points for and against (ESPN, Dec 5), plus ${g.neutral ? 'no home edge (neutral site)' : `a home edge of ${P.C.hfa} ${P.C.u}`}. An edge shows when our number beats the market by ${P.C.sp} ${nhl ? 'goals on an underdog we project to win' : 'pts on the spread'} or ${P.C.tot} ${P.C.u} on the total. Only edges rated 2 of 5 or better are shown. Strength rises with the gap; pro money and the luck check can add a dot. Head-to-head is a tie-breaker only.${g.lg === 'CBB' ? ' College basketball is extra conservative: early in the season our number is blended with the market line (full weight at 25 games), strength tops out at 3, and any edge is dropped when pro money is on the other side.' : ''}${nhl ? ' Scores are rounded to whole goals; the total stays a line so it compares to the market.' : ''}</div></details>`;
+    <div class="muted" style="font-size:11px;padding-top:6px">Base: average of Bob McCune's true line and the point-differential system, using this season's points for and against (ESPN, Dec 5), plus ${g.neutral ? 'no home edge (neutral site)' : `a home edge of ${P.C.hfa} ${P.C.u}`}. An edge shows when our number beats the market by ${P.C.sp} ${nhl ? 'goals on an underdog we project to win' : 'pts on the spread'} or ${P.C.tot} ${P.C.u} on the total. Only edges rated 2 of 5 or better are shown. Strength rises with the gap; pro money and the Pythagorean luck check (Bill James) can add a dot. Head-to-head is a tie-breaker only.${g.lg === 'CBB' ? ' College basketball is extra conservative: early in the season our number is blended with the market line (full weight at 25 games), strength tops out at 3, and any edge is dropped when pro money is on the other side.' : ''}${nhl ? ' Scores are rounded to whole goals; the total stays a line so it compares to the market.' : ''}</div></details>`;
 }
 const _gameViewP = gameView;
 gameView = function () {
