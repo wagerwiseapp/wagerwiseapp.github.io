@@ -1301,24 +1301,52 @@ function wwPredict(g) {
   const why = [`McCune line: ${wwLine(g, mcM)} · total ${total.toFixed(g.lg === 'NHL' ? 1 : 0)}`, `Point differential: ${wwLine(g, pdM)}`];
   const adj = (dm, dt, txt) => { margin += dm; total += dt; why.push(txt); };
   const A_ = h2hName(g.away), H_ = h2hName(g.home);
+  const sg2 = v => (v > 0 ? '+' : '−') + Math.abs(Math.round(v * 100) / 100);
+  const indoor = ['NBA', 'NHL', 'CBB'].includes(g.lg);
   // Injuries (conservative): NFL QBs, NBA players ruled Out, NHL goalies
   const injOf = side => g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id] ? (side === 'a' ? TR[g.id].ia : TR[g.id].ih) : (g.inj ? g.inj[side] : []) || [];
+  const injTxt = [];
   ['a', 'h'].forEach(side => {
     const L = injOf(side) || [], nm = side === 'a' ? A_ : H_, sg = side === 'a' ? 1 : -1;
-    if (g.lg === 'NFL') { const q = L.filter(x => x[1] === 'QB' && /Out|Doubtful/.test(x[3])); if (q.length) adj(3 * sg, 0, `${nm} QB ${q[0][0]} ${q[0][3].toLowerCase()}: ${sg > 0 ? '+3 to ' + H_ : '+3 to ' + A_}`); }
-    if (g.lg === 'NBA') { const n = L.filter(x => /^Out/.test(x[3])).length; if (n) { const v = Math.min(3, n); adj(v * sg, -v, `${nm}: ${n} player${n > 1 ? 's' : ''} out (−${v} pts)`); } }
-    if (g.lg === 'NHL') { const gk = L.filter(x => x[1] === 'G' && /Out|IR/.test(x[3])); if (gk.length) adj(0.2 * sg, 0.1, `${nm} goalie ${gk[0][0]} out (−0.2 goals)`); }
+    if (g.lg === 'NFL') { const q = L.filter(x => x[1] === 'QB' && /Out|Doubtful/.test(x[3])); if (q.length) { margin += 3 * sg; injTxt.push(`${nm} QB ${q[0][0]} ${q[0][3].toLowerCase()} (+3 to ${sg > 0 ? H_ : A_})`); } }
+    if (g.lg === 'NBA') { const n = L.filter(x => /^Out/.test(x[3])).length; if (n) { const v = Math.min(3, n); margin += v * sg; total -= v; injTxt.push(`${nm} ${n} out (−${v} pts)`); } }
+    if (g.lg === 'NHL') { const gk = L.filter(x => x[1] === 'G' && /Out|IR/.test(x[3])); if (gk.length) { margin += 0.2 * sg; total += 0.1; injTxt.push(`${nm} goalie ${gk[0][0]} out (−0.2 goals)`); } }
   });
-  // Rest
-  if (g.rest && (g.lg === 'NBA' || g.lg === 'NHL')) { const b2b = x => /Back-to-back/i.test(x || ''); const [ra, rh] = g.rest, v = g.lg === 'NBA' ? 1.5 : 0.15;
-    if (b2b(ra) && !b2b(rh)) adj(v, 0, `${A_} on a back-to-back (−${v})`); else if (b2b(rh) && !b2b(ra)) adj(-v, 0, `${H_} on a back-to-back (−${v})`); }
+  why.push('Injuries: ' + (injTxt.length ? injTxt.join('; ') : g.lg === 'CBB' ? 'college basketball has no injury reports, no change' : g.lg === 'CFB' ? 'not tracked for college football, no change' : g.lg === 'NFL' ? 'no starting QB out, no change' : g.lg === 'NHL' ? 'no starting goalie out, no change' : 'no one ruled out, no change'));
+  // Rest (NBA/NHL)
+  if (g.lg === 'NBA' || g.lg === 'NHL') { const b2b = x => /Back-to-back/i.test(x || ''); const [ra, rh] = g.rest || [], v = g.lg === 'NBA' ? 1.5 : 0.15;
+    if (!g.rest) why.push('Rest: not posted yet, no change');
+    else if (b2b(ra) && !b2b(rh)) adj(v, 0, `Rest: ${A_} on a back-to-back, ${H_} ${rh} (−${v} ${A_})`);
+    else if (b2b(rh) && !b2b(ra)) adj(-v, 0, `Rest: ${H_} on a back-to-back, ${A_} ${ra} (−${v} ${H_})`);
+    else why.push(`Rest: ${A_} ${ra}, ${H_} ${rh}, no change`); }
   // Travel (NFL)
-  if (g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id] && TR[g.id].mi >= 1500) adj(0.5, 0, `${A_} traveling ${TR[g.id].mi.toLocaleString()} miles (−0.5)`);
-  // Weather on totals
-  if (g.wx && g.wx.impact === 'High' && /Outdoor/i.test(g.wx.roof || '')) adj(0, -3, `${g.wx.head}: total −3`);
-  // Refs on totals
-  if (g.lg === 'NFL' && g.ref && typeof REFS !== 'undefined' && REFS[g.ref]) { const d = (REFS[g.ref][6] - LG.pts) * 0.25; if (Math.abs(d) >= 0.5) adj(0, d, `${g.ref}'s crew games average ${REFS[g.ref][6]} pts: total ${d > 0 ? '+' : ''}${d.toFixed(1)}`); }
-  if (g.lg === 'NHL' && g.refsN) { const av = g.refsN.reduce((s, r) => s + parseFloat(r[1]), 0) / g.refsN.length, d = (av - 6.1) * 0.25; if (Math.abs(d) >= 0.05) adj(0, d, `Refs average ${av.toFixed(1)} goals: total ${d > 0 ? '+' : ''}${d.toFixed(2)}`); }
+  if (g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id]) { const mi = TR[g.id].mi; if (mi >= 1500) adj(0.5, 0, `Travel: ${A_} flying ${mi.toLocaleString()} miles (+0.5 to ${H_})`); else why.push(`Travel: ${A_} ${mi.toLocaleString()} miles, no change`); }
+  // Weather (sliding scale, totals only)
+  if (indoor) why.push('Weather: indoor, no effect');
+  else if (!g.wx) why.push('Weather: no forecast yet, no change');
+  else { const w = g.wx, txt = `${w.head || ''} ${w.cond || ''}`, roof = w.roof || '', imp = w.impact || '';
+    const wind = parseInt((String(w.wind || '').match(/(\d+)\s*mph/) || [])[1] || 'NaN'), temp = parseInt((String(w.temp || '').match(/(-?\d+)\s*°/) || [])[1] || 'NaN'), pr = parseInt(String(w.precip || '').replace('%', '')) || 0;
+    if (/dome|indoor/i.test(roof) || /closed/i.test(imp) || imp === 'None') why.push(`Weather: ${/closed/i.test(imp) ? 'roof likely closed' : /dome|indoor/i.test(roof) ? 'dome' : 'no weather impact'}, no change`);
+    else { let d = 0; const bits = [];
+      if (!isNaN(wind)) { if (wind >= 20) { d -= 4; bits.push(`wind ${wind} mph −4`); } else if (wind >= 15) { d -= 2; bits.push(`wind ${wind} mph −2`); } }
+      if (/snow/i.test(txt)) { const v = pr >= 50 ? 2 : 1; d -= v; bits.push(`snow −${v}`); }
+      else if (/rain|shower|storm/i.test(txt) && pr >= 50) { d -= 1.5; bits.push('rain −1.5'); }
+      if (!isNaN(temp) && temp < 20) { d -= 1; bits.push(`${temp}°F −1`); }
+      if (isNaN(wind) && isNaN(temp)) { if (imp === 'High') { d = -3; bits.push('high-impact weather, no detail −3'); } else if (imp === 'Moderate') { d = -1; bits.push('moderate weather −1'); } }
+      d = Math.max(-6, d);
+      if (d) adj(0, d, `Weather: ${bits.join(', ')}: total ${sg2(d)}`); else why.push(`Weather: ${[w.temp, w.wind].filter(Boolean).join(', ') || 'mild'}, no change`); } }
+  // Refs
+  if (g.lg === 'NFL' && g.ref && typeof REFS !== 'undefined' && REFS[g.ref]) { const r = REFS[g.ref], d0 = (r[6] - LG.pts) * 0.25, d = Math.abs(d0) >= 0.3 ? Math.round(d0 * 10) / 10 : 0, ratio = r[4] / r[3];
+    let sp = 0, spTxt = 'flags both teams about evenly, no change to spread';
+    if (ratio > 1.15) { sp = 0.5; spTxt = `flags the road team ${Math.round((ratio - 1) * 100)}% more (+0.5 to ${H_})`; } else if (ratio < 0.87) { sp = -0.5; spTxt = `flags the home team ${Math.round((1 / ratio - 1) * 100)}% more (+0.5 to ${A_})`; }
+    margin += sp; total += d; why.push(`Refs: ${g.ref}'s crew averages ${r[6]} pts (league ${LG.pts}): ${d ? 'total ' + sg2(d) : 'no change to total'} · ${spTxt}`); }
+  else if (g.lg === 'NHL') { if (g.refsN) { const av = g.refsN.reduce((t, r) => t + parseFloat(r[1]), 0) / g.refsN.length, d0 = (av - 6.1) * 0.25, d = Math.abs(d0) >= 0.05 ? Math.round(d0 * 100) / 100 : 0; total += d; why.push(`Refs: ${g.refsN.map(r => r[0]).join(' and ')} average ${av.toFixed(1)} goals (league 6.1): ${d ? 'total ' + sg2(d) : 'no change'}`); } else why.push('Refs: post the morning of the game, no change yet'); }
+  else if (g.lg === 'NBA') why.push(g.crew ? `Refs: ${g.crew.join(', ')}: no scoring stats yet, no change` : 'Refs: crew posts about 7:00 AM game day, no change yet');
+  else if (g.lg === 'NFL') why.push('Refs: crew stats not available, no change');
+  else why.push('Refs: conferences don’t publish assignments, no change');
+  // Head-to-head (tie-breaker only)
+  const hh = typeof H2H5 !== 'undefined' ? H2H5[g.id] : null;
+  why.push(hh ? `Head-to-head (5 yrs): ${hh[1] === hh[2] ? `split ${hh[1]}-${hh[2]}` : hh[1] > hh[2] ? `${H_} ${hh[1]}-${hh[2]}` : `${A_} ${hh[2]}-${hh[1]}`}, tie-breaker only, no change` : 'Head-to-head: no meetings in 5 years, no change');
   // Market
   const La = g.spread ? wwNum(g.spread.a) : null, Tm = g.total ? wwNum(g.total.a) : null;
   if (g.lg === 'CBB' && (La != null || Tm != null)) { // conservative: small early-season samples, no strength-of-schedule adjustment
@@ -1331,12 +1359,23 @@ function wwPredict(g) {
   if (g.lg === 'NHL') {
     // Only lean when we project the puck-line underdog (+1.5) to win: favorites are already priced in.
     const dogHome = La != null && La < 0, dogM = dogHome ? margin : -margin;
-    if (La != null && dogM >= C.sp) { const sm = sharp(g.spread) * (dogHome ? -1 : 1); side = { pick: (dogHome ? H_ : A_) + ' moneyline (underdog)', edge: dogM, s: strength(dogM, C.sp, sm), sm }; }
+    if (La != null && dogM >= C.sp) { const sm = sharp(g.spread) * (dogHome ? -1 : 1); side = { pick: (dogHome ? H_ : A_) + ' moneyline (underdog)', edge: dogM, s: strength(dogM, C.sp, sm), sm, home: dogHome }; }
   } else if (La != null) {
     const edge = margin - La; // + = home side value
-    if (Math.abs(edge) >= C.sp) { const homeSide = edge > 0, sm = sharp(g.spread) * (homeSide ? -1 : 1); side = { pick: homeSide ? g.spread.b : g.spread.a, edge, s: strength(edge, C.sp, sm), sm }; }
+    if (Math.abs(edge) >= C.sp) { const homeSide = edge > 0, sm = sharp(g.spread) * (homeSide ? -1 : 1); side = { pick: homeSide ? g.spread.b : g.spread.a, edge, s: strength(edge, C.sp, sm), sm, home: homeSide }; }
   }
   if (Tm != null) { const edge = total - Tm; if (Math.abs(edge) >= C.tot) { const over = edge > 0, sm = sharp(g.total) * (over ? 1 : -1); tot = { pick: (over ? 'Over ' : 'Under ') + Tm, edge, s: strength(edge, C.tot, sm), sm }; } }
+  // Pythagorean luck check (Bill James): adds a dot when our edge is against a lucky team or for an unlucky one
+  const PYX = { NFL: 2.37, CFB: 2.37, NBA: 13.91, NHL: 2.15, CBB: 10.25 }, LTHR = { NFL: 1.5, CFB: 1.5, NBA: 3, NHL: 3, CBB: 3 };
+  const luckOf = (rec, pf, pa) => { if (!rec) return null; const r = String(rec).split('-').map(Number), gp = r.reduce((x, y) => x + (y || 0), 0); if (!gp) return null;
+    const w = r[0] + (g.lg === 'NFL' ? (r[2] || 0) / 2 : 0), x = PYX[g.lg], py = Math.pow(pf, x) / (Math.pow(pf, x) + Math.pow(pa, x)); return { rec, exp: py * gp, luck: w - py * gp, gp }; };
+  const trR = side => g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id] ? ((side === 'a' ? TR[g.id].ra : TR[g.id].rh) || {}).all : null;
+  const LA = luckOf(g.aRec || trR('a'), pfa, paa), LH = luckOf(g.hRec || trR('h'), pfh, pah);
+  const lk = (L, nm) => { if (!L) return null; const ew = Math.round(L.exp), el = L.gp - ew; const tag = L.luck >= LTHR[g.lg] ? ` (${L.luck.toFixed(1)} wins lucky)` : L.luck <= -LTHR[g.lg] ? ` (${(-L.luck).toFixed(1)} wins unlucky)` : ''; return `${nm} ${L.rec}, plays like ${ew}-${el}${tag}`; };
+  if (LA || LH) why.push('Luck check: ' + [lk(LA, A_), lk(LH, H_)].filter(Boolean).join(' · '));
+  else why.push('Luck check: no win-loss records for this game, no change');
+  if (side && side.home != null) { const pickL = side.home ? LH : LA, oppL = side.home ? LA : LH, t = LTHR[g.lg];
+    if ((oppL && oppL.luck >= t) || (pickL && pickL.luck <= -t)) { side.s = Math.min(5, side.s + 1); side.luck = 1; why.push('Luck check agrees with the spread edge: +1 dot'); } }
   if (g.lg === 'CBB') [side, tot] = [side, tot].map(L => !L || L.sm < 0 ? null : Object.assign(L, { s: Math.min(3, L.s) }));
   const sA = total / 2 - margin / 2, sH = total / 2 + margin / 2;
   return { sA, sH, margin, total, La, Tm, side, tot, why, C };
