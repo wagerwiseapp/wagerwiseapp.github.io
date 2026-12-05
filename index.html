@@ -1535,6 +1535,22 @@ gameCard = function (g) { let h = _gameCardEdge(g); if (PICKS[g.id]) return h;
   const tag = `<span class="wwedge-mini">WW EDGE · ${txt}</span>`;
   return h.includes('<span class="wwwatch-mini">') ? h.replace(/(<span class="wwwatch-mini">[^<]*<\/span>)/, `<span style="display:flex;gap:6px;flex-wrap:wrap">$1${tag}</span>`) : h.replace('<div class="team" style="color:#E6E6E6">', `${tag}<div class="team" style="color:#E6E6E6">`); };
 
+// Section header icons (gold line art)
+const WWICO = {
+  pred: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
+  money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 9.5v5M18.5 9.5v5"/><path d="M4 4h16" opacity=".55"/>',
+  injuries: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9" stroke-width="2.6"/>',
+  refs: '<path d="M9 8h12v4.5h-5.2A6 6 0 1 1 9 8z"/><path d="M12.5 8V6.2h2.5V8"/><circle cx="9" cy="14" r="1.6" fill="currentColor"/><path d="M4.8 9.6L2.5 6.5"/><circle cx="2.3" cy="5.6" r="1.2"/>',
+  trends: '<path d="M3 20h18" opacity=".55"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/>',
+  weather: '<circle cx="8" cy="8" r="3.2"/><path d="M8 1.8v1.4M2.6 8H1.2M3.9 3.9l1 1M12.1 3.9l-1 1"/><path d="M7 19h10.5a3.5 3.5 0 0 0 0-7a5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 19z"/>',
+  coaches: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 10l2 2M10.5 10l-2 2M14 9.5l1.6 2.6M13 16h3.5" />',
+  player: '<path d="M8 3l-5 3 2 5 2.5-1V21h9V10l2.5 1 2-5-5-3a4 4 0 0 1-8 0z"/>'
+};
+const _gameViewIco = gameView;
+gameView = function () {
+  return _gameViewIco().replace(/<section id="sec-(\w+)"><div class="sh">/g, (m, id) => WWICO[id] ? `${m}<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0">${WWICO[id]}</svg>` : m);
+};
+
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
   if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
