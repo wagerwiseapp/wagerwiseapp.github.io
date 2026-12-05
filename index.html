@@ -1546,7 +1546,7 @@ const WWICO = {
   coaches: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M8.5 10l2 2M10.5 10l-2 2M14 9.5l1.6 2.6M13 16h3.5" />',
   player: '<path d="M8 3l-5 3 2 5 2.5-1V21h9V10l2.5 1 2-5-5-3a4 4 0 0 1-8 0z"/>'
 };
-const WWEMO = { pred: '🎯', money: '🤑', injuries: '🚑', refs: '🦓', trends: '📊', weather: '🌡️', coaches: '🧢', player: '⭐' };
+const WWEMO = { pred: '🎯', money: '💵', injuries: '🚑', refs: '🦓', trends: '📊', weather: '🌡️', coaches: '🧢', player: '⭐' };
 const _gameViewIco = gameView;
 gameView = function () {
   return _gameViewIco().replace(/<section id="sec-(\w+)"><div class="sh">/g, (m, id) => WWEMO[id] ? `${m}<span aria-hidden="true" style="font-size:26px;line-height:1;flex-shrink:0">${WWEMO[id]}</span>` : m);
