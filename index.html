@@ -1552,30 +1552,73 @@ gameView = function () {
   return _gameViewIco().replace(/<section id="sec-(\w+)"><div class="sh">/g, (m, id) => WWEMO[id] ? `${m}<span aria-hidden="true" style="font-size:26px;line-height:1;flex-shrink:0">${WWEMO[id]}</span>` : m);
 };
 
-// Season: each team's full schedule and results (ESPN; closing lines for ATS and over/under)
-const SEASON = { 'mia-den': { a: [["09-13", "@LV", 13, 27, 3, 40.5], ["09-20", "@SF", 13, 35, 12.5, 44.5], ["09-27", "KC", 10, 24, 10, 45.5], ["10-04", "@MIN", 10, 15, 10, 38.5], ["10-11", "CIN", 24, 31, 7.5, 45.5], ["10-25", "@NYJ", 28, 25, 3.5, 39.5], ["11-01", "NE", 19, 24, 7, 41.5], ["11-08", "DET", 9, 19, 6.5, 50.5], ["11-15", "@IND", 22, 24, 5.5, 37.5], ["11-22", "@BUF", 9, 26, 16.5, 45.5], ["11-29", "NYJ", 12, 23, 6.5, 39.5], ["12-06", "@DEN", null, null, null, null], ["12-13", "CHI", null, null, null, null], ["12-20", "@GB", null, null, null, null], ["12-27", "LAC", null, null, null, null], ["01-03", "BUF", null, null, null, null], ["01-10", "@NE", null, null, null, null]], h: [["09-15", "@KC", 10, 31, 2.5, 42.5], ["09-20", "JAX", 20, 13, -2.5, 45.5], ["09-28", "LAR", 30, 26, -1.5, 44.5], ["10-04", "@SF", 14, 24, 3, 48.5], ["10-11", "@LAC", 23, 17, -3, 42.5], ["10-16", "SEA", 17, 14, 3, 40.5], ["10-25", "@ARI", 30, 16, -4.5, 44.5], ["11-01", "KC", 28, 24, -1.5, 41.5], ["11-08", "@CAR", 26, 21, -3, 44.5], ["11-22", "LV", 38, 24, -11.5, 41.5], ["11-27", "@PIT", 5, 27, -4.5, 36.5], ["12-06", "MIA", null, null, null, null], ["12-13", "@NYJ", null, null, null, null], ["12-20", "@LV", null, null, null, null], ["12-25", "BUF", null, null, null, null], ["01-03", "@NE", null, null, null, null], ["01-10", "LAC", null, null, null, null]] } };
+// Season: each team's full schedule and results, loaded live from ESPN (closing lines for ATS and over/under)
+const SEAYR = { NFL: 2026, CFB: 2026, NBA: 2027, NHL: 2027, CBB: 2027 };
+const SEACORE = { NFL: 'football/leagues/nfl', CFB: 'football/leagues/college-football', NBA: 'basketball/leagues/nba', NHL: 'hockey/leagues/nhl', CBB: 'basketball/leagues/mens-college-basketball' };
+const SEASON = {}, WWSB = {};
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const wwJ = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+async function wwTeamIds(g) {
+  const wd = (g.when || '').slice(0, 3), offs = [];
+  for (let i = -1; i <= 8; i++) { const d = new Date(Date.now() + i * 864e5); if (!wd || d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/Denver' }) === wd) offs.push(i); }
+  for (const i of offs) { const day = etDay(i), k = g.lg + day;
+    if (!WWSB[k]) WWSB[k] = wwJ(`https://site.api.espn.com/apis/site/v2/sports/${SCSP[g.lg]}/scoreboard?dates=${day}&limit=1000${g.lg === 'CBB' ? '&groups=50' : ''}${g.lg === 'CFB' ? '&groups=80' : ''}`);
+    const j = await WWSB[k]; for (const e of (j && j.events) || []) { const c = e.competitions[0].competitors, ca = c.find(x => scTeamMatch(g, 'a', x)), ch = c.find(x => x !== ca && scTeamMatch(g, 'h', x)); if (ca && ch) return [ca.team.id, ch.team.id]; } }
+  return null;
+}
+async function wwSched(lg, tid) {
+  const ck = 'wwsch-' + lg + tid; try { const c = JSON.parse(sessionStorage.getItem(ck) || 'null'); if (c && Date.now() - c.t < 1800000) return c.r; } catch (e) {}
+  let ev = []; for (const st of [2, 3]) { const j = await wwJ(`https://site.api.espn.com/apis/site/v2/sports/${SCSP[lg]}/teams/${tid}/schedule?season=${SEAYR[lg]}&seasontype=${st}`); ev = ev.concat((j && j.events) || []); }
+  const r = ev.map(e => { const c = e.competitions[0], me = c.competitors.find(x => String(x.team.id) === String(tid)), o = c.competitors.find(x => x !== me); if (!me || !o) return null;
+    const done = c.status && c.status.type && c.status.type.completed, sc = x => x.score ? +(x.score.value ?? x.score.displayValue) : NaN;
+    return { id: e.id, d: e.date, opp: (me.homeAway === 'home' ? (c.neutralSite ? 'vs ' : '') : '@') + o.team.abbreviation, home: me.homeAway === 'home', ms: done ? sc(me) : null, os: done ? sc(o) : null }; })
+    .filter(Boolean).filter((x, i, A) => A.findIndex(y => y.id === x.id) === i).sort((x, y) => x.d < y.d ? -1 : 1);
+  try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), r })); } catch (e) {}
+  return r;
+}
+async function wwOdds(lg, eid) {
+  const ck = 'wwodd-' + eid; try { const c = localStorage.getItem(ck); if (c) return JSON.parse(c); } catch (e) {}
+  const j = await wwJ(`https://sports.core.api.espn.com/v2/sports/${SEACORE[lg]}/events/${eid}/competitions/${eid}/odds?limit=50`); if (!j) return [null, null];
+  const it = (j.items || []).filter(i => i.provider && !/live/i.test(i.provider.name)), p = it.find(i => /Draft ?Kings/i.test(i.provider.name)) || it.find(i => i.spread != null) || it[0];
+  const v = p ? [p.spread ?? null, p.overUnder ?? null] : [null, null]; try { localStorage.setItem(ck, JSON.stringify(v)); } catch (e) {} return v;
+}
+async function loadSeason(g) {
+  SEASON[g.id] = 'loading';
+  try { const ids = await wwTeamIds(g); if (!ids) { SEASON[g.id] = 'none'; return wwSeaPaint(g); }
+    const [ra, rh] = await Promise.all(ids.map(id => wwSched(g.lg, id)));
+    const done = [...ra, ...rh].filter(r => r.ms != null && !isNaN(r.ms)), odds = {}; let i = 0;
+    await Promise.all(Array.from({ length: 6 }, async () => { while (i < done.length) { const r = done[i++]; if (!(r.id in odds)) odds[r.id] = await wwOdds(g.lg, r.id); } }));
+    const fmt = rows => rows.map(r => { const md = new Date(r.d).toLocaleDateString('en-US', { timeZone: 'America/Denver', month: '2-digit', day: '2-digit' }).replace('/', '-');
+      if (r.ms == null || isNaN(r.ms)) return [md, r.opp]; const o = odds[r.id] || [null, null]; return [md, r.opp, r.ms, r.os, o[0] == null ? null : (r.home ? o[0] : -o[0]), o[1]]; });
+    SEASON[g.id] = { a: fmt(ra), h: fmt(rh) };
+  } catch (e) { SEASON[g.id] = 'none'; }
+  wwSeaPaint(g);
+}
+function wwSeaPaint(g) { if (S.view !== 'game' || G().id !== g.id) return; const el = document.getElementById('sec-season'); if (el) el.innerHTML = el.querySelector('.sh').outerHTML + seasonTab(); }
 function seasonTab() {
-  const g = G(), D = SEASON[g.id]; if (!D) return `<div class="card"><div class="muted">Season results for this game are coming with the next update.</div></div>`;
+  const g = G(), D = SEASON[g.id];
+  if (!D) { setTimeout(() => loadSeason(g), 0); return `<div class="card"><div class="muted">Loading both teams' seasons…</div></div>`; }
+  if (D === 'loading') return `<div class="card"><div class="muted">Loading both teams' seasons…</div></div>`;
+  if (D === 'none') return `<div class="card"><div class="muted">Season results aren't available for this game right now.</div></div>`;
   const side = S.seaSide === 'h' ? 'h' : 'a', rows = D[side] || [], nm = h2hName(side === 'a' ? g.away : g.home);
   const done = rows.filter(r => r[2] != null); let w = 0, l = 0, t = 0, aw = 0, al = 0, ap = 0, o = 0, u = 0, p = 0;
   done.forEach(r => { r[2] > r[3] ? w++ : r[2] < r[3] ? l++ : t++; if (r[4] != null) { const d = r[2] + r[4] - r[3]; d > 0 ? aw++ : d < 0 ? al++ : ap++; } if (r[5] != null) { const s = r[2] + r[3]; s > r[5] ? o++ : s < r[5] ? u++ : p++; } });
   const dt = s => { const [m, d] = s.split('-').map(Number); return `${MON[m - 1]} ${d}`; };
   const fl = x => x == null ? '' : (x > 0 ? '+' : x === 0 ? 'PK ' : '') + (x === 0 ? '' : x);
   const seg = `<div class="seg-ctl" style="margin-bottom:10px">${[['a', h2hName(g.away)], ['h', h2hName(g.home)]].map(([k, l2]) => `<button class="${side === k ? 'on' : ''}" data-sea="${k}">${l2}</button>`).join('')}</div>`;
-  const sum = `<div class="row" style="padding:2px 0 8px;font-size:13px"><span><b style="font-size:18px">${w}-${l}${t ? '-' + t : ''}</b> <span class="muted">record</span></span><span><b>${aw}-${al}${ap ? '-' + ap : ''}</b> <span class="muted">ATS</span></span><span><b>${o}-${u}${p ? '-' + p : ''}</b> <span class="muted">O-U</span></span></div>`;
+  const sum = `<div class="row" style="padding:2px 0 8px;font-size:13px"><span><b style="font-size:18px">${w}-${l}${t ? '-' + t : ''}</b> <span class="muted">record</span></span><span><b>${aw}-${al}${ap ? '-' + ap : ''}</b> <span class="muted">${g.lg === 'NHL' ? 'PL' : 'ATS'}</span></span><span><b>${o}-${u}${p ? '-' + p : ''}</b> <span class="muted">O-U</span></span></div>`;
   const tr = rows.map(r => { const up = r[2] == null; if (up) return `<tr style="color:#8C877A"><td>${dt(r[0])}</td><td>${r[1]}</td><td colspan="3" style="text-align:right">Upcoming</td></tr>`;
     const res = r[2] > r[3] ? 'W' : r[2] < r[3] ? 'L' : 'T', rc = res === 'W' ? '#D4AF37' : res === 'L' ? '#FF6B6B' : '#C8C8C8';
     let ats = '', ou = ''; if (r[4] != null) { const d = r[2] + r[4] - r[3]; ats = `<span style="color:${d > 0 ? '#D4AF37' : d < 0 ? '#FF6B6B' : '#C8C8C8'}">${d > 0 ? '✓' : d < 0 ? '✗' : 'P'}</span> <span class="muted">${fl(r[4])}</span>`; }
     if (r[5] != null) { const s = r[2] + r[3]; ou = `${s > r[5] ? 'O' : s < r[5] ? 'U' : 'P'} <span class="muted">${r[5]}</span>`; }
     return `<tr><td>${dt(r[0])}</td><td>${r[1]}</td><td><b style="color:${rc}">${res}</b> ${r[2]}-${r[3]}</td><td>${ats}</td><td>${ou}</td></tr>`; }).join('');
   return `<div class="card" style="gap:4px">${seg}${sum}
-    <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr class="muted" style="font-size:11px;text-align:left"><th style="font-weight:600;padding-bottom:4px">Date</th><th style="font-weight:600">Opp</th><th style="font-weight:600">Result</th><th style="font-weight:600">ATS</th><th style="font-weight:600">O/U</th></tr></thead><tbody>${tr}</tbody></table>
-    <div class="muted" style="font-size:11px;padding-top:6px">${nm} 2026 season. ATS and O/U use closing lines (ESPN, DraftKings). @ = road game.</div></div>`;
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr class="muted" style="font-size:11px;text-align:left"><th style="font-weight:600;padding-bottom:4px">Date</th><th style="font-weight:600">Opp</th><th style="font-weight:600">Result</th><th style="font-weight:600">${g.lg === 'NHL' ? 'PL' : 'ATS'}</th><th style="font-weight:600">O/U</th></tr></thead><tbody>${tr}</tbody></table>
+    <div class="muted" style="font-size:11px;padding-top:6px">${nm} ${g.lg === 'NBA' || g.lg === 'NHL' || g.lg === 'CBB' ? '2026-27' : '2026'} season. ${g.lg === 'NHL' ? 'PL = puck line.' : 'ATS = against the spread.'} Lines are closing lines (ESPN, DraftKings). @ = road game.</div></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-sea]'); if (!b) return; S.seaSide = b.dataset.sea; const el = document.getElementById('sec-season'); if (el) el.innerHTML = el.querySelector('.sh').outerHTML + seasonTab(); });
 const _gameViewSea = gameView;
-gameView = function () { const h = _gameViewSea(), sec = `<section id="sec-season"><div class="sh"><span aria-hidden="true" style="font-size:26px;line-height:1;flex-shrink:0">📅</span>Season</div>${seasonTab()}</section>`;
+gameView = function () { const h = _gameViewSea(), sec = `<section id="sec-season"><div class="sh"><span aria-hidden="true" style="font-size:26px;line-height:1;flex-shrink:0">🗓️</span>Season</div>${seasonTab()}</section>`;
   const h2 = h.replace(/(<button data-jump="trends">)/, '<button data-jump="season">Season</button>$1');
   const k = h2.indexOf('<section id="sec-trends">'); return k < 0 ? h2 + sec : h2.slice(0, k) + sec + h2.slice(k); };
 
