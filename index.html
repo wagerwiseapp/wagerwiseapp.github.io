@@ -1221,7 +1221,7 @@ async function loadScores() {
     } catch (err) {}
   })));
   if (!changed) return;
-  if (S.view === 'game') { const el = document.getElementById('wwscore'); const ns = scoreBanner(G()); if (el) el.outerHTML = ns || ''; else if (ns) render(); }
+  if (S.view === 'game') { if (typeof wwUpdateHead === 'function') wwUpdateHead(); else render(); }
   else render();
 }
 function scoreBanner(g) {
@@ -1489,6 +1489,28 @@ render = function () { _renderWin();
     const win = ids.find(id => { const g = GAMES.find(x => x.id === id); return g && PICKS[id] && wwPickRes(g) === true; });
     if (win) { const k = 'wwconf-' + win; let seen = false; try { seen = localStorage.getItem(k) === '1'; localStorage.setItem(k, '1'); } catch (e) {} if (!seen) setTimeout(wwConfetti, 250); } } catch (e) {}
 };
+
+// One game tile: live and final scores live in the top header card
+scoreBanner = () => '';
+const _gameViewHead = gameView;
+gameView = function () {
+  let h = _gameViewHead(); const g = G(), v = S.scores && S.scores[g.id];
+  h = h.replace('<div class="card" style="gap:6px;background:linear-gradient(180deg,#1A1610,#141414)">', '<div id="wwhead" class="card" style="gap:6px;background:linear-gradient(180deg,#1A1610,#141414)">');
+  if (!v) return h;
+  const live = v.state === 'in', a = +v.a, hm = +v.h, aWin = !live && a > hm, hWin = !live && hm > a;
+  const pill = live ? `<span style="font-weight:800;color:#FF6B6B;letter-spacing:.5px"><span class="livedot"></span>LIVE · ${v.detail}</span>` : `<span style="font-weight:800;color:#F2C230;letter-spacing:.5px">${/OT|SO/.test(v.detail || '') ? v.detail.toUpperCase() : 'FINAL'}</span>`;
+  h = h.replace(/(<div id="wwhead"[^>]*>\s*<div class="muted" style="font-weight:600">)/, `$1${pill} · `);
+  const sc = (n, win, col) => `<span class="big" style="margin-left:auto;padding-left:10px;font-size:30px;color:${win ? '#F2C230' : live ? '#F5F1E6' : '#8C877A'}">${n}</span>`;
+  h = h.replace(/(<div class="team" style="font-size:22px;color:#E6E6E6">[\s\S]*?)(<\/div>)/, `$1${sc(v.a, aWin)}$2`);
+  h = h.replace(/(<div class="team" style="font-size:22px;color:#D4AF37">[\s\S]*?)(<\/div>)/, `$1${sc(v.h, hWin)}$2`);
+  if (live) h = h.replace('<div id="wwhead" class="card" style="gap:6px;background:linear-gradient(180deg,#1A1610,#141414)">', '<div id="wwhead" class="card" style="gap:6px;border-color:#7A2E2E;background:linear-gradient(180deg,#1E0F0F,#141414)">');
+  return h;
+};
+function wwUpdateHead() {
+  const el = document.getElementById('wwhead'); if (!el) return render();
+  const t = document.createElement('template'); t.innerHTML = gameView(); const nh = t.content.querySelector('#wwhead');
+  if (nh) el.replaceWith(nh); else render();
+}
 
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
