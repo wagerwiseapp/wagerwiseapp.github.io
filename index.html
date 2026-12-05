@@ -323,14 +323,14 @@ function splitRow(label, aVal, h, ca, cb) {
 }
 function sharpText(mk) {
   if (mk.aMoney == null || mk.aBets == null) {
-    if (mk.aMoney != null) { const side = mk.aMoney >= 50 ? mk.a : mk.b; return `${side} has ${Math.max(mk.aMoney, 100 - mk.aMoney)}% of the money.`; }
-    if (mk.aBets != null) { const side = mk.aBets >= 50 ? mk.a : mk.b; return `${side} has ${Math.max(mk.aBets, 100 - mk.aBets)}% of the bets. Money split not reported.`; }
+    if (mk.aMoney != null) { const side = mk.aMoney >= 50 ? mk.a : mk.b; return `${side} has ${Math.max(mk.aMoney, 100 - mk.aMoney)}% of the dollars bet.`; }
+    if (mk.aBets != null) { const side = mk.aBets >= 50 ? mk.a : mk.b; return `${side} has ${Math.max(mk.aBets, 100 - mk.aBets)}% of the people betting. Dollar split not reported.`; }
     return null;
   }
   const gap = mk.aMoney - mk.aBets;
-  if (Math.abs(gap) < 6) return 'Money and bets agree. No split.';
+  if (Math.abs(gap) < 6) return 'Dollars and bettors line up. No pro lean.';
   const side = gap > 0 ? mk.a : mk.b, mo = gap > 0 ? mk.aMoney : 100 - mk.aMoney, be = gap > 0 ? mk.aBets : 100 - mk.aBets;
-  return `${side}: ${mo}% of the money on only ${be}% of the bets.`;
+  return `${side}: only ${be}% of bettors, but ${mo}% of the dollars. Bigger bets from fewer people usually means pros.`;
 }
 function money() {
   const g = G(), mk = g[S.market], c = com(g)[S.market];
@@ -344,9 +344,9 @@ function money() {
   <div class="card" style="gap:14px">
     <div class="row"><div style="font-size:13px;font-weight:600;color:#D4AF37">DraftKings splits</div><div class="muted">Real data</div></div>
     <div class="row" style="font-size:14px;font-weight:700"><span style="color:#C8C8C8">${mk.a}</span><span style="color:#D4AF37">${mk.b}</span></div>
-    ${splitRow('Money (handle)', mk.aMoney, 14, '#C8C8C8', '#D4AF37')}
-    ${splitRow('Bets (tickets)', mk.aBets, 8, '#8C8C8C', '#9C7F24')}
-    ${sh ? `<div class="banner" style="background:#17130A;border:1px solid #3A3016;color:#F3E3B5"><span class="tag" style="background:#D4AF37">SHARP</span>${sh}</div>` : `<div class="muted">No public splits found for this market.</div>`}
+    ${splitRow('% of dollars bet', mk.aMoney, 14, '#C8C8C8', '#D4AF37')}
+    ${splitRow('% of people betting', mk.aBets, 8, '#8C8C8C', '#9C7F24')}
+    ${sh ? `<div class="banner" style="background:#17130A;border:1px solid #3A3016;color:#F3E3B5"><span class="tag" style="background:#D4AF37">${/usually means pros/.test(sh) ? 'PRO MONEY' : 'SPLITS'}</span>${sh}</div>` : `<div class="muted">No public splits found for this market.</div>`}
     ${move}${g.note ? `<div class="muted">${g.note}</div>` : ''}
   </div>
   <div class="muted" style="font-size:11px">${src}</div>`;
@@ -627,12 +627,12 @@ function home() {
   const hero = plays.slice(0, 5).map(p => `<button class="hero-card${pk(p) ? ' picked' : wk(p) ? ' watched' : ''}" data-open="${p.g.id}" data-mk="${p.k}" style="flex:0 0 46%">${pk(p) ? '<span class="ribbon">WW PICK</span>' : wk(p) ? '<span class="ribbon watch">WW WATCH</span>' : ''}
     <span class="muted" style="color:#E9D9A6;font-size:11.5px">${p.g.chip}</span>
     <div class="big" style="font-size:20px">${p.side}</div>
-    <div style="font-size:12.5px;color:#F1E6C4">${p.mo}% of the money</div>
+    <div style="font-size:12.5px;color:#F1E6C4">${p.mo}% of dollars · ${p.be}% of bettors</div>
   </button>`).join('');
-  return `${installBanner()}${hero ? `<div class="h2" style="font-size:16px">Smart money</div><div class="hero">${hero}</div>` : ''}
+  return `${installBanner()}${hero ? `<div class="h2" style="font-size:16px">Pro money</div><div class="hero">${hero}</div>` : ''}
   <div class="h2" style="font-size:16px">${S.lg === 'CFB' ? 'Title games' : 'Games'} <span class="muted" style="font-weight:500;font-size:12px">${LGSUB[S.lg]}</span></div>
   ${games.map(gameCard).join('')}
-  <div class="muted" style="font-size:11px;text-align:center;padding-top:4px">Gold dot = sharp money on this game. Times MT.</div>`;
+  <div class="muted" style="font-size:11px;text-align:center;padding-top:4px">Gold dot = pro money on this game. Times MT.</div>`;
 }
 function gameView() {
   const g = G();
@@ -1137,7 +1137,7 @@ window.addEventListener('load', () => { try { const q = new URLSearchParams(loca
 
 // ---------- WAGERWISE PICK (logged in the private Pick Log sheet) ----------
 const PICKS = { 'buf-van': { side: 'Over 6.5', odds: '-122', mk: 'total', n: 4, of: 5, sig: [
-  ['Smart money', true, '89% of the money on only 32% of the bets'],
+  ['Pro money', true, '89% of the dollars from only 32% of bettors'],
   ['Refs', true, 'Hiff and Dwyer average 6.9 goals a game this season'],
   ['Defense', true, 'Vancouver allows 4.4 goals a game, most on tonight’s board'],
   ['Scoring trend', true, 'Buffalo: 7+ goals in 15 of 28 games'],
@@ -1159,7 +1159,7 @@ gameView = function () {
 
 // ---------- WAGERWISE WATCH: football leans about 48 hours out; confirmed (or dropped) Saturday night / Sunday morning ----------
 const WATCH = { 'mia-den': { side: 'Under 36.5', odds: '-113', mk: 'total', n: 3, of: 5, when: 'Sunday morning', sig: [
-  ['Smart money', true, '62% of the money on only 24% of the bets'],
+  ['Pro money', true, '62% of the dollars from only 24% of bettors'],
   ['Weather', true, 'Chance of light snow, 36°F at kickoff'],
   ['Trends vs. the public', true, 'Miami and Denver have each gone Under in 6 of 11, while 76% of bets are on the Over'],
   ['Refs', false, 'Shawn Smith’s games average 45.6 points, close to league average'],
@@ -1355,7 +1355,7 @@ function predTab() {
   if (nhl && scA === scH) { if (P.margin >= 0) scH++; else scA++; ot = ' (OT)'; }
   const wl = nhl ? wwLine(g, P.margin) : (() => { const v = Math.round(-P.margin * 2) / 2; return Math.abs(v) < 0.25 ? 'Pick’em' : `${H_} ${v > 0 ? '+' : ''}${v}`; })();
   const mkt = P.La != null && !nhl ? `${H_} ${-P.La > 0 ? '+' : ''}${-P.La}` : null;
-  const sm = [P.side, P.tot].filter(L => L && L.sm).map(L => L.sm > 0 ? 'Smart money agrees.' : 'Smart money is on the other side.');
+  const sm = [P.side, P.tot].filter(L => L && L.sm).map(L => L.sm > 0 ? 'Pro money agrees.' : 'Pro money is on the other side.');
   return `<div class="card" style="gap:4px;background:linear-gradient(180deg,#1E1A0E,#141414);border-color:#5A4A1A">
     ${edges.length ? edges.join('') + (sm.length ? `<div class="muted" style="font-size:12px;padding-top:6px">${sm.join(' ')}</div>` : '') : `<div style="font-size:16px;padding:6px 0 2px;color:#C8C8C8">WagerWise has not identified an edge.</div>`}
     <div class="muted" style="font-size:11px;padding-top:6px">Not a WW Pick. Tracked separately.</div></div>
@@ -1365,7 +1365,7 @@ function predTab() {
     <div class="row" style="padding:6px 0;border-top:1px solid #262014;font-size:13px"><span class="muted" style="white-space:nowrap;padding-right:10px">${nhl ? 'WW margin' : 'WW line'}</span><span>${wl}${mkt ? ` <span class="muted">· market ${mkt}</span>` : ''}</span></div>
     <div class="row" style="padding:6px 0;border-top:1px solid #262014;font-size:13px"><span class="muted" style="white-space:nowrap;padding-right:10px">WW total</span><span>${nhl ? P.total.toFixed(1) : Math.round(P.total * 2) / 2}${P.Tm != null ? ` <span class="muted">· market ${P.Tm}</span>` : ''}</span></div>
     <div style="padding-top:6px">${P.why.map(w => `<div style="font-size:13px;padding:3px 0">• ${w}</div>`).join('')}</div>
-    <div class="muted" style="font-size:11px;padding-top:6px">Base: average of Bob McCune's true line and the point-differential system, using this season's points for and against (ESPN, Dec 5), plus ${g.neutral ? 'no home edge (neutral site)' : `a home edge of ${P.C.hfa} ${P.C.u}`}. An edge shows when our number beats the market by ${P.C.sp} ${nhl ? 'goals on an underdog we project to win' : 'pts on the spread'} or ${P.C.tot} ${P.C.u} on the total. Strength rises with the gap; smart money adds or takes a dot. Head-to-head is a tie-breaker only.${g.lg === 'CBB' ? ' College basketball is extra conservative: early in the season our number is blended with the market line (full weight at 25 games), strength tops out at 3, and any edge is dropped when smart money is on the other side.' : ''}${nhl ? ' Scores are rounded to whole goals; the total stays a line so it compares to the market.' : ''}</div></details>`;
+    <div class="muted" style="font-size:11px;padding-top:6px">Base: average of Bob McCune's true line and the point-differential system, using this season's points for and against (ESPN, Dec 5), plus ${g.neutral ? 'no home edge (neutral site)' : `a home edge of ${P.C.hfa} ${P.C.u}`}. An edge shows when our number beats the market by ${P.C.sp} ${nhl ? 'goals on an underdog we project to win' : 'pts on the spread'} or ${P.C.tot} ${P.C.u} on the total. Strength rises with the gap; pro money adds or takes a dot. Head-to-head is a tie-breaker only.${g.lg === 'CBB' ? ' College basketball is extra conservative: early in the season our number is blended with the market line (full weight at 25 games), strength tops out at 3, and any edge is dropped when pro money is on the other side.' : ''}${nhl ? ' Scores are rounded to whole goals; the total stays a line so it compares to the market.' : ''}</div></details>`;
 }
 const _gameViewP = gameView;
 gameView = function () {
