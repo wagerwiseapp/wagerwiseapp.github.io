@@ -28,6 +28,7 @@ header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;positi
 .wwpick{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#2A220E,#141008);border:1.5px solid #D4AF37;box-shadow:0 0 24px rgba(212,175,55,.18)}.wwpick-tag{background:#D4AF37;color:#0A0A0A;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:4px 8px;border-radius:6px}.wwpick-mini{align-self:flex-start;background:#D4AF37;color:#0A0A0A;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:2px 6px;border-radius:4px;margin-bottom:2px}
 .hero-card.picked{border:1.5px solid #D4AF37;box-shadow:0 0 18px rgba(212,175,55,.25)}.ribbon{position:absolute;top:13px;right:-30px;width:110px;text-align:center;transform:rotate(45deg);background:#F2C230;color:#0A0A0A;font:800 10px Inter,sans-serif;letter-spacing:.6px;padding:4px 0;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .hero-card.watched{border:1.5px dashed #D4AF37}.ribbon.watch{background:#0A0A0A;color:#F2C230;border-top:1px solid #F2C230;border-bottom:1px solid #F2C230;font-size:9px}.wwwatch-mini{align-self:flex-start;border:1px solid #D4AF37;color:#D4AF37;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:1px 5px;border-radius:4px;margin-bottom:2px}.wwwatch{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141008;border:1.5px dashed #D4AF37}.wwwatch-tag{border:1.5px solid #D4AF37;color:#F2C230;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:3px 7px;border-radius:6px}
+.tbadge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;border:2px solid;font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px;margin-right:9px;vertical-align:middle;line-height:1}
 .refresh{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3A3220;background:#141414;color:#D4AF37;font:600 13px Inter,sans-serif}.refresh.new{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
@@ -61,7 +62,7 @@ main{flex:1;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
 .hero-card{position:relative;overflow:hidden;flex:0 0 78%;scroll-snap-align:start;text-align:left;background:linear-gradient(180deg,#1C1709,#120F07);border:1px solid #4A3D1A;border-radius:18px;padding:16px;color:#F5F1E6;display:flex;flex-direction:column;gap:8px}
 .gcard{width:100%;text-align:left;background:#141414;border:1px solid #262014;border-radius:18px;padding:14px 16px;color:#F5F1E6;display:flex;flex-direction:column;gap:10px}
 .gcard:active,.hero-card:active{transform:scale(.99)}
-.team{font-weight:700;font-size:16px}
+.team{font-weight:700;font-size:16px;display:flex;align-items:center;min-width:0}
 .rec{color:#A39E91;font-size:12px;font-weight:500;margin-left:6px}
 .linepill{font-size:12.5px;font-weight:600;background:#0A0A0A;border:1px solid #3A3220;border-radius:8px;padding:4px 8px;color:#E6E0D0}
 .icons{display:flex;flex-wrap:wrap;gap:6px}
@@ -72,7 +73,7 @@ main{flex:1;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
 .jump{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px}
 .jump button{flex:0 0 auto;border:1px solid #3A3220;background:#141414;color:#E6E0D0;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
 section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
-.sh{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-top:8px;color:#D4AF37}
+.sh{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.4px;margin-top:18px;padding-bottom:10px;border-bottom:1px solid #3A3016;color:#D4AF37;text-transform:uppercase}
 .sh::before{content:"";width:4px;height:18px;border-radius:2px;background:#D4AF37}
 </style>
 </head>
@@ -466,13 +467,34 @@ function picker() {
   if (S.view === 'game') return `<button class="back" data-home="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All games</button>`;
   return `<div class="seg-ctl">${[['NFL', 'NFL · Week 13'], ['CFB', 'College · Title games']].map(([id, l]) => `<button class="${S.lg === id ? 'on' : ''}" data-lg="${id}">${l}</button>`).join('')}</div>`;
 }
+
+// ---------- TEAM BADGES (team colors + abbreviation) ----------
+const TC = {
+ NFL: {ARI:['#97233F','#FFFFFF'],ATL:['#A71930','#000000'],BUF:['#00338D','#C60C30'],CAR:['#0085CA','#101820'],CHI:['#0B162A','#C83803'],CIN:['#FB4F14','#000000'],CLE:['#311D00','#FF3C00'],DAL:['#003594','#869397'],DEN:['#FB4F14','#002244'],DET:['#0076B6','#B0B7BC'],GB:['#203731','#FFB612'],HOU:['#03202F','#A71930'],JAX:['#006778','#D7A22A'],LAC:['#0080C6','#FFC20E'],MIA:['#008E97','#FC4C02'],MIN:['#4F2683','#FFC62F'],NE:['#002244','#C60C30'],NO:['#D3BC8D','#101820'],NYG:['#0B2265','#A71930'],PHI:['#004C54','#A5ACAF'],PIT:['#FFB612','#101820'],SEA:['#002244','#69BE28'],SF:['#AA0000','#B3995D'],TB:['#D50A0A','#34302B'],TEN:['#0C2340','#4B92DB'],WAS:['#5A1414','#FFB612']},
+ NBA: {ATL:['#E03A3E','#FDB927'],BOS:['#007A33','#BA9653'],DAL:['#00538C','#B8C4CA'],DET:['#C8102E','#1D42BA'],MEM:['#12173F','#5D76A9'],PHI:['#006BB6','#ED174C'],POR:['#E03A3E','#000000'],SAS:['#000000','#C4CED4']},
+ NHL: {ANA:['#F47A38','#000000'],BOS:['#FFB81C','#000000'],BUF:['#003087','#FFB81C'],CAR:['#CE1126','#000000'],CBJ:['#002654','#CE1126'],CGY:['#C8102E','#F1BE48'],CHI:['#CF0A2C','#000000'],COL:['#6F263D','#236192'],DAL:['#006847','#8F8F8C'],DET:['#CE1126','#FFFFFF'],FLA:['#C8102E','#041E42'],LAK:['#111111','#A2AAAD'],MIN:['#154734','#A6192E'],MTL:['#AF1E2D','#192168'],NJD:['#CE1126','#000000'],NSH:['#FFB81C','#041E42'],NYI:['#00539B','#F47D30'],NYR:['#0038A8','#CE1126'],OTT:['#C52032','#000000'],PHI:['#F74902','#000000'],PIT:['#FCB514','#000000'],SEA:['#001628','#99D9D9'],SJS:['#006D75','#000000'],STL:['#002F87','#FCB514'],TBL:['#002868','#FFFFFF'],TOR:['#00205B','#FFFFFF'],UTA:['#090909','#71AFE5'],VAN:['#00205B','#00843D'],VGK:['#B4975A','#333F42'],WPG:['#041E42','#004C97'],WSH:['#C8102E','#041E42']}
+};
+const tAbbr = (g, side) => {
+  const parts = (g.chip || '').split(' @ ');
+  if (g.lg !== 'CFB' && parts.length === 2) return parts[side === 'a' ? 0 : 1].trim();
+  const n = (side === 'a' ? g.away : g.home).replace(/^No\.\s*\d+\s*/, ''), w = n.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean);
+  return (w.length === 1 ? w[0].slice(0, 3) : w.map(x => x[0]).join('').slice(0, 4)).toUpperCase();
+};
+const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+function badge(g, side, size) {
+  size = size || 30; const ab = tAbbr(g, side), c = (TC[g.lg] || {})[ab];
+  const bg = c ? c[0] : '#1C1709', bd = c ? c[1] : '#D4AF37', fg = c ? (lum(c[0]) > 0.6 ? '#111' : '#FFF') : '#D4AF37';
+  const fs = Math.round(size * (ab.length > 3 ? 0.27 : 0.33));
+  return `<span class="tbadge" aria-hidden="true" style="width:${size}px;height:${size}px;background:${bg};border-color:${bd};color:${fg};font-size:${fs}px">${ab}</span>`;
+}
+
 function gameCard(g) {
   const sp = g.spread.b ? g.spread : g.ml, fav = sp.b.includes('-') ? sp.b : sp.a;
   const sharp = ['spread', 'total', 'ml'].some(k => sharpShort(g[k]));
   return `<button class="gcard" data-open="${g.id}" style="flex-direction:row;align-items:center;gap:12px;padding:14px 16px">
     <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
-      <div class="team" style="color:#E6E6E6">${g.away}</div>
-      <div class="team" style="color:#D4AF37">${g.neutral ? 'vs ' : '@ '}${g.home}</div>
+      <div class="team" style="color:#E6E6E6">${badge(g, 'a', 26)}${g.away}</div>
+      <div class="team" style="color:#D4AF37">${badge(g, 'h', 26)}${g.neutral ? 'vs ' : '@ '}${g.home}</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
       <span class="muted" style="font-weight:600">${g.when.replace(' PM', 'p').replace(' AM', 'a')}</span>
@@ -553,8 +575,8 @@ function gameView() {
   if (g.featured) secs.push(['coaches', 'Coaches', coaches], ['player', 'Player props', player]);
   const head = `<div class="card" style="gap:6px;background:linear-gradient(180deg,#1A1610,#141414)">
     <div class="muted" style="font-weight:600">${g.conf || 'NFL Week 13'} · ${g.when} MT${g.tv ? ' · ' + g.tv : ''}</div>
-    <div class="team" style="font-size:22px;color:#E6E6E6">${g.away}<span class="rec">${g.aRec || ''}</span></div>
-    <div class="team" style="font-size:22px;color:#D4AF37">${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></div>
+    <div class="team" style="font-size:22px;color:#E6E6E6">${badge(g, 'a', 36)}${g.away}<span class="rec">${g.aRec || ''}</span></div>
+    <div class="team" style="font-size:22px;color:#D4AF37">${badge(g, 'h', 36)}${g.neutral ? 'vs ' : '@ '}${g.home}<span class="rec">${g.hRec || ''}</span></div>
     <div class="muted">${g.venue}</div></div>`;
   const jump = `<div class="jump">${secs.map(([id, l]) => `<button data-jump="${id}">${l}</button>`).join('')}</div>`;
   return head + jump + secs.map(([id, l, fn]) => `<section id="sec-${id}"><div class="sh">${l}</div>${fn()}</section>`).join('');
