@@ -1386,7 +1386,7 @@ function wwPredict(g) {
 function wwLine(g, m) { const nhl = g.lg === 'NHL', r = nhl ? Math.round(m) : Math.round(m * 2) / 2; if (nhl && r === 0) return `${h2hName(m >= 0 ? g.home : g.away)} in a one-goal game`; if (Math.abs(r) < 0.25) return 'Pick’em'; return `${h2hName(r > 0 ? g.home : g.away)} by ${Math.abs(r)}${nhl ? (Math.abs(r) === 1 ? ' goal' : ' goals') : ''}`; }
 function predTab() {
   const g = G(), P = wwPredict(g), A_ = h2hName(g.away), H_ = h2hName(g.home), nhl = g.lg === 'NHL';
-  if (!P) return `<div class="card"><div class="muted">WagerWise has not identified an edge. Not enough scoring data yet for this game.</div></div>`;
+  if (!P) return `<div class="card"><div class="muted">WW Edge: no edge identified. Not enough scoring data yet for this game.</div></div>`;
   const full = s => { const m = String(s).match(/^([A-Za-z.\-&' ]+?)\s+([+-]\d+(\.\d+)?)$/); if (!m) return s; const ab = m[1].trim().toUpperCase(), ch = (g.chip || '').split(' @ ').map(x => x.trim().toUpperCase());
     return (ab === ch[0] ? A_ : ab === ch[1] ? H_ : m[1]) + ' ' + m[2]; };
   const dots = n => `<span style="letter-spacing:2px;font-size:12px">${'<span style="color:#D4AF37">●</span>'.repeat(n)}${'<span style="color:#3A3222">●</span>'.repeat(5 - n)}</span>`;
@@ -1399,7 +1399,7 @@ function predTab() {
   const mkt = P.La != null && !nhl ? `${H_} ${-P.La > 0 ? '+' : ''}${-P.La}` : null;
   const sm = [P.side, P.tot].filter(L => L && L.sm).map(L => L.sm > 0 ? 'Pro money agrees.' : 'Pro money is on the other side.');
   return `<div class="card" style="gap:4px;background:linear-gradient(180deg,#1E1A0E,#141414);border-color:#5A4A1A">
-    ${edges.length ? edges.join('') + (sm.length ? `<div class="muted" style="font-size:12px;padding-top:6px">${sm.join(' ')}</div>` : '') : `<div style="font-size:16px;padding:6px 0 2px;color:#C8C8C8">WagerWise has not identified an edge.</div>`}
+    ${edges.length ? edges.join('') + (sm.length ? `<div class="muted" style="font-size:12px;padding-top:6px">${sm.join(' ')}</div>` : '') : `<div style="font-size:16px;padding:6px 0 2px;color:#C8C8C8">WW Edge: no edge identified.</div>`}
     <div class="muted" style="font-size:11px;padding-top:6px">Not a WW Pick. Tracked separately.</div></div>
   <details class="card" style="gap:6px"><summary style="font-size:13px;font-weight:600;color:#D4AF37;cursor:pointer">Show the math</summary>
     <div class="row" style="padding:8px 0 4px"><span>${A_}</span><span class="big" style="font-size:20px">${scA}${scA > scH ? ot : ''}</span></div>
@@ -1411,9 +1411,9 @@ function predTab() {
 }
 const _gameViewP = gameView;
 gameView = function () {
-  const h = _gameViewP(), sec = `<section id="sec-pred"><div class="sh">WagerWise Edge</div>${predTab()}</section>`;
+  const h = _gameViewP(), sec = `<section id="sec-pred"><div class="sh">WW Edge</div>${predTab()}</section>`;
   const j = h.indexOf('<div class="jump">'); if (j < 0) return h;
-  const h2 = h.replace('<div class="jump">', '<div class="jump"><button data-jump="pred">Edge</button>');
+  const h2 = h.replace('<div class="jump">', '<div class="jump"><button data-jump="pred">WW Edge</button>');
   const k = h2.indexOf('<section id="sec-money">'); return k < 0 ? h2 + sec : h2.slice(0, k) + sec + h2.slice(k);
 };
 
@@ -1434,8 +1434,8 @@ function wwGrade(g) {
   let sp = null; if (La != null) { const d = a + La - h; sp = d === 0 ? { txt: `Push at ${g.spread.a}`, short: 'Push', homeCov: null } : d > 0 ? { txt: `${A_} ${fmt(La)} covered`, short: `${String(g.spread.a).split(' ')[0]} covered`, homeCov: false } : { txt: `${H_} ${fmt(-La)} covered`, short: `${String(g.spread.b).split(' ')[0]} covered`, homeCov: true }; }
   let tt = null; if (Tm != null) { const t = a + h; tt = t === Tm ? { txt: `Push at ${Tm} (${t})`, short: 'Total push', over: null } : t > Tm ? { txt: `Over ${Tm} hit (${t})`, short: 'Over', over: true } : { txt: `Under ${Tm} hit (${t})`, short: 'Under', over: false }; }
   const P = typeof wwPredict === 'function' ? wwPredict(g) : null, calls = [];
-  if (P && P.side && sp) { const won = g.lg === 'NHL' ? (P.side.home ? h > a : a > h) : sp.homeCov == null ? null : sp.homeCov === P.side.home; calls.push(['Edge ' + (g.lg === 'NHL' ? P.side.pick.replace(' (underdog)', '') : P.side.pick), won]); }
-  if (P && P.tot && tt) calls.push(['Edge ' + P.tot.pick, tt.over == null ? null : tt.over === /^Over/.test(P.tot.pick)]);
+  if (P && P.side && sp) { const won = g.lg === 'NHL' ? (P.side.home ? h > a : a > h) : sp.homeCov == null ? null : sp.homeCov === P.side.home; calls.push(['WW Edge ' + (g.lg === 'NHL' ? P.side.pick.replace(' (underdog)', '') : P.side.pick), won]); }
+  if (P && P.tot && tt) calls.push(['WW Edge ' + P.tot.pick, tt.over == null ? null : tt.over === /^Over/.test(P.tot.pick)]);
   const pk = typeof PICKS !== 'undefined' && PICKS[g.id]; if (pk && pk.mk === 'total' && tt) calls.push(['WW Pick ' + pk.side, tt.over == null ? null : tt.over === /^Over/i.test(pk.side)]);
   return { sp, tt, calls };
 }
