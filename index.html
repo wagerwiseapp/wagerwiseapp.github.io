@@ -616,7 +616,7 @@ function home() {
 }
 function gameView() {
   const g = G();
-  const secs = [['money', 'The money', money], ['injuries', 'Injuries', injuries], ['trends', 'Trends', trends], ['refs', 'Refs', refs], ['weather', 'Weather', weatherTab]];
+  const secs = [['money', 'The money', money], ['injuries', 'Injuries', injuries], ['refs', 'Refs', refs], ['trends', 'Trends', trends], ['weather', 'Weather', weatherTab]];
   if (g.featured) secs.push(['coaches', 'Coaches', coaches], ['player', 'Player props', player]);
   const head = `<div class="card" style="gap:6px;background:linear-gradient(180deg,#1A1610,#141414)">
     <div class="muted" style="font-weight:600">${g.conf || 'NFL Week 13'} · ${g.when} MT${g.tv ? ' · ' + g.tv : ''}</div>
