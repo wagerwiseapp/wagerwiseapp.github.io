@@ -1249,7 +1249,10 @@ async function loadScores() {
           const ca = c.competitors.find(x => scTeamMatch(g, 'a', x)), ch = c.competitors.find(x => x !== ca && scTeamMatch(g, 'h', x));
           if (!ca || !ch) return;
           const v = { state: st.state, detail: st.state === 'post' ? (st.shortDetail || 'Final') : (st.shortDetail || 'Live'), a: ca.score, h: ch.score };
-          const old = S.scores[g.id]; if (!old || old.a !== v.a || old.h !== v.h || old.detail !== v.detail) { S.scores[g.id] = v; changed = true; }
+          if ((lg === 'NFL' || lg === 'CFB') && st.state === 'in' && c.situation) { const x = c.situation, lp = x.lastPlay || {};
+            v.sit = { poss: x.possession ? String(x.possession) : null, yl: x.yardLine, down: x.down, dist: x.distance, dd: x.downDistanceText || null, pt: x.possessionText || null, rz: !!x.isRedZone, lp: lp.text || null, drive: lp.drive && lp.drive.description || null };
+            v.tm = { a: [String(ca.team.id), ca.team.abbreviation, ca.team.color, ca.team.alternateColor], h: [String(ch.team.id), ch.team.abbreviation, ch.team.color, ch.team.alternateColor] }; }
+          const old = S.scores[g.id]; if (!old || old.a !== v.a || old.h !== v.h || old.detail !== v.detail || JSON.stringify(old.sit) !== JSON.stringify(v.sit)) { S.scores[g.id] = v; changed = true; }
         });
       });
     } catch (err) {}
@@ -1644,6 +1647,33 @@ const _gameViewSea = gameView;
 gameView = function () { const h = _gameViewSea(), sec = `<section id="sec-season"><div class="sh"><span aria-hidden="true" style="font-size:26px;line-height:1;flex-shrink:0">🗓️</span>Season</div>${seasonTab()}</section>`;
   const h2 = h.replace(/(<button data-jump="trends">)/, '<button data-jump="season">Season</button>$1');
   const k = h2.indexOf('<section id="sec-trends">'); return k < 0 ? h2 + sec : h2.slice(0, k) + sec + h2.slice(k); };
+
+// Live football field tracker (in the top game tile while an NFL or college game is live)
+function wwField(g, v) {
+  const S2 = v.sit, T = v.tm; if (!S2 || !T || S2.yl == null || S2.yl < 0) return '';
+  const W = 340, H = 118, EZ = 26, F = W - 2 * EZ, px = y => EZ + (100 - y) / 100 * F; // yardLine 0 = home goal (right side)
+  const col = c => '#' + (c && /^[0-9a-f]{6}$/i.test(c) ? c : '555555'), aC = col(T.a[2]), hC = col(T.h[2]);
+  const poss = S2.poss === T.a[0] ? 'a' : S2.poss === T.h[0] ? 'h' : null, dir = poss === 'a' ? 1 : poss === 'h' ? -1 : 0;
+  const bx = px(S2.yl), fd = poss && S2.dist > 0 ? Math.max(EZ, Math.min(W - EZ, bx + dir * S2.dist / 100 * F)) : null;
+  let lines = ''; for (let y = 10; y < 100; y += 10) { const x = px(y), n = y <= 50 ? y : 100 - y;
+    lines += `<line x1="${x}" y1="6" x2="${x}" y2="${H - 6}" stroke="rgba(255,255,255,.35)" stroke-width="1"/><text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(255,255,255,.55)" font-family="Inter,sans-serif">${n}</text>`; }
+  let stripes = ''; for (let i = 0; i < 10; i++) stripes += `<rect x="${EZ + i * F / 10}" y="0" width="${F / 10}" height="${H}" fill="${i % 2 ? '#2F6B33' : '#367A3A'}"/>`;
+  const ez = (x, c, t, rot) => `<rect x="${x}" y="0" width="${EZ}" height="${H}" fill="${c}"/><text transform="translate(${x + EZ / 2},${H / 2}) rotate(${rot})" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="900" letter-spacing="2" fill="#fff" font-family="Inter,sans-serif" paint-order="stroke" stroke="rgba(0,0,0,.35)" stroke-width="2">${t}</text>`;
+  const ball = `<g transform="translate(${bx},${H / 2 - 6})"><ellipse rx="9" ry="5.5" fill="#8B4A1C" stroke="#fff" stroke-width="1.2"/><path d="M-3.5,0h7M-1.5,-2v4M1.5,-2v4" stroke="#fff" stroke-width="1"/></g>`;
+  const arrow = dir ? `<path d="M${bx + dir * 14},${H / 2 - 6} l${dir * 10},0 m${-dir * 4},-4 l${dir * 4},4 l${-dir * 4},4" stroke="#F2C230" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Live field position" style="display:block;border-radius:10px;${S2.rz ? 'box-shadow:0 0 0 2px #FF6B6B,0 0 14px rgba(255,107,107,.6);' : ''}">
+    ${stripes}${ez(0, aC, T.a[1], -90)}${ez(W - EZ, hC, T.h[1], 90)}${lines}
+    <line x1="${bx}" y1="4" x2="${bx}" y2="${H - 4}" stroke="#4DA3FF" stroke-width="2.5"/>${fd ? `<line x1="${fd}" y1="4" x2="${fd}" y2="${H - 4}" stroke="#F2C230" stroke-width="2.5"/>` : ''}${ball}${arrow}</svg>`;
+  const who = poss ? h2hName(poss === 'a' ? g.away : g.home) + ' ball' : '';
+  const sit = S2.dd ? `${S2.dd}${who ? ' · ' + who : ''}` : S2.down < 0 ? `Kickoff / between plays${S2.pt ? ' · ' + S2.pt : ''}` : who;
+  return `<div style="padding-top:8px">${svg}
+    <div class="row" style="padding-top:8px;font-size:14px"><span style="font-weight:800;color:${S2.rz ? '#FF6B6B' : '#F5F1E6'}">${sit}${S2.rz ? ' · RED ZONE' : ''}</span></div>
+    ${S2.lp ? `<div class="muted" style="font-size:12.5px;padding-top:2px">Last play: ${S2.lp}</div>` : ''}${S2.drive ? `<div class="muted" style="font-size:12px">Drive: ${S2.drive}</div>` : ''}</div>`;
+}
+const _gameViewFld = gameView;
+gameView = function () { let h = _gameViewFld(); const g = G(), v = S.scores && S.scores[g.id];
+  if (!v || v.state !== 'in' || !v.sit) return h; const f = wwField(g, v); if (!f) return h;
+  const vi = h.indexOf(`<div class="muted">${g.venue}</div>`); if (vi < 0) return h; const at = vi + `<div class="muted">${g.venue}</div>`.length; return h.slice(0, at) + f + h.slice(at); };
 
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
