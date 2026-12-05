@@ -351,6 +351,25 @@ function money() {
   </div>
   <div class="muted" style="font-size:11px">${src}</div>`;
 }
+const CREWS = {
+  'Alan Eck': [[76,'Alan Eck'],[121,'Paul King'],[24,'David Oliver'],[98,'Greg Bradley'],[43,'Fred Dimpfel'],[104,'Dale Shaw'],[27,'Grantis Bell']],
+  'Alex Kemp': [[55,'Alex Kemp'],[128,'Brandon Ellison'],[63,'Mike Carr'],[59,'Rusty Baynes'],[28,'Sean Petty'],[5,'Jim Quirk'],[93,'Scott Helverson']],
+  'Alex Moore': [[49,'Alex Moore'],[77,'Terry Killens'],[8,'Dana McKenzie'],[87,'Tom Eaton'],[31,'Mearl Robinson'],[36,'Anthony Jeffries'],[111,'Terrence Miles']],
+  'Bill Vinovich': [[52,'Bill Vinovich'],[127,'Scott Campbell'],[44,'Frank LeBlanc'],[40,'Brian Bolinger'],[50,'Aaron Santi'],[86,'Jimmy Buchanan'],[30,'Todd Prukop']],
+  'Brad Rogers': [[126,'Brad Rogers'],[92,'Bryan Neale'],[13,'Patrick Turner'],[16,'Kevin Codey'],[57,'Joe Blubaugh'],[118,'David Meslow'],[38,'Greg Yette']],
+  'Clay Martin': [[19,'Clay Martin'],[54,'Steve Woods'],[6,'Jerod Phillips'],[97,'Brian Perry'],[80,'Alonzo Ramsey III'],[103,'Eugene Hall'],[119,'Greg Wilson']],
+  'Craig Wrolstad': [[4,'Craig Wrolstad'],[22,'Brandon Cruse'],[18,'John Braun'],[21,'Max Causey'],[60,'Jeff Shears'],[132,'Frank Steratore'],[39,'Rich Martinez']],
+  'John Hussey': [[35,'John Hussey'],[42,'Duane Heydt'],[17,'Brett Bergman'],[47,'Tim Podraza'],[123,'Gabe DeLeon'],[56,'Allen Baynes'],[96,'Matt Edwards']],
+  'Land Clark': [[130,'Land Clark'],[131,'Mark Pellis'],[9,'Dale Keller'],[99,'Stephen Ray'],[26,'Jabir Walker'],[107,'Dave Hawkshaw'],[88,'Brad Freeman']],
+  'Ron Torbert': [[62,'Ron Torbert'],[20,'Barry Anderson'],[85,'Daniel Gallagher'],[37,'Tripp Sutter'],[25,'Ryan Dickson'],[7,'Keith Washington'],[48,'Courtney Brown']],
+  'Scott Novak': [[1,'Scott Novak'],[89,'Mike Morton'],[112,'Brian Sakowski'],[75,'Mark Stewart'],[117,'John Jenkins'],[58,'Don Willard'],[67,'Tony Josselyn']],
+  'Shawn Hochuli': [[83,'Shawn Hochuli'],[110,'Tab Slaughter'],[106,'Patrick Holt'],[101,'Carl Johnson'],[72,'Jason Ledet'],[73,'Justin Larrew'],[82,'Jimmy Russell']],
+  'Shawn Smith': [[14,'Shawn Smith'],[3,'Tra Blake'],[84,'Jay Bilbo'],[45,'Jeff Seeman'],[109,'Dyrol Prioleau'],[41,'Keith Parham'],[105,'Dino Paganelli']]
+};
+const CREWPOS = ['Referee', 'Umpire', 'Down judge', 'Line judge', 'Field judge', 'Side judge', 'Back judge'];
+const crewCard = name => { const c = CREWS[name]; if (!c) return '';
+  const rows = c.map(([num, n], i) => `<div class="row" style="font-size:13px;padding:6px 0;border-top:1px solid #262014"><span class="muted" style="font-size:13px">${CREWPOS[i]}</span><span>${n} <span class="muted">#${num}</span></span></div>`).join('');
+  return `<div class="card" style="gap:0"><div style="font-size:13px;font-weight:600;padding-bottom:8px">The crew</div>${rows}<div class="muted" style="font-size:11px;padding-top:8px">Regular 2026 crew. The league can swap in substitutes in any week.</div></div>`; };
 function refs() {
   const g = G();
   if (g.lg === 'CFB') return `<div class="card" style="gap:6px"><div class="muted">Officiating · ${g.conf}</div><div class="big" style="font-size:22px">Crew not published</div><div class="muted">College conferences don't release referee assignments or crew penalty stats the way the NFL does, so there's nothing reliable to show here yet.</div></div>`;
@@ -372,7 +391,8 @@ function refs() {
   <div class="card"><div style="font-size:13px;font-weight:600;color:#D4AF37">${g.ref}'s crew vs league average</div>${cmp}<div class="muted" style="font-size:11px">White tick = league average</div></div>
   <div class="banner" style="background:#1F1408;border:1px solid #4A2F12;color:#FFE1C2;padding:12px 14px"><span class="tag" style="background:#D4AF37">EDGE</span>${edge} ${totEdge}</div>
   <div class="card" style="gap:6px"><div style="font-size:13px;font-weight:600;color:#D4AF37">Home team record with this crew</div><div class="big" style="font-size:22px">${wl}</div><div class="muted">Their games average ${pts} points. This total is ${g.total.a.replace('Over ', '')}.</div></div>
-  <div class="muted" style="font-size:11px">Assignment: Football Zebras. Crew stats: hizzle.com.</div>`;
+  ${crewCard(g.ref)}
+  <div class="muted" style="font-size:11px">Assignment and crew: Football Zebras. Crew stats: hizzle.com.</div>`;
 }
 function weatherTab() {
   const g = G();
