@@ -1274,6 +1274,99 @@ trends = function () {
 const NFLFULL = { ARI: 'Arizona Cardinals', ATL: 'Atlanta Falcons', BAL: 'Baltimore Ravens', BUF: 'Buffalo Bills', CAR: 'Carolina Panthers', CHI: 'Chicago Bears', CIN: 'Cincinnati Bengals', CLE: 'Cleveland Browns', DAL: 'Dallas Cowboys', DEN: 'Denver Broncos', DET: 'Detroit Lions', GB: 'Green Bay Packers', HOU: 'Houston Texans', IND: 'Indianapolis Colts', JAX: 'Jacksonville Jaguars', KC: 'Kansas City Chiefs', LV: 'Las Vegas Raiders', LAC: 'Los Angeles Chargers', LAR: 'Los Angeles Rams', MIA: 'Miami Dolphins', MIN: 'Minnesota Vikings', NE: 'New England Patriots', NO: 'New Orleans Saints', NYG: 'New York Giants', NYJ: 'New York Jets', PHI: 'Philadelphia Eagles', PIT: 'Pittsburgh Steelers', SF: 'San Francisco 49ers', SEA: 'Seattle Seahawks', TB: 'Tampa Bay Buccaneers', TEN: 'Tennessee Titans', WAS: 'Washington Commanders' };
 GAMES.forEach(g => { if (g.lg !== 'NFL') return; const [a, h] = (g.chip || '').split(' @ ').map(x => x.trim()); if (NFLFULL[a]) g.away = NFLFULL[a]; if (NFLFULL[h]) g.home = NFLFULL[h]; });
 
+// WagerWise Prediction: McCune true line + point-differential system, adjusted by our metrics.
+// Team scoring (games, points for, points against): ESPN standings, Dec 5.
+const WWST = {"NFL":{"BUF":[11,326,218],"KC":[12,298,186],"JAX":[11,324,187],"CIN":[11,317,224],"DEN":[11,241,237],"PIT":[11,241,206],"NE":[11,256,252],"CLE":[11,201,236],"HOU":[11,285,245],"LV":[12,291,340],"NYJ":[12,244,290],"BAL":[12,265,320],"IND":[12,241,331],"MIA":[11,169,273],"LAC":[11,178,301],"TEN":[11,217,327],"SF":[11,336,223],"CHI":[11,301,232],"DET":[11,323,259],"MIN":[11,214,175],"NYG":[11,260,244],"LAR":[12,284,217],"CAR":[11,292,289],"GB":[11,239,247],"SEA":[11,240,195],"WSH":[11,245,260],"DAL":[12,375,351],"PHI":[11,206,275],"TB":[11,243,247],"ATL":[11,215,286],"NO":[11,224,276],"ARI":[12,208,350]},"NBA":{"MIL":[23,2535,2736],"CHA":[20,2045,2207],"BKN":[21,2321,2481],"WSH":[22,2417,2564],"IND":[22,2468,2528],"TOR":[21,2361,2342],"CHI":[21,2430,2546],"CLE":[22,2572,2575],"ORL":[20,2154,2198],"NY":[22,2406,2334],"ATL":[22,2529,2455],"BOS":[22,2443,2265],"MIA":[21,2497,2467],"DET":[21,2341,2217],"PHI":[24,2710,2671],"SAC":[21,2230,2503],"UTAH":[23,2491,2645],"LAC":[21,2301,2423],"NO":[23,2626,2778],"PHX":[21,2359,2386],"OKC":[22,2478,2436],"GS":[21,2329,2348],"DEN":[20,2283,2304],"DAL":[22,2463,2480],"MEM":[23,2676,2515],"POR":[22,2552,2412],"MIN":[23,2670,2448],"HOU":[22,2602,2400],"LAL":[22,2582,2456],"SA":[24,2827,2578]},"NHL":{"CAR":[25,113,61],"NJ":[29,111,84],"OTT":[27,96,88],"FLA":[26,93,82],"TB":[25,91,79],"BOS":[26,93,77],"NYI":[24,87,84],"MTL":[24,81,88],"NYR":[27,82,78],"BUF":[24,93,97],"WSH":[26,90,94],"TOR":[26,91,100],"PHI":[25,80,105],"CBJ":[25,66,81],"DET":[25,70,82],"PIT":[26,85,99],"MIN":[25,113,76],"EDM":[27,116,92],"VGK":[24,106,89],"COL":[25,116,77],"NSH":[22,90,81],"DAL":[26,83,74],"UTA":[28,104,111],"STL":[26,95,90],"WPG":[25,94,98],"SEA":[25,87,95],"ANA":[28,114,114],"SJ":[30,86,125],"CGY":[28,73,100],"CHI":[28,75,111],"LA":[24,77,86],"VAN":[29,84,137]},"CFB":{"UTSA":[12,379,323],"North Texas":[12,465,349],"Miami":[12,514,229],"Wake Forest":[12,520,186],"Utah":[13,503,264],"Texas Tech":[13,491,315],"Indiana":[12,384,166],"UCLA":[12,350,204],"Liberty":[13,442,208],"Jacksonville State":[13,359,258],"Toledo":[12,396,251],"Buffalo":[12,300,271],"New Mexico":[13,424,182],"North Dakota State":[13,370,206],"Boise State":[13,494,335],"San Diego State":[13,321,390],"Georgia":[12,515,153],"Texas":[12,363,187],"Georgia Southern":[13,400,221],"Louisiana Tech":[13,433,300]},"CBB":{"BRY":[11,751,751],"ME":[11,783,811],"UALB":[10,682,753],"WICH":[9,779,629],"MEM":[9,754,699],"FAU":[8,668,631],"RICE":[10,835,781],"UNT":[9,695,592],"UAB":[9,732,681],"UTSA":[8,611,615],"ECU":[9,697,645],"TEM":[8,598,617],"URI":[9,727,596],"JOES":[8,646,543],"SBU":[8,620,522],"DUQ":[8,573,533],"RICH":[10,846,756],"DAY":[9,697,634],"LAS":[9,706,696],"PITT":[9,742,594],"ND":[10,841,719],"DUKE":[9,745,573],"FSU":[9,797,632],"LOU":[9,761,658],"SMU":[9,788,677],"VT":[9,747,648],"QUC":[9,744,850],"HOU":[9,784,545],"ARIZ":[9,795,660],"CIN":[9,713,567],"BYU":[8,715,589],"OKST":[9,808,634],"TCU":[8,731,601],"ASU":[8,647,549],"WVU":[8,646,506],"BAY":[8,663,532],"ISU":[8,625,502],"COLO":[8,601,555],"UTAH":[7,467,473],"KSU":[9,684,728],"HALL":[9,675,569],"SJU":[9,822,625],"DEP":[8,622,473],"CREI":[9,759,684],"XAV":[9,749,607],"PROV":[9,653,585],"VILL":[9,688,608],"CONN":[8,651,533],"MARQ":[9,693,540],"IDHO":[9,727,650],"SUU":[10,854,776],"NAU":[8,567,640],"EWU":[9,642,738],"WEB":[9,694,806],"MTST":[8,635,566],"PRST":[10,854,736],"UNCO":[10,766,746],"MONT":[8,576,535],"IDST":[8,617,641],"UTU":[9,722,715],"HPU":[10,780,622],"RAD":[10,784,682],"UPST":[11,818,830],"GWEB":[9,633,706],"NEB":[8,694,535],"WASH":[9,704,630],"NU":[9,623,607],"ORE":[8,655,601],"PUR":[9,683,611],"ILL":[9,970,642],"MICH":[9,772,713],"UCLA":[9,802,581],"USC":[9,787,586],"MSU":[8,660,530],"WIS":[8,621,526],"UCSB":[8,663,492],"UVU":[8,632,620],"UCR":[8,634,546],"UCSD":[8,664,690],"CP":[7,549,600],"SAC":[6,444,478],"CSUF":[7,625,584],"CSUB":[8,630,574],"UCI":[8,636,547],"CSUN":[7,604,583],"CBU":[8,556,619],"LBSU":[8,562,630],"UNCW":[10,896,747],"NCAT":[8,639,539],"STBK":[8,597,472],"DREX":[8,541,571],"CAM":[8,585,617],"HOF":[9,602,622],"MONM":[8,509,627],"MTSU":[10,794,740],"KENN":[9,772,632],"WKU":[9,719,645],"DEL":[9,680,598],"SHSU":[9,726,710],"NMSU":[8,541,599],"PFW":[9,726,651],"CLE":[9,657,702],"GB":[10,723,729],"MILW":[9,660,732],"RMU":[9,601,676],"OAK":[10,660,875],"WRST":[9,734,611],"NIU":[10,762,717],"IUIN":[9,706,688],"YSU":[9,665,696],"NKU":[9,681,733],"DETM":[8,506,696],"COLU":[10,788,673],"COR":[9,745,658],"PENN":[10,799,748],"YALE":[10,712,699],"BRWN":[11,787,775],"HARV":[11,699,737],"MAN":[10,679,771],"CAN":[10,689,761],"MRST":[8,498,540],"MRMK":[9,566,592],"QUIN":[9,631,649],"MSM":[8,513,623],"FAIR":[9,634,595],"SIE":[9,765,772],"SHU":[8,650,622],"IONA":[10,657,698],"NIA":[9,626,728],"RID":[11,674,847],"OHIO":[7,544,539],"BGSU":[8,622,631],"CMU":[8,633,636],"BALL":[8,555,542],"BUF":[8,607,565],"M-OH":[7,592,512],"WMU":[8,648,485],"EMU":[8,583,512],"KENT":[8,621,553],"TOL":[8,597,618],"NCCU":[9,690,618],"NORF":[11,707,847],"UMES":[11,660,808],"VAL":[8,648,568],"BEL":[9,642,585],"DRKE":[9,687,628],"ILST":[9,776,636],"EVAN":[8,597,611],"BRAD":[10,623,595],"GCU":[8,708,592],"WYO":[9,743,569],"UTEP":[8,586,528],"UNM":[7,610,517],"UNLV":[9,727,696],"HAW":[8,602,537],"SJSU":[8,653,616],"FDU":[10,745,729],"NHVN":[10,652,653],"STO":[9,619,669],"CHST":[11,694,869],"WAG":[9,564,635],"TNST":[7,598,550],"SIUE":[10,701,694],"LIN":[9,691,623],"TXST":[11,964,693],"ORST":[9,805,635],"USU":[8,765,563],"BOIS":[9,844,684],"GONZ":[8,716,575],"SDSU":[8,655,561],"CSU":[9,714,678],"COLG":[9,662,587],"LEH":[10,772,688],"LAF":[11,833,784],"ARMY":[10,697,690],"HC":[9,565,715],"LSU":[9,821,638],"ARK":[8,651,552],"UK":[8,632,598],"OU":[8,590,541],"UNCG":[9,694,678],"FUR":[10,868,706],"TNTC":[10,964,768],"SAM":[8,671,604],"ETSU":[9,689,615],"CIT":[9,726,640],"MER":[10,810,792],"WOF":[10,841,835],"WCU":[9,780,652],"VMI":[10,793,754],"GRAM":[9,714,700],"FAMU":[9,554,758],"ORU":[8,608,539],"UND":[10,795,771],"SDST":[9,715,647],"SDAK":[12,959,865],"KC":[10,771,732],"OMA":[10,720,759],"ODU":[9,647,561],"APP":[10,745,627],"USA":[11,846,818],"USM":[10,785,788],"TROY":[9,636,690],"GAST":[9,729,671],"ULM":[11,839,953],"ACU":[9,745,652],"TAR":[9,715,650],"APSU":[8,616,592],"USD":[9,702,620],"SMC":[10,896,757],"SCU":[10,858,770],"SEA":[9,706,592],"SF":[9,631,637],"LMU":[10,790,706],"DEN":[8,558,572]}};
+const WWCFG = { NFL: { hfa: 1.5, sp: 2.5, tot: 3.5, u: 'pts' }, CFB: { hfa: 2.5, sp: 4, tot: 5, u: 'pts' }, NBA: { hfa: 2.5, sp: 4, tot: 6, u: 'pts' }, NHL: { hfa: 0.2, sp: 0.3, tot: 0.5, u: 'goals' }, CBB: { hfa: 3, sp: 6, tot: 8, u: 'pts' } };
+const WWAL = { NFL: { WAS: 'WSH' }, NBA: { SAS: 'SA', NYK: 'NY', GSW: 'GS', NOP: 'NO', UTA: 'UTAH' }, NHL: { TBL: 'TB', NJD: 'NJ', LAK: 'LA', SJS: 'SJ' }, CBB: { UCONN: 'CONN', SEAU: 'SEA' } };
+const wwKey = (g, side) => {
+  if (g.lg === 'CFB') return h2hName(side === 'a' ? g.away : g.home).replace(/ St\.$/, ' State');
+  const ch = (g.chip || '').split(' @ ').map(x => x.trim().toUpperCase()), raw = side === 'a' ? ch[0] : ch[1];
+  if (g.lg === 'CBB' && typeof CBBFIX !== 'undefined' && CBBFIX[g.id] && CBBFIX[g.id][side]) return CBBFIX[g.id][side];
+  return (WWAL[g.lg] || {})[raw] || raw;
+};
+const wwNum = s => { const m = String(s || '').match(/([+-]?\d+(\.\d+)?)\s*$/); return m ? parseFloat(m[1]) : null; };
+const wwRecGP = r => r ? String(r).split('-').map(Number).reduce((a, b) => a + (b || 0), 0) : 0;
+function wwPredict(g) {
+  const C = WWCFG[g.lg], T = WWST[g.lg] || {}; if (!C) return null;
+  const A = T[wwKey(g, 'a')], H = T[wwKey(g, 'h')]; if (!A || !H) return null;
+  let [ga, pfa, paa] = A, [gh, pfh, pah] = H;
+  if (g.lg === 'NHL') { ga = wwRecGP(g.aRec) || ga; gh = wwRecGP(g.hRec) || gh; }
+  if (!ga || !gh) return null;
+  const oa = pfa / ga, da = paa / ga, oh = pfh / gh, dh = pah / gh, hfa = g.neutral ? 0 : C.hfa;
+  const projA = (oa + dh) / 2, projH = (oh + da) / 2;
+  const mcM = projH - projA + hfa, pdM = (oh - dh) - (oa - da) + hfa;
+  let margin = (mcM + pdM) / 2, total = projA + projH;
+  const why = [`McCune line: ${wwLine(g, mcM)} · total ${total.toFixed(g.lg === 'NHL' ? 1 : 0)}`, `Point differential: ${wwLine(g, pdM)}`];
+  const adj = (dm, dt, txt) => { margin += dm; total += dt; why.push(txt); };
+  const A_ = h2hName(g.away), H_ = h2hName(g.home);
+  // Injuries (conservative): NFL QBs, NBA players ruled Out, NHL goalies
+  const injOf = side => g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id] ? (side === 'a' ? TR[g.id].ia : TR[g.id].ih) : (g.inj ? g.inj[side] : []) || [];
+  ['a', 'h'].forEach(side => {
+    const L = injOf(side) || [], nm = side === 'a' ? A_ : H_, sg = side === 'a' ? 1 : -1;
+    if (g.lg === 'NFL') { const q = L.filter(x => x[1] === 'QB' && /Out|Doubtful/.test(x[3])); if (q.length) adj(3 * sg, 0, `${nm} QB ${q[0][0]} ${q[0][3].toLowerCase()}: ${sg > 0 ? '+3 to ' + H_ : '+3 to ' + A_}`); }
+    if (g.lg === 'NBA') { const n = L.filter(x => /^Out/.test(x[3])).length; if (n) { const v = Math.min(3, n); adj(v * sg, -v, `${nm}: ${n} player${n > 1 ? 's' : ''} out (−${v} pts)`); } }
+    if (g.lg === 'NHL') { const gk = L.filter(x => x[1] === 'G' && /Out|IR/.test(x[3])); if (gk.length) adj(0.2 * sg, 0.1, `${nm} goalie ${gk[0][0]} out (−0.2 goals)`); }
+  });
+  // Rest
+  if (g.rest && (g.lg === 'NBA' || g.lg === 'NHL')) { const b2b = x => /Back-to-back/i.test(x || ''); const [ra, rh] = g.rest, v = g.lg === 'NBA' ? 1.5 : 0.15;
+    if (b2b(ra) && !b2b(rh)) adj(v, 0, `${A_} on a back-to-back (−${v})`); else if (b2b(rh) && !b2b(ra)) adj(-v, 0, `${H_} on a back-to-back (−${v})`); }
+  // Travel (NFL)
+  if (g.lg === 'NFL' && typeof TR !== 'undefined' && TR[g.id] && TR[g.id].mi >= 1500) adj(0.5, 0, `${A_} traveling ${TR[g.id].mi.toLocaleString()} miles (−0.5)`);
+  // Weather on totals
+  if (g.wx && g.wx.impact === 'High' && /Outdoor/i.test(g.wx.roof || '')) adj(0, -3, `${g.wx.head}: total −3`);
+  // Refs on totals
+  if (g.lg === 'NFL' && g.ref && typeof REFS !== 'undefined' && REFS[g.ref]) { const d = (REFS[g.ref][6] - LG.pts) * 0.25; if (Math.abs(d) >= 0.5) adj(0, d, `${g.ref}'s crew games average ${REFS[g.ref][6]} pts: total ${d > 0 ? '+' : ''}${d.toFixed(1)}`); }
+  if (g.lg === 'NHL' && g.refsN) { const av = g.refsN.reduce((s, r) => s + parseFloat(r[1]), 0) / g.refsN.length, d = (av - 6.1) * 0.25; if (Math.abs(d) >= 0.05) adj(0, d, `Refs average ${av.toFixed(1)} goals: total ${d > 0 ? '+' : ''}${d.toFixed(2)}`); }
+  // Market
+  const La = g.spread ? wwNum(g.spread.a) : null, Tm = g.total ? wwNum(g.total.a) : null;
+  const sharp = (o, flip) => { if (!o || o.aBets == null || o.aMoney == null) return 0; const gap = o.aMoney - o.aBets; return Math.abs(gap) >= 15 ? (gap > 0 ? 1 : -1) * (flip ? -1 : 1) : 0; };
+  const strength = (edge, thr, agree) => { let s = 1 + Math.floor((Math.abs(edge) / thr - 1) / 0.5); s = Math.min(4, s) + agree; return Math.max(1, Math.min(5, s)); };
+  let side = null, tot = null;
+  if (g.lg === 'NHL') {
+    // Only lean when we project the puck-line underdog (+1.5) to win: favorites are already priced in.
+    const dogHome = La != null && La < 0, dogM = dogHome ? margin : -margin;
+    if (La != null && dogM >= C.sp) { const sm = sharp(g.spread) * (dogHome ? -1 : 1); side = { pick: (dogHome ? H_ : A_) + ' moneyline (underdog)', edge: dogM, s: strength(dogM, C.sp, sm), sm }; }
+  } else if (La != null) {
+    const edge = margin - La; // + = home side value
+    if (Math.abs(edge) >= C.sp) { const homeSide = edge > 0, sm = sharp(g.spread) * (homeSide ? -1 : 1); side = { pick: homeSide ? g.spread.b : g.spread.a, edge, s: strength(edge, C.sp, sm), sm }; }
+  }
+  if (Tm != null) { const edge = total - Tm; if (Math.abs(edge) >= C.tot) { const over = edge > 0, sm = sharp(g.total) * (over ? 1 : -1); tot = { pick: (over ? 'Over ' : 'Under ') + Tm, edge, s: strength(edge, C.tot, sm), sm }; } }
+  const sA = total / 2 - margin / 2, sH = total / 2 + margin / 2;
+  return { sA, sH, margin, total, La, Tm, side, tot, why, C };
+}
+function wwLine(g, m) { const r = g.lg === 'NHL' ? Math.round(m * 10) / 10 : Math.round(m * 2) / 2; if (Math.abs(r) < 0.25) return 'Pick’em'; return `${h2hName(r > 0 ? g.home : g.away)} by ${Math.abs(r)}${g.lg === 'NHL' ? ' goals' : ''}`; }
+function predTab() {
+  const g = G(), P = wwPredict(g);
+  if (!P) return `<div class="card"><div class="muted">Not enough scoring data yet to project this game.</div></div>`;
+  const nhl = g.lg === 'NHL', r = x => nhl ? x.toFixed(1) : Math.round(x), A_ = h2hName(g.away), H_ = h2hName(g.home);
+  const dots = n => '<span style="letter-spacing:2px">' + '●'.repeat(n).split('').map(() => '<span style="color:#D4AF37">●</span>').join('') + '<span style="color:#3A3222">' + '●'.repeat(5 - n) + '</span></span>';
+  const lean = (lbl, L, mk) => `<div class="row" style="padding:10px 0;border-top:1px solid #262014"><span style="font-size:13px">${lbl}</span><span style="text-align:right">${L ? `<span class="big" style="font-size:18px;color:#F2C230">${L.pick}</span><br>${dots(L.s)} <span class="muted" style="font-size:11px">${L.s} of 5</span>` : `<span class="muted" style="font-size:15px">${mk}</span>`}</span></div>`;
+  const wl = nhl ? wwLine(g, P.margin) : (() => { const v = Math.round(-P.margin * 2) / 2; return Math.abs(v) < 0.25 ? 'Pick’em' : `${H_} ${v > 0 ? '+' : ''}${v}`; })();
+  const mkt = P.La != null && !nhl ? `${H_} ${-P.La > 0 ? '+' : ''}${-P.La}` : '—';
+  const smTxt = L => !L || !L.sm ? '' : L.sm > 0 ? 'Smart money agrees (+1).' : 'Smart money is on the other side (−1).';
+  return `<div class="card" style="gap:6px;background:linear-gradient(180deg,#1E1A0E,#141414);border-color:#5A4A1A">
+    <div class="row"><div style="font-size:13px;font-weight:700;color:#D4AF37;letter-spacing:.04em">PROJECTED SCORE</div><div class="muted" style="font-size:11px">Projection, not a WW Pick</div></div>
+    <div class="row" style="padding-top:6px"><span style="font-size:15px">${A_}</span><span class="big" style="font-size:26px">${r(P.sA)}</span></div>
+    <div class="row"><span style="font-size:15px;color:#D4AF37">${H_}</span><span class="big" style="font-size:26px;color:#D4AF37">${r(P.sH)}</span></div></div>
+  <div class="card" style="gap:0">
+    <div class="row" style="padding:8px 0"><span class="muted" style="font-size:13px;white-space:nowrap;padding-right:10px">${nhl ? 'WW margin' : 'WW line'}</span><span style="font-size:15px;font-weight:700">${wl}${nhl ? '' : ` <span class="muted" style="font-weight:500">· market ${mkt}</span>`}</span></div>
+    <div class="row" style="padding:8px 0;border-top:1px solid #262014"><span class="muted" style="font-size:13px;white-space:nowrap;padding-right:10px">WW total</span><span style="font-size:15px;font-weight:700">${nhl ? P.total.toFixed(1) : Math.round(P.total * 2) / 2}${P.Tm != null ? ` <span class="muted" style="font-weight:500">· market ${P.Tm}</span>` : ''}</span></div>
+    ${lean(nhl ? 'Side lean' : 'Spread lean', P.side, 'No lean')}
+    ${lean('Total lean', P.tot, 'No lean')}
+    <div class="muted" style="font-size:12px;padding-top:8px">${[smTxt(P.side), smTxt(P.tot)].filter(Boolean).join(' ')}</div></div>
+  <div class="card" style="gap:4px"><div style="font-size:13px;font-weight:600;color:#D4AF37">How we got there</div>
+    ${P.why.map(w => `<div style="font-size:13px;padding:3px 0">• ${w}</div>`).join('')}
+    <div class="muted" style="font-size:11px;padding-top:6px">Base: average of Bob McCune's true line and the point-differential system, using this season's points for and against (ESPN, Dec 5), plus ${P.C.hfa ? (g.neutral ? 'no home edge (neutral site)' : `home edge ${P.C.hfa} ${P.C.u}`) : 'no home edge'}. A lean shows when our number beats the market by ${P.C.sp} ${nhl ? 'goals on an underdog we project to win' : 'pts (spread)'} or ${P.C.tot} ${P.C.u} (total).${g.lg === 'CBB' ? ' College basketball uses wider gaps because early-season schedules vary so much in strength.' : ''} Strength rises with the gap; smart money adds or takes a dot. Head-to-head is a tie-breaker only. Graded separately from WW Picks.</div></div>`;
+}
+const _gameViewP = gameView;
+gameView = function () {
+  const h = _gameViewP(), sec = `<section id="sec-pred"><div class="sh">WW Prediction</div>${predTab()}</section>`;
+  const j = h.indexOf('<div class="jump">'); if (j < 0) return h;
+  const h2 = h.replace('<div class="jump">', '<div class="jump"><button data-jump="pred">Prediction</button>');
+  const k = h2.indexOf('<section id="sec-money">'); return k < 0 ? h2 + sec : h2.slice(0, k) + sec + h2.slice(k);
+};
+
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
   if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
