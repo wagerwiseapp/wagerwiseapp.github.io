@@ -1131,5 +1131,23 @@ render();
 setInterval(() => { if (S.view === 'game') tick(); }, 1800);
 
 </script>
+<script>
+/* Owner switch: tap the logo 5 times to stop counting this device's visits (GoatCounter reads localStorage "skipgc"). */
+(function () {
+  var SEL = '.brand img', n = 0, t = null;
+  function toast(msg) { var d = document.createElement('div'); d.textContent = msg; d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;border:1px solid #D4AF37;padding:12px 16px;border-radius:12px;font:600 14px system-ui,sans-serif;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:90vw;text-align:center';
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest(SEL)) return;
+    n++; clearTimeout(t); t = setTimeout(function () { n = 0; }, 2000);
+    if (n < 5) return; n = 0;
+    try {
+      if (localStorage.getItem('skipgc') === 't') { localStorage.removeItem('skipgc'); toast('Visits from this device are counted again'); }
+      else { localStorage.setItem('skipgc', 't'); toast('Owner mode: your visits on this device aren’t counted'); }
+    } catch (err) { toast('This browser can’t save that setting'); }
+  }, true);
+})();
+</script>
 </body>
 </html>
