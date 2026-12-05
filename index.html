@@ -31,11 +31,12 @@ header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;positi
 .hero-card.picked{border:1.5px solid #D4AF37;box-shadow:0 0 18px rgba(212,175,55,.25)}.ribbon{position:absolute;top:13px;right:-30px;width:110px;text-align:center;transform:rotate(45deg);background:#F2C230;color:#0A0A0A;font:800 10px Inter,sans-serif;letter-spacing:.6px;padding:4px 0;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .hero-card.watched{border:1.5px dashed #D4AF37}.ribbon.watch{background:#0A0A0A;color:#F2C230;border-top:1px solid #F2C230;border-bottom:1px solid #F2C230;font-size:9px}.wwwatch-mini{align-self:flex-start;border:1px solid #D4AF37;color:#D4AF37;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:1px 5px;border-radius:4px;margin-bottom:2px}.wwwatch{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141008;border:1.5px dashed #D4AF37}.wwwatch-tag{border:1.5px solid #D4AF37;color:#F2C230;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:3px 7px;border-radius:6px}
 .tbadge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;border:2px solid;font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px;margin-right:9px;vertical-align:middle;line-height:1}
+@keyframes wwspin{to{transform:rotate(360deg)}}.refresh.spin{opacity:.85}.refresh.spin svg{animation:wwspin .7s linear infinite}.refresh:active{transform:scale(.96)}.wwtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#D4AF37;color:#0A0A0A;font:700 13.5px Inter,sans-serif;padding:10px 16px;border-radius:12px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .5s,transform .5s;white-space:nowrap}.wwtoast.out{opacity:0;transform:translate(-50%,8px)}
 .refresh{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3A3220;background:#141414;color:#D4AF37;font:600 13px Inter,sans-serif}.refresh.new{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.lgrow{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}.lgrow::-webkit-scrollbar{display:none}.lgrow button{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #3A3220;background:#141414;color:#A39E91;font:600 13.5px Inter,sans-serif;white-space:nowrap}.lgrow button.on{background:#D4AF37;border-color:#D4AF37;color:#0A0A0A}
+.lgrow{display:flex;gap:6px;margin-top:14px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}.lgrow::-webkit-scrollbar{display:none}.lgrow button{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #3A3220;background:#141414;color:#A39E91;font:600 13.5px Inter,sans-serif;white-space:nowrap}.lgrow button.on{background:#D4AF37;border-color:#D4AF37;color:#0A0A0A}
 .seg-ctl{display:flex;background:#141414;border-radius:12px;padding:4px;gap:4px}
 .seg-ctl button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#A39E91;font-weight:600;font-size:14px}
 .seg-ctl button.on{background:#F5F1E6;color:#0A0A0A}
@@ -1066,7 +1067,13 @@ async function wwCheck() {
 wwCheck();
 setInterval(() => { if (document.visibilityState === 'visible') wwCheck(); }, 120000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wwCheck(); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (b) location.replace(location.pathname + '?v=' + Date.now() + '&lg=' + S.lg + (S.view === 'game' ? '&g=' + S.gid : '')); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (!b || b.classList.contains('spin')) return;
+  b.classList.remove('new'); b.classList.add('spin'); b.lastChild.textContent = 'Refreshing';
+  setTimeout(() => location.replace(location.pathname + '?v=' + Date.now() + '&r=1&lg=' + S.lg + (S.view === 'game' ? '&g=' + S.gid : '')), 450); });
+window.addEventListener('load', () => { try { const q = new URLSearchParams(location.search); if (!q.get('r')) return;
+  const d = document.createElement('div'); d.className = 'wwtoast'; d.textContent = '\u2713 Up to date: latest games and lines loaded'; document.body.appendChild(d);
+  setTimeout(() => d.classList.add('out'), 2200); setTimeout(() => d.remove(), 2800);
+  q.delete('r'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {} });
 
 // ---------- WAGERWISE PICK (logged in the private Pick Log sheet) ----------
 const PICKS = { 'buf-van': { side: 'Over 6.5', odds: '-122', mk: 'total', n: 4, of: 5, sig: [
