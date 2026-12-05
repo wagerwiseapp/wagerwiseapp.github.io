@@ -32,6 +32,7 @@ header{padding:16px 18px 12px;display:flex;flex-direction:column;gap:12px;positi
 .hero-card.watched{border:1.5px dashed #D4AF37}.ribbon.watch{background:#0A0A0A;color:#F2C230;border-top:1px solid #F2C230;border-bottom:1px solid #F2C230;font-size:9px}.wwwatch-mini{align-self:flex-start;border:1px solid #D4AF37;color:#D4AF37;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;padding:1px 5px;border-radius:4px;margin-bottom:2px}.wwwatch{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#141008;border:1.5px dashed #D4AF37}.wwwatch-tag{border:1.5px solid #D4AF37;color:#F2C230;font:800 11px Inter,sans-serif;letter-spacing:.6px;padding:3px 7px;border-radius:6px}
 .tbadge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;border:2px solid;font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.3px;margin-right:9px;vertical-align:middle;line-height:1}
 @keyframes wwspin{to{transform:rotate(360deg)}}.refresh.spin{opacity:.85}.refresh.spin svg{animation:wwspin .7s linear infinite}.refresh:active{transform:scale(.96)}.wwtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#D4AF37;color:#0A0A0A;font:700 13.5px Inter,sans-serif;padding:10px 16px;border-radius:12px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .5s,transform .5s;white-space:nowrap}.wwtoast.out{opacity:0;transform:translate(-50%,8px)}
+@keyframes wwpulse{0%,100%{opacity:1}50%{opacity:.25}}.livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF4D4D;margin-right:5px;vertical-align:middle;animation:wwpulse 1.2s infinite}.sc{margin-left:auto;padding-left:10px;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:18px;color:#F5F1E6}
 .refresh{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3A3220;background:#141414;color:#D4AF37;font:600 13px Inter,sans-serif}.refresh.new{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37}
 .live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#FF7A7A}
 .dot{width:8px;height:8px;border-radius:4px;background:#FF7A7A;animation:pulse 1.4s infinite}
@@ -1152,6 +1153,61 @@ document.addEventListener('click', e => {
   else if (d.install) wwEvent('install-help-open');
 }, true);
 window.addEventListener('load', () => setTimeout(() => { try { if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) wwEvent('opened-from-home-screen'); } catch (e) {} }, 1500));
+
+
+// ---------- LIVE SCORES (ESPN public scoreboard, polled while the app is open) ----------
+const SCSP = { NFL: 'football/nfl', CFB: 'football/college-football', NBA: 'basketball/nba', NHL: 'hockey/nhl', CBB: 'basketball/mens-college-basketball' };
+const SCAL = { SAS: 'SA', TBL: 'TB', NJD: 'NJ', LAK: 'LA', SJS: 'SJ', UTA: 'UTAH', WAS: 'WSH', UCONN: 'CONN', SIENA: 'SIE' };
+S.scores = {};
+const scNorm = x => (x || '').toLowerCase().replace(/^no\.\s*\d+\s*/, '').replace(/\bst\.$/, 'state').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+function scTeamMatch(g, side, c) {
+  const parts = (g.chip || '').split(' @ '); const ab = parts.length === 2 ? parts[side === 'a' ? 0 : 1].trim().toUpperCase() : '';
+  const t = c.team || {}; if (ab && (t.abbreviation === ab || t.abbreviation === SCAL[ab])) return true;
+  const n = scNorm(side === 'a' ? g.away : g.home); return !!n && (n === scNorm(t.location) || n === scNorm(t.shortDisplayName) || n === scNorm(t.displayName));
+}
+function etDay(off) { const d = new Date(Date.now() + off * 864e5); return d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replace(/-/g, ''); }
+async function loadScores() {
+  const lgs = [...new Set(GAMES.map(g => g.lg))]; const days = [etDay(-1), etDay(0)]; let changed = false;
+  await Promise.all(lgs.flatMap(lg => days.map(async d => {
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${SCSP[lg]}/scoreboard?dates=${d}&limit=400${lg === 'CBB' ? '&groups=50' : ''}${lg === 'CFB' ? '&groups=80' : ''}`, { cache: 'no-store' });
+      const j = await r.json();
+      (j.events || []).forEach(e => {
+        const c = e.competitions[0], st = c.status.type; if (st.state === 'pre') return;
+        GAMES.filter(g => g.lg === lg).forEach(g => {
+          const ca = c.competitors.find(x => scTeamMatch(g, 'a', x)), ch = c.competitors.find(x => x !== ca && scTeamMatch(g, 'h', x));
+          if (!ca || !ch) return;
+          const v = { state: st.state, detail: st.state === 'post' ? (st.shortDetail || 'Final') : (st.shortDetail || 'Live'), a: ca.score, h: ch.score };
+          const old = S.scores[g.id]; if (!old || old.a !== v.a || old.h !== v.h || old.detail !== v.detail) { S.scores[g.id] = v; changed = true; }
+        });
+      });
+    } catch (err) {}
+  })));
+  if (!changed) return;
+  if (S.view === 'game') { const el = document.getElementById('wwscore'); const ns = scoreBanner(G()); if (el) el.outerHTML = ns || ''; else if (ns) render(); }
+  else render();
+}
+function scoreBanner(g) {
+  const v = g && S.scores[g.id]; if (!v) return '';
+  const live = v.state === 'in';
+  return `<div id="wwscore" class="card" style="gap:8px;padding:14px 16px;${live ? 'border-color:#7A2E2E;background:linear-gradient(180deg,#1E0F0F,#141414)' : ''}">
+    <div class="row"><span style="font-size:12px;font-weight:800;letter-spacing:.6px;color:${live ? '#FF6B6B' : '#A39E91'}">${live ? '<span class="livedot"></span>LIVE' : 'FINAL'}</span><span class="muted" style="font-weight:600">${v.detail}</span></div>
+    <div class="row"><span class="team" style="color:#E6E6E6">${badge(g, 'a', 24)}${g.away}</span><span class="big" style="font-size:24px">${v.a}</span></div>
+    <div class="row"><span class="team" style="color:#D4AF37">${badge(g, 'h', 24)}${g.home}</span><span class="big" style="font-size:24px">${v.h}</span></div></div>`;
+}
+const _gameCardS = gameCard;
+gameCard = function (g) {
+  let h = _gameCardS(g); const v = S.scores[g.id]; if (!v) return h;
+  const live = v.state === 'in';
+  const tag = `<span style="font-weight:700;font-size:12px;color:${live ? '#FF6B6B' : '#A39E91'}">${live ? '<span class="livedot"></span>' : ''}${live ? v.detail : (v.detail || 'Final')}</span>`;
+  h = h.replace(/<span class="muted" style="font-weight:600">[^<]*(?:<span[^>]*>[^<]*<\/span>)?<\/span>/, tag);
+  h = h.replace(/(<div class="team" style="color:#E6E6E6">[\s\S]*?)(<\/div>)/, `$1<span class="sc">${v.a}</span>$2`).replace(/(<div class="team" style="color:#D4AF37">[\s\S]*?)(<\/div>)/, `$1<span class="sc">${v.h}</span>$2`);
+  return h;
+};
+const _gameViewS = gameView;
+gameView = function () { const h = _gameViewS(), sb = scoreBanner(G()); if (!sb) return h; const idx = ['<div class="wwpick"', '<div class="wwwatch"', '<div class="jump">'].map(k => h.indexOf(k)).filter(x => x > -1); const i = idx.length ? Math.min(...idx) : -1; return i > -1 ? h.slice(0, i) + sb + h.slice(i) : sb + h; };
+loadScores(); setInterval(() => { if (document.visibilityState === 'visible') loadScores(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadScores(); });
 
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
