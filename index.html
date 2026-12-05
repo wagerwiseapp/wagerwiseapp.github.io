@@ -1250,7 +1250,7 @@ async function loadScores() {
           if (!ca || !ch) return;
           const v = { state: st.state, detail: st.state === 'post' ? (st.shortDetail || 'Final') : (st.shortDetail || 'Live'), a: ca.score, h: ch.score };
           if ((lg === 'NFL' || lg === 'CFB') && st.state === 'in' && c.situation) { const x = c.situation, lp = x.lastPlay || {};
-            v.sit = { poss: x.possession ? String(x.possession) : null, yl: x.yardLine, down: x.down, dist: x.distance, dd: x.downDistanceText || null, pt: x.possessionText || null, rz: !!x.isRedZone, lp: lp.text || null, drive: lp.drive && lp.drive.description || null };
+            v.sit = { poss: x.possession ? String(x.possession) : null, yl: x.yardLine, down: x.down, dist: x.distance, dd: x.downDistanceText || null, pt: x.possessionText || null, rz: !!x.isRedZone, lp: lp.text || null, drive: lp.drive && lp.drive.description || null, ds: lp.drive && lp.drive.start && lp.drive.start.yardLine != null ? lp.drive.start.yardLine : null };
             v.tm = { a: [String(ca.team.id), ca.team.abbreviation, ca.team.color, ca.team.alternateColor], h: [String(ch.team.id), ch.team.abbreviation, ch.team.color, ch.team.alternateColor] }; }
           const old = S.scores[g.id]; if (!old || old.a !== v.a || old.h !== v.h || old.detail !== v.detail || JSON.stringify(old.sit) !== JSON.stringify(v.sit)) { S.scores[g.id] = v; changed = true; }
         });
@@ -1651,23 +1651,44 @@ gameView = function () { const h = _gameViewSea(), sec = `<section id="sec-seaso
 // Live football field tracker (in the top game tile while an NFL or college game is live)
 function wwField(g, v) {
   const S2 = v.sit, T = v.tm; if (!S2 || !T || S2.yl == null || S2.yl < 0) return '';
-  const W = 340, H = 118, EZ = 26, F = W - 2 * EZ, px = y => EZ + (100 - y) / 100 * F; // yardLine 0 = home goal (right side)
-  const col = c => '#' + (c && /^[0-9a-f]{6}$/i.test(c) ? c : '555555'), aC = col(T.a[2]), hC = col(T.h[2]);
+  const W = 340, H = 150, EZ = 30, F = W - 2 * EZ, X = y => EZ + (100 - y) / 100 * F; // yardLine 0 = home goal (right)
+  const sc = y => 0.74 + 0.26 * (y / H), P = (x, y) => [W / 2 + (x - W / 2) * sc(y), y], pt = (x, y) => P(x, y).map(n => n.toFixed(1)).join(',');
+  const poly = (x1, x2, y1, y2) => `${pt(x1, y1)} ${pt(x2, y1)} ${pt(x2, y2)} ${pt(x1, y2)}`;
+  const hex = c => c && /^[0-9a-f]{6}$/i.test(c) ? '#' + c : '#555555', aC = hex(T.a[2]), hC = hex(T.h[2]);
   const poss = S2.poss === T.a[0] ? 'a' : S2.poss === T.h[0] ? 'h' : null, dir = poss === 'a' ? 1 : poss === 'h' ? -1 : 0;
-  const bx = px(S2.yl), fd = poss && S2.dist > 0 ? Math.max(EZ, Math.min(W - EZ, bx + dir * S2.dist / 100 * F)) : null;
-  let lines = ''; for (let y = 10; y < 100; y += 10) { const x = px(y), n = y <= 50 ? y : 100 - y;
-    lines += `<line x1="${x}" y1="6" x2="${x}" y2="${H - 6}" stroke="rgba(255,255,255,.35)" stroke-width="1"/><text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="700" fill="rgba(255,255,255,.55)" font-family="Inter,sans-serif">${n}</text>`; }
-  let stripes = ''; for (let i = 0; i < 10; i++) stripes += `<rect x="${EZ + i * F / 10}" y="0" width="${F / 10}" height="${H}" fill="${i % 2 ? '#2F6B33' : '#367A3A'}"/>`;
-  const ez = (x, c, t, rot) => `<rect x="${x}" y="0" width="${EZ}" height="${H}" fill="${c}"/><text transform="translate(${x + EZ / 2},${H / 2}) rotate(${rot})" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="900" letter-spacing="2" fill="#fff" font-family="Inter,sans-serif" paint-order="stroke" stroke="rgba(0,0,0,.35)" stroke-width="2">${t}</text>`;
-  const ball = `<g transform="translate(${bx},${H / 2 - 6})"><ellipse rx="9" ry="5.5" fill="#8B4A1C" stroke="#fff" stroke-width="1.2"/><path d="M-3.5,0h7M-1.5,-2v4M1.5,-2v4" stroke="#fff" stroke-width="1"/></g>`;
-  const arrow = dir ? `<path d="M${bx + dir * 14},${H / 2 - 6} l${dir * 10},0 m${-dir * 4},-4 l${dir * 4},4 l${-dir * 4},4" stroke="#F2C230" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : '';
-  const svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Live field position" style="display:block;border-radius:10px;${S2.rz ? 'box-shadow:0 0 0 2px #FF6B6B,0 0 14px rgba(255,107,107,.6);' : ''}">
-    ${stripes}${ez(0, aC, T.a[1], -90)}${ez(W - EZ, hC, T.h[1], 90)}${lines}
-    <line x1="${bx}" y1="4" x2="${bx}" y2="${H - 4}" stroke="#4DA3FF" stroke-width="2.5"/>${fd ? `<line x1="${fd}" y1="4" x2="${fd}" y2="${H - 4}" stroke="#F2C230" stroke-width="2.5"/>` : ''}${ball}${arrow}</svg>`;
+  const bx = X(S2.yl), fdX = poss && S2.dist > 0 ? Math.max(EZ, Math.min(W - EZ, bx + dir * S2.dist / 100 * F)) : null;
+  const T0 = 8, B0 = H - 8, MID = (T0 + B0) / 2;
+  let o = `<defs><linearGradient id="wwfLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+    <pattern id="wwfEZa" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="${aC}"/><rect width="4" height="10" fill="#000" opacity=".12"/></pattern>
+    <pattern id="wwfEZh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="10" height="10" fill="${hC}"/><rect width="4" height="10" fill="#000" opacity=".12"/></pattern>
+    <filter id="wwfGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  o += `<rect width="${W}" height="${H}" fill="#0E1A10"/>`;
+  for (let i = 0; i < 20; i++) o += `<polygon points="${poly(EZ + i * F / 20, EZ + (i + 1) * F / 20, T0, B0)}" fill="${i % 2 ? '#2E7D32' : '#358C39'}"/>`;
+  o += `<polygon points="${poly(0, EZ, T0, B0)}" fill="url(#wwfEZa)"/><polygon points="${poly(W - EZ, W, T0, B0)}" fill="url(#wwfEZh)"/>`;
+  // yard lines every 5, numbers every 10, hash ticks every yard
+  for (let y = 5; y < 100; y += 5) { const x = X(y), [x1, y1] = P(x, T0), [x2, y2] = P(x, B0); o += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-opacity="${y % 10 ? .38 : .7}" stroke-width="${y % 10 ? .8 : 1.3}"/>`; }
+  for (let y = 1; y < 100; y++) { if (y % 5 === 0) continue; const x = X(y);
+    [[T0 + 2, T0 + 6], [MID - 16, MID - 12], [MID + 12, MID + 16], [B0 - 6, B0 - 2]].forEach(([u, w]) => { const [a1, b1] = P(x, u), [a2, b2] = P(x, w); o += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>`; }); }
+  for (let y = 10; y < 100; y += 10) { const n = y <= 50 ? y : 100 - y, [nx, ny] = P(X(y), B0 - 20), s = sc(B0 - 20);
+    o += `<text x="${nx}" y="${ny}" text-anchor="middle" font-size="${(15 * s).toFixed(1)}" font-weight="800" fill="#fff" fill-opacity=".8" font-family="'Space Grotesk',Inter,sans-serif">${n}</text>`;
+    const [tx, ty] = P(X(y), T0 + 24); o += `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="${(12 * sc(T0 + 24)).toFixed(1)}" font-weight="800" fill="#fff" fill-opacity=".45" font-family="'Space Grotesk',Inter,sans-serif" transform="rotate(180 ${tx} ${ty - 4})">${n}</text>`; }
+  [[0, aC, T.a[1], -90], [W - EZ, hC, T.h[1], 90]].forEach(([x, c, t, r]) => { const [cx, cy] = P(x + EZ / 2, MID); o += `<text transform="translate(${cx},${cy}) rotate(${r})" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="900" letter-spacing="3" fill="#fff" font-family="'Space Grotesk',Inter,sans-serif" paint-order="stroke" stroke="rgba(0,0,0,.45)" stroke-width="3">${t}</text>`; });
+  const [ol1, ot1] = P(0, T0), [or1] = P(W, T0), [ol2, ob2] = P(0, B0), [or2] = P(W, B0);
+  o += `<polygon points="${ol1},${ot1} ${or1},${ot1} ${or2},${ob2} ${ol2},${ob2}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>`;
+  o += `<polygon points="${ol1},${ot1} ${or1},${ot1} ${or2},${ob2} ${ol2},${ob2}" fill="url(#wwfLight)"/>`;
+  // drive progress, line of scrimmage, first-down line, ball
+  if (S2.ds != null && poss) { const sx = X(S2.ds), [p1, q1] = P(sx, MID + 22), [p2, q2] = P(bx, MID + 22); if (Math.abs(p2 - p1) > 4) o += `<line x1="${p1}" y1="${q1}" x2="${p2}" y2="${q2}" stroke="#F2C230" stroke-opacity=".75" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="${p1}" cy="${q1}" r="3" fill="#F2C230" fill-opacity=".85"/>`; }
+  { const [l1, m1] = P(bx, T0), [l2, m2] = P(bx, B0); o += `<line x1="${l1}" y1="${m1}" x2="${l2}" y2="${m2}" stroke="#3B9BFF" stroke-width="3" filter="url(#wwfGlow)"/>`; }
+  if (fdX != null) { const [l1, m1] = P(fdX, T0), [l2, m2] = P(fdX, B0); o += `<line x1="${l1}" y1="${m1}" x2="${l2}" y2="${m2}" stroke="#FFD43B" stroke-width="3" filter="url(#wwfGlow)"/>`; }
+  { const [ex, ey] = P(bx, MID - 2); o += `<ellipse cx="${ex}" cy="${ey + 9}" rx="11" ry="3" fill="#000" opacity=".35"/>
+    <g transform="translate(${ex},${ey})"><path d="M-12,0 C-6,-8 6,-8 12,0 C6,8 -6,8 -12,0 Z" fill="#7A3E17" stroke="#3A1A07" stroke-width="1"/><path d="M-9,-1.5 C-4,-5 4,-5 9,-1.5" fill="none" stroke="#B5652D" stroke-width="1.2" opacity=".8"/>
+      <path d="M-4,0 H4 M-2.5,-2 V2 M0,-2 V2 M2.5,-2 V2" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M-12,0 C-11,-1.2 -10,-2 -9,-2.6 M12,0 C11,-1.2 10,-2 9,-2.6" stroke="#fff" stroke-width="1" fill="none"/></g>`;
+    if (dir) o += `<path d="M${ex + dir * 17},${ey} l${dir * 12},0 m${-dir * 5},-5 l${dir * 5},5 l${-dir * 5},5" stroke="#FFD43B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wwfGlow)"/>`; }
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Live field position" style="display:block;border-radius:12px;${S2.rz ? 'box-shadow:0 0 0 2px #FF6B6B,0 0 16px rgba(255,107,107,.55);' : 'box-shadow:0 6px 18px rgba(0,0,0,.45);'}">${o}</svg>`;
   const who = poss ? h2hName(poss === 'a' ? g.away : g.home) + ' ball' : '';
   const sit = S2.dd ? `${S2.dd}${who ? ' · ' + who : ''}` : S2.down < 0 ? `Kickoff / between plays${S2.pt ? ' · ' + S2.pt : ''}` : who;
   return `<div style="padding-top:8px">${svg}
-    <div class="row" style="padding-top:8px;font-size:14px"><span style="font-weight:800;color:${S2.rz ? '#FF6B6B' : '#F5F1E6'}">${sit}${S2.rz ? ' · RED ZONE' : ''}</span></div>
+    <div style="padding-top:8px;font-size:14px;font-weight:800;color:${S2.rz ? '#FF6B6B' : '#F5F1E6'}">${sit}${S2.rz ? ' · RED ZONE' : ''}</div>
     ${S2.lp ? `<div class="muted" style="font-size:12.5px;padding-top:2px">Last play: ${S2.lp}</div>` : ''}${S2.drive ? `<div class="muted" style="font-size:12px">Drive: ${S2.drive}</div>` : ''}</div>`;
 }
 const _gameViewFld = gameView;
