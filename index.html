@@ -1270,6 +1270,10 @@ trends = function () {
   const j = out.indexOf('</svg></div>', i); return j < 0 ? card + out : out.slice(0, j + 12) + card + out.slice(j + 12);
 };
 
+// NFL: show full team names (city + nickname)
+const NFLFULL = { ARI: 'Arizona Cardinals', ATL: 'Atlanta Falcons', BAL: 'Baltimore Ravens', BUF: 'Buffalo Bills', CAR: 'Carolina Panthers', CHI: 'Chicago Bears', CIN: 'Cincinnati Bengals', CLE: 'Cleveland Browns', DAL: 'Dallas Cowboys', DEN: 'Denver Broncos', DET: 'Detroit Lions', GB: 'Green Bay Packers', HOU: 'Houston Texans', IND: 'Indianapolis Colts', JAX: 'Jacksonville Jaguars', KC: 'Kansas City Chiefs', LV: 'Las Vegas Raiders', LAC: 'Los Angeles Chargers', LAR: 'Los Angeles Rams', MIA: 'Miami Dolphins', MIN: 'Minnesota Vikings', NE: 'New England Patriots', NO: 'New Orleans Saints', NYG: 'New York Giants', NYJ: 'New York Jets', PHI: 'Philadelphia Eagles', PIT: 'Pittsburgh Steelers', SF: 'San Francisco 49ers', SEA: 'Seattle Seahawks', TB: 'Tampa Bay Buccaneers', TEN: 'Tennessee Titans', WAS: 'Washington Commanders' };
+GAMES.forEach(g => { if (g.lg !== 'NFL') return; const [a, h] = (g.chip || '').split(' @ ').map(x => x.trim()); if (NFLFULL[a]) g.away = NFLFULL[a]; if (NFLFULL[h]) g.home = NFLFULL[h]; });
+
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
   if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
