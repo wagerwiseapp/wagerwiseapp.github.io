@@ -618,7 +618,7 @@ document.addEventListener('click', async e => {
 });
 
 function home() {
-  const games = GAMES.filter(g => g.lg === S.lg);
+  const games = GAMES.filter(g => g.lg === S.lg).map((g, i) => [g, i]).sort((x, y) => ((S.scores && S.scores[x[0].id] && S.scores[x[0].id].state === 'post') ? 1 : 0) - ((S.scores && S.scores[y[0].id] && S.scores[y[0].id].state === 'post') ? 1 : 0) || x[1] - y[1]).map(x => x[0]);
   const plays = [];
   games.forEach(g => ['spread', 'total', 'ml'].forEach(k => { const sh = sharpShort(g[k]); if (sh) plays.push({ g, k, ...sh }); }));
   const pk = p => (typeof PICKS !== 'undefined' && PICKS[p.g.id] && PICKS[p.g.id].mk === p.k) ? 1 : 0;
@@ -1424,6 +1424,35 @@ GAMES.forEach(g => { const o = WKOPEN[g.id]; if (!o || !g.spread) return;
   const opS = `${o[0]} ${o[1]}`, sp = String(cur).trim() === opS ? `No change since Monday's open (${opS}).` : `Opened Monday ${opS}. Now ${cur}.`;
   const tt = tm == null ? null : tm === o[2] ? `No change since Monday's open (${o[2]}).` : `Opened Monday ${o[2]}. Now ${tm}.`;
   g.moves = Object.assign({}, g.moves, { spread: sp }, tt ? { total: tt } : {}); });
+
+// Final results: who covered, which side of the total hit, and how our calls did
+function wwGrade(g) {
+  const v = S.scores && S.scores[g.id]; if (!v || v.state !== 'post' || !g.spread) return null;
+  const a = +v.a, h = +v.h; if (isNaN(a) || isNaN(h)) return null;
+  const La = wwNum(g.spread.a), Tm = g.total ? wwNum(g.total.a) : null, A_ = h2hName(g.away), H_ = h2hName(g.home);
+  const fmt = x => (x > 0 ? '+' : '') + x;
+  let sp = null; if (La != null) { const d = a + La - h; sp = d === 0 ? { txt: `Push at ${g.spread.a}`, short: 'Push', homeCov: null } : d > 0 ? { txt: `${A_} ${fmt(La)} covered`, short: `${String(g.spread.a).split(' ')[0]} covered`, homeCov: false } : { txt: `${H_} ${fmt(-La)} covered`, short: `${String(g.spread.b).split(' ')[0]} covered`, homeCov: true }; }
+  let tt = null; if (Tm != null) { const t = a + h; tt = t === Tm ? { txt: `Push at ${Tm} (${t})`, short: 'Total push', over: null } : t > Tm ? { txt: `Over ${Tm} hit (${t})`, short: 'Over', over: true } : { txt: `Under ${Tm} hit (${t})`, short: 'Under', over: false }; }
+  const P = typeof wwPredict === 'function' ? wwPredict(g) : null, calls = [];
+  if (P && P.side && sp) { const won = g.lg === 'NHL' ? (P.side.home ? h > a : a > h) : sp.homeCov == null ? null : sp.homeCov === P.side.home; calls.push(['Edge ' + (g.lg === 'NHL' ? P.side.pick.replace(' (underdog)', '') : P.side.pick), won]); }
+  if (P && P.tot && tt) calls.push(['Edge ' + P.tot.pick, tt.over == null ? null : tt.over === /^Over/.test(P.tot.pick)]);
+  const pk = typeof PICKS !== 'undefined' && PICKS[g.id]; if (pk && pk.mk === 'total' && tt) calls.push(['WW Pick ' + pk.side, tt.over == null ? null : tt.over === /^Over/i.test(pk.side)]);
+  return { sp, tt, calls };
+}
+const _gameViewR = gameView;
+gameView = function () {
+  let h = _gameViewR(); const g = G(); if (!g.spread) return h;
+  const fav = [g.spread.a, g.spread.b].find(x => /-\d/.test(String(x))) || g.spread.a, Tm = g.total ? wwNum(g.total.a) : null;
+  const R = wwGrade(g), chk = ok => ok == null ? '<span class="muted">Push</span>' : ok ? '<span style="color:#D4AF37;font-weight:800">✓ Win</span>' : '<span style="color:#FF6B6B;font-weight:800">✗ Loss</span>';
+  let box = `<div class="row" style="padding-top:6px;border-top:1px solid #2A2312;margin-top:4px;font-size:14px"><span class="muted">${g.lg === 'NHL' ? 'Puck line' : 'Spread'}</span><span style="font-weight:700">${fav}${Tm != null ? ` <span class="muted">·</span> O/U ${Tm}` : ''}</span></div>`;
+  if (R) box += `${R.sp ? `<div class="row" style="font-size:14px"><span class="muted">Spread result</span><span style="font-weight:800;color:#F2C230">${R.sp.txt}${R.sp.homeCov == null ? '' : ' ✓'}</span></div>` : ''}${R.tt ? `<div class="row" style="font-size:14px"><span class="muted">Total result</span><span style="font-weight:800;color:#F2C230">${R.tt.txt}${R.tt.over == null ? '' : ' ✓'}</span></div>` : ''}${R.calls.map(([k, ok]) => `<div class="row" style="font-size:13px"><span class="muted">${k}</span>${chk(ok)}</div>`).join('')}`;
+  const vi = h.indexOf(`<div class="muted">${g.venue}</div></div>`); if (vi < 0) return h;
+  const at = vi + `<div class="muted">${g.venue}</div>`.length; return h.slice(0, at) + box + h.slice(at);
+};
+const _gameCardR = gameCard;
+gameCard = function (g) { let h = _gameCardR(g); const R = wwGrade(g); if (!R) return h;
+  const t = [R.sp && R.sp.short, R.tt && R.tt.short].filter(Boolean).join(' · ');
+  return t ? h.replace(/(<span style="font-weight:700;font-size:12px;color:#A39E91">[^<]*<\/span>)/, `$1<span style="display:block;font-size:11px;font-weight:700;color:#D4AF37">${t}</span>`) : h; };
 
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
