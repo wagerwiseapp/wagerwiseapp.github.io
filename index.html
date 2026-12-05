@@ -1122,16 +1122,27 @@ async function wwGetVer() {
 async function wwCheck() {
   const v = await wwGetVer(); if (!v) return;
   if (wwVer === null) { wwVer = v; return; }
-  if (v !== wwVer) { const b = document.querySelector('.refresh'); if (b && !b.classList.contains('new')) { b.classList.add('new'); b.lastChild.textContent = 'New updates'; } }
+  if (v !== wwVer) { const b = document.querySelector('.refresh'); if (b && !b.classList.contains('new')) { b.classList.add('new'); b.lastChild.textContent = 'New updates'; } wwPending = true; wwTryApply(); }
 }
+// Apply new versions automatically once the person isn't actively touching the screen (or right when they reopen the app)
+let wwPending = false, wwLastTouch = Date.now();
+['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, () => { wwLastTouch = Date.now(); }, { passive: true }));
+function wwTryApply(force) {
+  if (!wwPending || document.visibilityState !== 'visible') return;
+  if (!force && Date.now() - wwLastTouch < 30000) return;
+  try { sessionStorage.setItem('wwScroll', String(scrollY)); } catch (e) {}
+  location.replace(location.pathname + '?v=' + Date.now() + '&r=2&lg=' + S.lg + (S.view === 'game' ? '&g=' + S.gid : ''));
+}
+setInterval(() => wwTryApply(), 5000);
 wwCheck();
 setInterval(() => { if (document.visibilityState === 'visible') wwCheck(); }, 120000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wwCheck(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (wwPending) wwTryApply(true); else wwCheck(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-refresh]'); if (!b || b.classList.contains('spin')) return;
   b.classList.remove('new'); b.classList.add('spin'); b.lastChild.textContent = 'Refreshing';
   setTimeout(() => location.replace(location.pathname + '?v=' + Date.now() + '&r=1&lg=' + S.lg + (S.view === 'game' ? '&g=' + S.gid : '')), 450); });
 window.addEventListener('load', () => { try { const q = new URLSearchParams(location.search); if (!q.get('r')) return;
-  const d = document.createElement('div'); d.className = 'wwtoast'; d.textContent = '\u2713 Up to date: latest games and lines loaded'; document.body.appendChild(d);
+  if (q.get('r') === '2') { try { const y = +sessionStorage.getItem('wwScroll'); sessionStorage.removeItem('wwScroll'); if (y) setTimeout(() => scrollTo(0, y), 50); } catch (e) {} }
+  const d = document.createElement('div'); d.className = 'wwtoast'; d.textContent = q.get('r') === '2' ? '\u2713 Updated automatically: latest games and lines' : '\u2713 Up to date: latest games and lines loaded'; document.body.appendChild(d);
   setTimeout(() => d.classList.add('out'), 2200); setTimeout(() => d.remove(), 2800);
   q.delete('r'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {} });
 
@@ -1243,7 +1254,10 @@ gameCard = function (g) {
 };
 const _gameViewS = gameView;
 gameView = function () { const h = _gameViewS(), sb = scoreBanner(G()); if (!sb) return h; const idx = ['<div class="wwpick"', '<div class="wwwatch"', '<div class="jump">'].map(k => h.indexOf(k)).filter(x => x > -1); const i = idx.length ? Math.min(...idx) : -1; return i > -1 ? h.slice(0, i) + sb + h.slice(i) : sb + h; };
-loadScores(); setInterval(() => { if (document.visibilityState === 'visible') loadScores(); }, 30000);
+// Live scores: every 15 seconds while any game is live, every 60 seconds otherwise
+(function wwScoreLoop() { const live = Object.values(S.scores || {}).some(v => v && v.state === 'in');
+  setTimeout(async () => { if (document.visibilityState === 'visible') { try { await loadScores(); } catch (e) {} } wwScoreLoop(); }, live ? 15000 : 60000); })();
+loadScores();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadScores(); });
 
 // Head-to-head, last 5 seasons (ESPN results + closing lines). [n, homeW, homeL, ties, homeATSw, homeATSl, ATSpush, over, under, OUpush, avgTotal, lastDate, lastHomeScore, lastAwayScore, lastWasAtHome]
