@@ -1697,6 +1697,45 @@ gameView = function () { let h = _gameViewFld(); const g = G(), v = S.scores && 
   if (!v || v.state !== 'in' || !v.sit) return h; const f = wwField(g, v); if (!f) return h;
   const vi = h.indexOf(`<div class="muted">${g.venue}</div>`); if (vi < 0) return h; const at = vi + `<div class="muted">${g.venue}</div>`.length; return h.slice(0, at) + f + h.slice(at); };
 
+// WW Parlay of the Week (NFL): 3 strongest legs from our WW Edge projections, one per game
+const PARLAY = null; // set by the refresh when the parlay locks (Saturday night)
+const wwPhi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+function wwParlayLegs() {
+  if (PARLAY) return PARLAY;
+  const legs = [];
+  GAMES.filter(g => g.lg === 'NFL').forEach(g => { const v = S.scores && S.scores[g.id]; if (v && v.state !== 'pre') return;
+    const P = wwPredict(g); if (!P || P.La == null) return; const zS = (P.margin - P.La) / 13.5;
+    legs.push({ id: g.id, mk: 'spread', pick: g.spread.b, p: wwPhi(zS) }, { id: g.id, mk: 'spread', pick: g.spread.a, p: 1 - wwPhi(zS) });
+    if (P.Tm != null) { const zT = (P.total - P.Tm) / 12.5; legs.push({ id: g.id, mk: 'total', pick: 'Over ' + P.Tm, p: wwPhi(zT) }, { id: g.id, mk: 'total', pick: 'Under ' + P.Tm, p: 1 - wwPhi(zT) }); } });
+  legs.sort((x, y) => y.p - x.p); const out = [], used = new Set();
+  for (const L of legs) { if (used.has(L.id)) continue; used.add(L.id); out.push(L); if (out.length === 3) break; }
+  return out.length === 3 ? out : null;
+}
+function wwParlayCard() {
+  const L = wwParlayLegs(); if (!L) return '';
+  const full = (g, pick) => { const m = String(pick).match(/^(\S+)\s+([+-]\d+(\.\d+)?)$/); if (!m) return pick; const ch = (g.chip || '').split(' @ ').map(x => x.trim()); return (m[1] === ch[0] ? h2hName(g.away) : m[1] === ch[1] ? h2hName(g.home) : m[1]) + ' ' + m[2]; };
+  let all = 1, settled = 0, won = 0, lost = false;
+  const rows = L.map(x => { const g = GAMES.find(y => y.id === x.id); if (!g) return ''; all *= x.p;
+    const o = g[x.mk === 'total' ? 'total' : 'spread'], isA = o && (x.pick === o.a), sm = o && o.aBets != null && o.aMoney != null ? (o.aMoney - o.aBets) * (isA ? 1 : -1) : null;
+    const R = typeof wwGrade === 'function' ? wwGrade(g) : null; let res = '';
+    if (R) { const ok = x.mk === 'total' ? (R.tt && R.tt.over != null ? R.tt.over === /^Over/.test(x.pick) : null) : (R.sp && R.sp.homeCov != null ? R.sp.homeCov === (x.pick === g.spread.b) : null); settled++; if (ok) won++; if (ok === false) lost = true;
+      res = ok == null ? '<span class="muted">Push</span>' : ok ? '<span style="color:#D4AF37;font-weight:800">✓</span>' : '<span style="color:#FF6B6B;font-weight:800">✗</span>'; }
+    const vs = `${h2hName(g.away)} @ ${h2hName(g.home)}`;
+    return `<button class="row" data-open="${g.id}" data-mk="${x.mk}" style="width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #3A3018;padding:10px 0;color:inherit;font:inherit;cursor:pointer">
+      <span style="min-width:0"><span class="big" style="font-size:18px;color:#F2C230">${x.mk === 'total' ? x.pick : full(g, x.pick)}</span><br><span class="muted" style="font-size:12px">${vs} · ${g.when}${sm != null && sm >= 15 ? ' · <span style="color:#D4AF37">Pro money agrees</span>' : ''}</span></span>
+      <span style="text-align:right;white-space:nowrap;padding-left:8px">${res || `<b>${Math.round(x.p * 100)}%</b><br><span class="muted" style="font-size:11px">WW Sim</span>`}</span></button>`; }).join('');
+  const dec = Math.pow(1 + 100 / 110, 3), am = '+' + Math.round((dec - 1) * 100);
+  const status = settled === 3 ? (lost ? '<span class="wwstamp loss">LOSS</span>' : won === 3 ? '<span class="wwstamp">WINNER</span>' : '') : lost ? '<span class="wwstamp loss">LOSS</span>' : '';
+  return `<div class="card" style="gap:2px;margin-top:4px;background:linear-gradient(160deg,#2A220E,#141414 60%);border:1px solid #D4AF37;box-shadow:0 0 18px rgba(212,175,55,.18)">
+    <div class="row" style="align-items:center"><span style="font:900 11.5px Inter,sans-serif;letter-spacing:.8px;color:#0A0A0A;background:#D4AF37;padding:4px 8px;border-radius:5px;white-space:nowrap">WW PARLAY OF THE WEEK</span>${status}<span class="muted" style="font-size:11px">${PARLAY ? 'Locked' : 'Preview · locks Sat night'}</span></div>
+    ${rows}
+    <div class="row" style="border-top:1px solid #3A3018;padding-top:10px;font-size:13px"><span>All 3 hit: <b>${Math.round(all * 100)}%</b> <span class="muted">WW Sim</span></span><span>Pays about <b style="color:#F2C230">${am}</b> <span class="muted">at -110 each</span></span></div>
+    <div class="muted" style="font-size:11px;padding-top:6px">WW Sim = how often the leg wins when we simulate the game around our WW Edge projection. Real-world odds are lower than the sim. One leg per game. Not a WW Pick. Bet responsibly.</div></div>`;
+}
+const _homePar = home;
+home = function () { const h = _homePar(); if (S.lg !== 'NFL') return h; const c = wwParlayCard(); if (!c) return h;
+  const k = h.indexOf('<div class="h2" style="font-size:16px">Pro money</div>'); const k2 = k < 0 ? h.indexOf('<div class="h2" style="font-size:16px">') : k; return k2 < 0 ? c + h : h.slice(0, k2) + c + h.slice(k2); };
+
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
   if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
