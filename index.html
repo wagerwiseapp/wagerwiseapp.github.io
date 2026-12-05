@@ -76,6 +76,8 @@ section{display:flex;flex-direction:column;gap:12px;scroll-margin-top:150px}
 .sh{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.4px;margin-top:18px;padding-bottom:10px;border-bottom:1px solid #3A3016;color:#D4AF37;text-transform:uppercase}
 .sh::before{content:"";width:4px;height:18px;border-radius:2px;background:#D4AF37}
 </style>
+<script>window.goatcounter = { path: function () { return location.pathname || '/'; } };</script>
+<script data-goatcounter="https://wagerwise.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="app">
@@ -1105,6 +1107,20 @@ gameView = function () {
   <div style="font-size:11.5px;color:#A39E91;border-top:1px solid #3A3016;padding-top:8px">Not a pick yet. Becomes a WW Pick ${p.when} if the signals still hold, or comes off if they fade.</div></div>`;
   const i = h.indexOf('<div class="jump">'); return h.slice(0, i) + banner + h.slice(i);
 };
+
+
+// ---------- TRAFFIC EVENTS (GoatCounter: no cookies, no personal data) ----------
+function wwEvent(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-lg],[data-open],[data-refresh],[data-install],[data-nativeinstall]'); if (!t) return;
+  const d = t.dataset;
+  if (d.lg) wwEvent('sport-' + d.lg);
+  else if (d.open) { wwEvent('game-open'); if (PICKS[d.open]) wwEvent('ww-pick-view'); else if (WATCH[d.open]) wwEvent('ww-watch-view'); }
+  else if (d.refresh) wwEvent('refresh');
+  else if (d.nativeinstall) wwEvent('install-native');
+  else if (d.install) wwEvent('install-help-open');
+}, true);
+window.addEventListener('load', () => setTimeout(() => { try { if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) wwEvent('opened-from-home-screen'); } catch (e) {} }, 1500));
 
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
