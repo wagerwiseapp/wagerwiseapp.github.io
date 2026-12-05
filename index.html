@@ -1485,7 +1485,9 @@ function wwConfetti() {
 }
 const _renderWin = render;
 render = function () { _renderWin();
-  try { const g = G(); if (S.view === 'game' && PICKS[g.id] && wwPickRes(g) === true) { const k = 'wwconf-' + g.id; let seen = false; try { seen = localStorage.getItem(k) === '1'; localStorage.setItem(k, '1'); } catch (e) {} if (!seen) setTimeout(wwConfetti, 250); } } catch (e) {}
+  try { const ids = S.view === 'game' ? [G().id] : Object.keys(PICKS).filter(id => { const g = GAMES.find(x => x.id === id); return g && g.lg === S.lg; });
+    const win = ids.find(id => { const g = GAMES.find(x => x.id === id); return g && PICKS[id] && wwPickRes(g) === true; });
+    if (win) { const k = 'wwconf-' + win; let seen = false; try { seen = localStorage.getItem(k) === '1'; localStorage.setItem(k, '1'); } catch (e) {} if (!seen) setTimeout(wwConfetti, 250); } } catch (e) {}
 };
 
 // Keep the sport (and open game) after a refresh
