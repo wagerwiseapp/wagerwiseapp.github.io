@@ -1766,7 +1766,20 @@ const WWLOG = [
   { d: '2026-12-04', t: 'edge', lg: 'CFB', g: 'NDSU @ UNM', call: 'Over 37.5', fin: '30-27', r: 'W' }
 ];
 var WWLOG_AT = '5:41 PM';
+// Live merge: finished games still on the site add their graded Picks/Edges instantly (the refresh later writes them into WWLOG for good)
+function wwLogAll() {
+  const out = WWLOG.slice(), seen = new Set(WWLOG.map(x => x.lg + '|' + x.call));
+  const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dOf = g => { const t = new Date(), w = wk.indexOf(String(g.when || '').split(' ')[0]); if (w >= 0) t.setDate(t.getDate() - ((t.getDay() - w + 7) % 7)); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+  const ab = n => (typeof h2hName === 'function' ? h2hName(n) : n);
+  const add = [];
+  GAMES.forEach(g => { let R = null; try { R = wwGrade(g); } catch (e) {} if (!R || !R.calls.length) return; const v = S.scores[g.id], a = +v.a, h = +v.h;
+    R.calls.forEach(([lab, won]) => { const pick = /^WW Pick/.test(lab), call = lab.replace(/^WW (Pick|Edge) /, ''), key = g.lg + '|' + call; if (seen.has(key)) return; seen.add(key);
+      add.push({ d: dOf(g), t: pick ? 'pick' : 'edge', lg: g.lg, g: /@/.test(g.chip) ? g.chip : ab(g.away) + ' @ ' + ab(g.home), call, odds: pick && PICKS[g.id] ? PICKS[g.id].odds : undefined, fin: Math.max(a, h) + '-' + Math.min(a, h), r: won == null ? 'P' : won ? 'W' : 'L' }); }); });
+  return add.sort((x, y) => y.d.localeCompare(x.d)).concat(out);
+}
 function wwRecTile() {
+  const WWLOG = wwLogAll();
   if (!WWLOG.length) return '';
   const rec = t => { const L = WWLOG.filter(x => x.t === t), w = L.filter(x => x.r === 'W').length, l = L.filter(x => x.r === 'L').length, p = L.filter(x => x.r === 'P').length;
     return { txt: `${w}-${l}${p ? '-' + p : ''}`, pct: w + l ? Math.round(w / (w + l) * 100) + '%' : '–', n: L.length }; };
@@ -1795,7 +1808,7 @@ function wwRecPage() {
     <button data-recclose="1" class="back" style="margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All games</button>
     <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px"><span class="big" style="font-size:24px">WW Record</span><span style="color:#8C877A;font-size:12px">Updated ${WWLOG_AT}</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">${R.box('WW Edge', R.E)}${R.box('WW Pick', R.P)}</div>
-    <div style="color:#A39E91;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:2px">EVERY CALL (${WWLOG.length})</div>
+    <div style="color:#A39E91;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:2px">EVERY CALL (${R.E.n + R.P.n})</div>
     <div>${R.rows}</div>
     <div style="color:#6E6A60;font-size:11px;margin-top:12px">W-L-P · Pushes don't count toward win rate · Not a guarantee. Bet responsibly.</div></div>`;
   document.body.appendChild(el); window.scrollTo(0, 0);
@@ -1803,6 +1816,7 @@ function wwRecPage() {
 document.addEventListener('click', e => { if (e.target.closest('[data-recpage]')) { wwRecPage(); return; } if (e.target.closest('[data-recclose]')) { const el = document.getElementById('wwRecPage'); if (el) el.remove(); } });
 const _pickerRec = picker;
 picker = function () { const h = _pickerRec(); return S.view === 'game' ? h : wwRecBar() + h; };
+setInterval(() => { try { if (S.view !== 'game') { const el = document.getElementById('picker'), nb = wwRecBar(), cur = el && el.querySelector('[data-recpage]'); const tmp = document.createElement('div'); tmp.innerHTML = nb; if (cur && nb && cur.textContent !== tmp.firstElementChild.textContent) cur.outerHTML = nb; } } catch (e) {} }, 20000);
 
 // ---------- First-visit welcome: what WagerWise is, a 4-part tour, then Add to Home Screen ----------
 function wwWelcomeSeen() { try { return localStorage.getItem('ww_welcome') === '1'; } catch (e) { return true; } }
