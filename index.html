@@ -1778,17 +1778,31 @@ function wwRecTile() {
     <div style="color:#E9E4D6;font-size:13px"><span style="font-size:10px;font-weight:700;letter-spacing:.05em;padding:2px 6px;border-radius:999px;margin-right:6px;${x.t === 'pick' ? 'background:#D4AF37;color:#1A1405' : 'background:#2A220B;color:#D4AF37'}">${x.t === 'pick' ? 'PICK' : 'EDGE'}</span>${x.g} · ${x.lg}</div>
     <div style="text-align:right;font-size:12px;font-weight:700">${rc(x.r)}</div>
     <div style="color:#8C877A;font-size:11px">${x.t === 'pick' ? `${x.call} at ${x.odds}` : `Called ${x.call}`} · Final ${x.fin}</div><div style="color:#8C877A;font-size:11px;text-align:right">${dt(x.d)}</div></div>`).join('');
-  const open = !!S.recOpen;
-  return `<div style="background:#0F0C06;border:1px solid #3A2E12;border-radius:16px;padding:16px 16px 12px;margin:14px 0 4px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="background:#D4AF37;color:#1A1405;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px">WW RECORD</span><span style="color:#8C877A;font-size:12px">Updated ${WWLOG_AT}</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">${box('WW Edge', E)}${box('WW Pick', P)}</div>
-    <button data-rec="1" style="width:100%;display:flex;justify-content:space-between;align-items:center;background:#17130A;border:1px solid #3A2E12;border-radius:10px;padding:10px 12px;color:#D4AF37;font:700 13px Inter,sans-serif;cursor:pointer"><span>${open ? 'Hide' : 'See every call'} (${WWLOG.length})</span><span aria-hidden="true">${open ? '▲' : '▼'}</span></button>
-    ${open ? `<div style="margin-top:6px">${rows}</div>` : ''}
-    <div style="color:#6E6A60;font-size:11px;margin-top:10px">W-L-P · Pushes don't count toward win rate · Not a guarantee. Bet responsibly.</div></div>`;
+  return { E, P, box, rows };
 }
-document.addEventListener('click', e => { if (!e.target.closest('[data-rec]')) return; S.recOpen = !S.recOpen; const el = document.getElementById('picker'); if (el) el.innerHTML = picker(); });
+function wwRecBar() {
+  const R = wwRecTile(); if (!R) return '';
+  return `<button data-recpage="1" style="width:100%;display:flex;align-items:center;gap:10px;margin:12px 0 2px;padding:10px 12px;background:#120F07;border:1px solid #3A2E12;border-radius:12px;font:600 13px Inter,sans-serif;color:#E9E4D6;cursor:pointer;text-align:left">
+    <span style="background:#D4AF37;color:#1A1405;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:999px;flex-shrink:0">WW RECORD</span>
+    <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Edge <b style="color:#F2C230">${R.E.txt}</b> <span style="color:#5E584B">·</span> Pick <b style="color:#F2C230">${R.P.txt}</b></span>
+    <span style="color:#D4AF37;font-weight:700;flex-shrink:0">See all ›</span></button>`;
+}
+function wwRecPage() {
+  const R = wwRecTile(); if (!R) return;
+  const el = document.createElement('div'); el.id = 'wwRecPage';
+  el.style.cssText = 'position:fixed;inset:0;background:#0A0A0A;z-index:55;overflow-y:auto;-webkit-overflow-scrolling:touch';
+  el.innerHTML = `<div style="max-width:460px;margin:0 auto;padding:16px 18px 40px">
+    <button data-recclose="1" class="back" style="margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All games</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px"><span class="big" style="font-size:24px">WW Record</span><span style="color:#8C877A;font-size:12px">Updated ${WWLOG_AT}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">${R.box('WW Edge', R.E)}${R.box('WW Pick', R.P)}</div>
+    <div style="color:#A39E91;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:2px">EVERY CALL (${WWLOG.length})</div>
+    <div>${R.rows}</div>
+    <div style="color:#6E6A60;font-size:11px;margin-top:12px">W-L-P · Pushes don't count toward win rate · Not a guarantee. Bet responsibly.</div></div>`;
+  document.body.appendChild(el); window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-recpage]')) { wwRecPage(); return; } if (e.target.closest('[data-recclose]')) { const el = document.getElementById('wwRecPage'); if (el) el.remove(); } });
 const _pickerRec = picker;
-picker = function () { const h = _pickerRec(); return S.view === 'game' ? h : wwRecTile() + h; };
+picker = function () { const h = _pickerRec(); return S.view === 'game' ? h : wwRecBar() + h; };
 
 // ---------- First-visit welcome: what WagerWise is, a 4-part tour, then Add to Home Screen ----------
 function wwWelcomeSeen() { try { return localStorage.getItem('ww_welcome') === '1'; } catch (e) { return true; } }
