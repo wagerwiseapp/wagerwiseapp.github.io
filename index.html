@@ -1207,12 +1207,8 @@ gameView = function () {
 
 
 // ---------- WAGERWISE WATCH: football leans about 48 hours out; confirmed (or dropped) Saturday night / Sunday morning ----------
-const WATCH = { 'mia-den': { side: 'Under 36.5', odds: '-113', mk: 'total', n: 3, of: 5, when: 'Sunday morning', sig: [
-  ['Pro money', true, '62% of the dollars from only 24% of bettors'],
-  ['Weather', true, 'Chance of light snow, 36°F at kickoff'],
-  ['Trends vs. the public', true, 'Miami and Denver have each gone Under in 6 of 11, while 76% of bets are on the Over'],
-  ['Refs', false, 'Shawn Smith’s games average 45.6 points, close to league average'],
-  ['Line movement', false, 'Checked again before it becomes a pick'] ] } };
+// Dec 6: Dolphins @ Broncos Under watch dropped (DraftKings moved the total up to 37.5, against the Under). Logged as "No" in the Watch tab.
+const WATCH = {};
 const _gameCardW = gameCard;
 gameCard = function (g) { let h = _gameCardW(g); if (WATCH[g.id] && !PICKS[g.id]) h = h.replace('<div class="team" style="color:#E6E6E6">', `<span class="wwwatch-mini">WW PICK WATCH</span><div class="team" style="color:#E6E6E6">`); return h; };
 const _gameViewW = gameView;
