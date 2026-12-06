@@ -312,7 +312,7 @@ function money() {
   const chips = [25, 100, 500, 1000].map(v => `<button class="pill${S.amt === v ? ' on' : ''}" data-amt="${v}">$${v}</button>`).join('');
   const feed = S.feed[g.id].map(f => `<div class="feed"><span style="font-weight:600;color:${f.side === 'a' ? '#C8C8C8' : '#D4AF37'}">${f.pick}</span><span style="font-weight:600">${f.amt}</span><span class="muted">${f.who}</span></div>`).join('');
   const move = g.moves && g.moves[S.market] ? `<div class="muted">Line move: ${g.moves[S.market]}</div>` : '';
-  const src = g.lg === 'NFL' ? 'DraftKings lines as of Sun 9:15 AM MT (via SharpAPI). DraftKings splits as of Fri 11:59 AM MT (Cowboys-Seahawks, Panthers-Vikings, Texans-Steelers: Fri 7:44 AM MT).' : 'DraftKings splits as of Wed 12:39 PM MT. Lines: DraftKings as of Sun 9:15 AM MT (via SharpAPI).';
+  const src = g.lg === 'NFL' ? 'DraftKings lines as of Sun 8:40 AM MT (via SharpAPI). DraftKings splits as of Fri 11:59 AM MT (Cowboys-Seahawks, Panthers-Vikings, Texans-Steelers: Fri 7:44 AM MT).' : 'DraftKings splits as of Wed 12:39 PM MT. Lines: DraftKings as of Sun 8:40 AM MT (via SharpAPI).';
   return `<div class="pills">${pills}</div>
   <div class="card" style="gap:14px">
     <div class="row"><div style="font-size:13px;font-weight:600;color:#D4AF37">DraftKings splits</div><div class="muted">Real data</div></div>
@@ -1076,7 +1076,7 @@ money = function () {
   const g = G();
   let h = _money();
   if (g.lg === 'NHL') h = h.replace('>Spread</button>', '>Puck line</button>');
-  if (INDOOR.includes(g.lg)) h = h.replace(/DraftKings splits as of [^<]*/, 'DraftKings lines as of Sun 9:15 AM MT (via SharpAPI; FanDuel where DraftKings had none). Splits are DraftKings as of Fri 1:50 PM MT; new games show splits once DraftKings can be read again.' + (g.lg === 'CBB' ? ' Smaller schools draw few bets, so splits can swing hard.' : ''));
+  if (INDOOR.includes(g.lg)) h = h.replace(/DraftKings splits as of [^<]*/, 'DraftKings lines as of Sun 8:40 AM MT (via SharpAPI; FanDuel where DraftKings had none). Splits are DraftKings as of Fri 1:50 PM MT; new games show splits once DraftKings can be read again.' + (g.lg === 'CBB' ? ' Smaller schools draw few bets, so splits can swing hard.' : ''));
   return h;
 };
 
