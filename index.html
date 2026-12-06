@@ -1751,6 +1751,45 @@ const _homePar = home;
 home = function () { const h = _homePar(); if (S.lg !== 'NFL') return h; const c = wwParlayCard(); if (!c) return h;
   const k = h.indexOf('<div class="h2" style="font-size:16px">Pro money</div>'); const k2 = k < 0 ? h.indexOf('<div class="h2" style="font-size:16px">') : k; return k2 < 0 ? c + h : h.slice(0, k2) + c + h.slice(k2); };
 
+// ---------- WW RECORD tile: every WW Pick and WW Edge, graded (kept in sync with the Pick Log by the refresh) ----------
+// t: 'pick' | 'edge'; r: 'W' | 'L' | 'P'; newest first. call2 = second call on the same game (optional).
+const WWLOG = [
+  { d: '2026-12-05', t: 'edge', lg: 'CFB', g: 'TEX @ UGA', call: 'UGA -7.5', fin: '34-17', r: 'W' },
+  { d: '2026-12-05', t: 'edge', lg: 'CBB', g: 'MONM @ LEH', call: 'LEH -1.5', fin: '74-71', r: 'W' },
+  { d: '2026-12-05', t: 'edge', lg: 'CBB', g: 'OAK @ IUIN', call: 'IUIN +2.5', fin: '104-101', r: 'W' },
+  { d: '2026-12-05', t: 'edge', lg: 'CBB', g: 'ORU @ ARK', call: 'ORU +22.5', fin: '80-69', r: 'W' },
+  { d: '2026-12-05', t: 'edge', lg: 'CBB', g: 'TXST @ HOU', call: 'TXST +23.5', fin: '73-51', r: 'W' },
+  { d: '2026-12-04', t: 'pick', lg: 'NHL', g: 'BUF @ VAN', call: 'Over 6.5', odds: '-122', fin: '6-4', r: 'W' },
+  { d: '2026-12-04', t: 'edge', lg: 'NHL', g: 'SEA @ ANA', call: 'Over 6.5', fin: '7-4', r: 'W' },
+  { d: '2026-12-04', t: 'edge', lg: 'NBA', g: 'PHI @ ATL', call: 'ATL +1.5', fin: '107-98', r: 'W' },
+  { d: '2026-12-04', t: 'edge', lg: 'NBA', g: 'PHI @ ATL', call: 'Under 226.5', fin: '107-98', r: 'W' },
+  { d: '2026-12-04', t: 'edge', lg: 'CFB', g: 'NDSU @ UNM', call: 'Over 37.5', fin: '30-27', r: 'W' }
+];
+var WWLOG_AT = '5:41 PM';
+function wwRecTile() {
+  if (!WWLOG.length) return '';
+  const rec = t => { const L = WWLOG.filter(x => x.t === t), w = L.filter(x => x.r === 'W').length, l = L.filter(x => x.r === 'L').length, p = L.filter(x => x.r === 'P').length;
+    return { txt: `${w}-${l}${p ? '-' + p : ''}`, pct: w + l ? Math.round(w / (w + l) * 100) + '%' : '–', n: L.length }; };
+  const E = rec('edge'), P = rec('pick');
+  const box = (lab, R) => `<div style="background:#17130A;border:1px solid #2A2312;border-radius:12px;padding:12px"><div style="color:#A39E91;font-size:12px">${lab}</div><div style="color:#F2C230;font-size:32px;font-weight:800;line-height:1.15">${R.txt}</div><div style="color:#E9E4D6;font-size:12px"><span style="color:#D4AF37;font-weight:700">${R.pct}</span> win rate</div></div>`;
+  const dt = s => { const d = new Date(s + 'T12:00:00'); return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + (d.getMonth() + 1) + '/' + d.getDate(); };
+  const rc = r => r === 'W' ? '<span style="color:#D4AF37">✓ W</span>' : r === 'L' ? '<span style="color:#FF6B6B">✗ L</span>' : '<span style="color:#C8C8C8">Push</span>';
+  const rows = WWLOG.map(x => `<div style="display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 0;border-top:1px solid #2A2312">
+    <div style="color:#E9E4D6;font-size:13px"><span style="font-size:10px;font-weight:700;letter-spacing:.05em;padding:2px 6px;border-radius:999px;margin-right:6px;${x.t === 'pick' ? 'background:#D4AF37;color:#1A1405' : 'background:#2A220B;color:#D4AF37'}">${x.t === 'pick' ? 'PICK' : 'EDGE'}</span>${x.g} · ${x.lg}</div>
+    <div style="text-align:right;font-size:12px;font-weight:700">${rc(x.r)}</div>
+    <div style="color:#8C877A;font-size:11px">${x.t === 'pick' ? `${x.call} at ${x.odds}` : `Called ${x.call}`} · Final ${x.fin}</div><div style="color:#8C877A;font-size:11px;text-align:right">${dt(x.d)}</div></div>`).join('');
+  const open = !!S.recOpen;
+  return `<div style="background:#0F0C06;border:1px solid #3A2E12;border-radius:16px;padding:16px 16px 12px;margin:14px 0 4px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="background:#D4AF37;color:#1A1405;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px">WW RECORD</span><span style="color:#8C877A;font-size:12px">Updated ${WWLOG_AT}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">${box('WW Edge', E)}${box('WW Pick', P)}</div>
+    <button data-rec="1" style="width:100%;display:flex;justify-content:space-between;align-items:center;background:#17130A;border:1px solid #3A2E12;border-radius:10px;padding:10px 12px;color:#D4AF37;font:700 13px Inter,sans-serif;cursor:pointer"><span>${open ? 'Hide' : 'See every call'} (${WWLOG.length})</span><span aria-hidden="true">${open ? '▲' : '▼'}</span></button>
+    ${open ? `<div style="margin-top:6px">${rows}</div>` : ''}
+    <div style="color:#6E6A60;font-size:11px;margin-top:10px">W-L-P · Pushes don't count toward win rate · Not a guarantee. Bet responsibly.</div></div>`;
+}
+document.addEventListener('click', e => { if (!e.target.closest('[data-rec]')) return; S.recOpen = !S.recOpen; const el = document.getElementById('picker'); if (el) el.innerHTML = picker(); });
+const _pickerRec = picker;
+picker = function () { const h = _pickerRec(); return S.view === 'game' ? h : wwRecTile() + h; };
+
 // Keep the sport (and open game) after a refresh
 try { const q = new URLSearchParams(location.search); const lg = q.get('lg'), gid = q.get('g');
   if (lg && GAMES.some(x => x.lg === lg)) { S.lg = lg; S.gid = GAMES.find(x => x.lg === lg).id; }
